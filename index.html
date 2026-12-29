@@ -83,7 +83,7 @@ b.q1::before, b.q2::before, b.q3::before { content:''; display:inline-block; wid
     <button type="button" id="open">Open</button><button type="button" id="save">Save</button><button type="button" id="saveAll" hidden>Save All</button>
     <button type="button" id="csv">Export CSV</button><button type="button" id="print">Print</button><button type="button" id="reset">Reset</button>
     <input type="file" id="file" accept=".json" hidden>
-  </div><p class="by">Copyright © 2026 박민중</p></div>
+  </div><p class="by">Copyright © 2027 TES 박민중<br>문의: mjpark@hites.co.kr</p></div>
   <nav aria-label="Pages"><button type="button" data-page="calc">Calculator</button><button type="button" data-page="analysis">Analysis</button><button type="button" data-page="process">Calculation Process</button><button type="button" data-page="ref">Reference</button></nav>
 </header>
 <main>
@@ -1189,7 +1189,7 @@ function renderReference() {
   $('#ref-list').innerHTML = REFS.map(([t, doi, use, ok], i) => `<li id="ref-${i + 1}" tabindex="-1"><span>${t}${doi ? `. ${WEB ? `<a href="https://doi.org/${doi}" target="_blank" rel="noopener noreferrer">doi:${doi}</a>` : `doi:${doi}`}` : ''}</span><small><b>Use</b> ${use}</small><small><b>Checked</b> ${ok}</small></li>`).join('');
 }
 
-const VERSION = 'v0.19 Draft';
+const VERSION = 'v0.20 Draft';
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const EXAMPLE = {
   v: 7, title: 'Example', gases: [{ id: 'N2', sccm: 5000 }, { id: 'Ar', sccm: 1000 }],
