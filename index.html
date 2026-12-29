@@ -21,11 +21,11 @@ main, form { display:grid; gap:16px; } main { padding:16px 20px; max-width:1880p
 #gasbox { display:grid; grid-template-columns:minmax(200px,300px) minmax(0,1fr); gap:0 28px; } #gasbox h2 { margin:0 0 6px; } #addGas { font-weight:400; } #gases { max-width:860px; }
 h2 small { color:var(--sub); font-weight:400; font-size:12px; }
 /* 입력칸 | 단면 그림 | 설명: 영역마다 높이가 같아(LAY) 가로선이 한 줄로 이어진다 */
-#cvbox { container-type:inline-size; } #cv { display:grid; grid-template-columns:minmax(410px,1.15fr) minmax(414px,1fr) 275px; column-gap:0; --gap:44px; } #incol { margin-right:var(--gap); } .ch { height:34px; display:flex; align-items:center; gap:12px; font-size:12px; white-space:nowrap; } .ch h2 { margin:0; } #cvcol .ch { padding-left:20px; } #zncol .ch { padding-left:8px; }
+#cvbox { container-type:inline-size; } #cv { display:grid; grid-template-columns:minmax(440px,.66fr) minmax(440px,1fr) 275px; column-gap:0; --gap:44px; } #incol { margin-right:var(--gap); } .ch { height:34px; display:flex; align-items:center; gap:12px; font-size:12px; white-space:nowrap; } .ch h2 { margin:0; } #cvcol .ch { padding-left:20px; } #zncol .ch { padding-left:8px; }
 .sw { display:inline-flex; gap:4px; align-items:center; } .sw input { width:auto; margin:0; }
 .irow { display:flex; flex-direction:column; justify-content:flex-end; border-top:1px solid var(--rule); } .irow { position:relative; } .irow:first-child { border-top:0; } /* 입력칸과 그림을 잇는 점선 */ .irow + .irow::after { content:''; position:absolute; left:calc(100% + 5px); top:-1px; width:var(--gap); border-top:1px dashed var(--accent); } .irow.body { border-left:5px solid var(--metal); border-right:5px solid var(--metal); background:var(--gas); } .irow:last-child { border-bottom:5px solid var(--metal); }
 .part { display:flex; gap:10px; align-items:center; padding:4px 8px; background:var(--metal); } .part b { font-size:13px; } .plate { margin:0 6px; } .inlet { width:min(74%,340px); margin:0 auto; border-radius:3px 3px 0 0; } .heater { flex:1; min-height:0; display:flex; flex-direction:column; background:var(--hot); margin:0 6px; } .heater .part { flex:1; background:none; }
-.pn { flex:0 0 116px; white-space:nowrap; } .cells { flex:1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; } .inlet .cells, .heater .cells { grid-template-columns:1fr 1fr; } .cell span { display:block; font-size:10.5px; line-height:1.2; white-space:nowrap; } .part input { padding:2px 6px; appearance:textfield; } .part input::-webkit-inner-spin-button { display:none; }
+.pn { flex:0 0 116px; white-space:nowrap; } .cells { flex:1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) repeat(2,minmax(0,1fr)); gap:6px; } .inlet .cells, .heater .cells { grid-template-columns:1fr 1fr; } .cell span { display:block; font-size:10.5px; line-height:1.2; white-space:nowrap; } .part input { padding:2px 5px; appearance:textfield; } .part input::-webkit-inner-spin-button { display:none; }
 .gap { flex:1; min-height:0; display:flex; justify-content:center; align-items:center; gap:8px; font-size:13px; } .gap input { width:74px; padding:2px 6px; } .vdim { width:14px; height:auto; align-self:stretch; } .vdim path { fill:none; stroke:var(--accent); stroke-width:1.5; vector-effect:non-scaling-stroke; }
 .tsh { display:flex; align-items:center; gap:5px; margin-top:3px; font-size:12px; } .tsh input { width:58px; } .cell .sym { line-height:1.3; } .ht { display:block; width:116px; margin-top:3px; padding:2px 0; font-size:11.5px; }
 .wf { display:flex; justify-content:center; align-items:center; gap:4px 12px; height:22px; margin:0 32px; border:solid var(--gas); border-width:0 6px; background:var(--text); color:var(--surface); font-size:12px; white-space:nowrap; } .wf .sym { color:inherit; }
@@ -40,10 +40,10 @@ input[type=number] { text-align:right; font-variant-numeric:tabular-nums; } inpu
 #diagram svg { display:block; width:100%; margin:auto; }
 .band { position:relative; border-top:1px solid var(--rule); } .band:first-child { border-top:0; } .band h3 { position:absolute; left:8px; top:5px; margin:0; line-height:1.3; } .zone { position:absolute; left:8px; right:0; margin:0; line-height:1.3; transform:translateY(-50%); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .zone i { display:none; } .zone b { font-size:13px; font-weight:600; } .zone small { color:var(--sub); font-size:12px; margin-left:4px; }
 .sym { color:var(--text); font-weight:700; white-space:nowrap; } .sym sub { font-size:.72em; line-height:0; } .cell .sym { display:block; } .ab { color:var(--sub); font-weight:600; font-size:11px; }
-@container (min-width:1048px) and (max-width:1150px) { #cv { grid-template-columns:minmax(410px,1.15fr) minmax(414px,1fr) 180px; } .zone b + small { display:none; } }
-@container (max-width:1047px) { #cv { grid-template-columns:minmax(0,1.1fr) minmax(414px,1fr); } #zncol { grid-column:1/-1; margin-top:12px; } #zncol .ch { padding-left:0; } #zones { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:0 20px; } .band, .band:first-child { height:auto !important; padding:8px 0; border-top:1px solid var(--rule); } .band h3, .zone { position:static; transform:none; } .zone { margin-top:4px; white-space:normal; }
+@container (min-width:1060px) and (max-width:1160px) { #cv { grid-template-columns:minmax(440px,.66fr) minmax(440px,1fr) 180px; } .zone b + small { display:none; } }
+@container (max-width:1059px) { #cv { grid-template-columns:minmax(440px,1fr) minmax(440px,1.2fr); } #zncol { grid-column:1/-1; margin-top:12px; } #zncol .ch { padding-left:0; } #zones { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:0 20px; } .band, .band:first-child { height:auto !important; padding:8px 0; border-top:1px solid var(--rule); } .band h3, .zone { position:static; transform:none; } .zone { margin-top:4px; white-space:normal; }
   .zone i { display:inline-block; width:19px; height:19px; margin-right:7px; border-radius:50%; background:var(--accent); color:var(--surface); font:600 11.5px/19px inherit; font-style:normal; text-align:center; } }
-@container (max-width:867px) { #cv { grid-template-columns:minmax(0,1fr); } #incol { margin-right:0; } .irow + .irow::after { display:none; } #cvcol { margin-top:12px; } .ch { height:auto; min-height:34px; flex-wrap:wrap; gap:4px 12px; } #cvcol .ch, #zncol .ch { padding-left:0; } }
+@container (max-width:885px) { #cv { grid-template-columns:minmax(0,1fr); } #incol { margin-right:0; } .irow + .irow::after { display:none; } #cvcol { margin-top:12px; } .ch { height:auto; min-height:34px; flex-wrap:wrap; gap:4px 12px; } #cvcol .ch, #zncol .ch { padding-left:0; } }
 @container (max-width:420px) { .irow { height:auto !important; } .part { flex-wrap:wrap; } .pn { flex:1 0 100%; display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; } .tsh { margin:0 0 0 auto; } .cells { flex-basis:100%; } .inlet { width:80%; } .gap { flex:none; height:38px; } }
 .kpis { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px; } .kpis .l { color:var(--sub); font-size:12px; } .kpis .v { font-size:22px; font-weight:600; } .kpis .v small { font-size:13px; font-weight:400; color:var(--sub); }
 table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; font-size:13px; } th, td { padding:7px 9px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; } th { color:var(--sub); font-weight:500; font-size:12px; } th:first-child, td:first-child { text-align:left; } .pa { color:var(--sub); } td.over { color:var(--bad); font-weight:700; } .flow { display:block; font-size:11px; color:var(--sub); } .flow.Turbulent, .flow.Transitional { color:var(--text); font-weight:700; } td small { display:block; color:var(--sub); white-space:normal; min-width:190px; }
@@ -1196,7 +1196,7 @@ function renderReference() {
   $('#ref-list').innerHTML = REFS.map(([t, doi, use, ok], i) => `<li id="ref-${i + 1}" tabindex="-1"><span>${t}${doi ? `. ${WEB ? `<a href="https://doi.org/${doi}" target="_blank" rel="noopener noreferrer">doi:${doi}</a>` : `doi:${doi}`}` : ''}</span><small><b>Use</b> ${use}</small><small><b>Checked</b> ${ok}</small></li>`).join('');
 }
 
-const VERSION = 'v0.22 Draft';
+const VERSION = 'v0.23 Draft';
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 // 가상 예시값. Fill Example과, 입력이 끝나기 전 그림의 비율에만 쓴다
 const EXAMPLE = {
@@ -1265,8 +1265,8 @@ const head = (n, ab, t, more = '') => `<div class="pn"><b>${n}</b> <small class=
 const LAY = { inlet: 82, gap: 46, plate: 76, plate2: 118, wafer: 66, heater: 98, outlet: 110 };
 // 판마다 보여 줄 치수와 이름. 홀 모양에 따라 달라진다
 function plateCells(k) {
-  const y = holeType(state, k), n = { step: 'Upper ', glass: 'Min. ' }[y] || 'Hole ';
-  const c = { D: 'Plate Ø', H: n + 'Ø', L: n + 'Length', N: 'Hole Count', C: 'Chamfer Ø', F: 'Chamfer Depth', E: 'Lower Ø', M: 'Lower Length', P: 'Thickness' };
+  const y = holeType(state, k), n = { step: 'Upper ', glass: 'Min. ' }[y] || '';
+  const c = { D: 'Plate Ø', H: (n || 'Hole ') + 'Ø', L: n ? n + 'Len.' : 'Length', N: 'Count', C: 'Chamfer Ø', F: 'Depth', E: 'Lower Ø', M: 'Lower Len.', P: 'Thickness' };
   return [...'DNHLCFEMP'].filter(f => FIELDS[k + f] && usesField(state, k + f)).map(f => [k + f, c[f]]);
 }
 const plateH = k => plateCells(k).length > 4 ? LAY.plate2 : LAY.plate;
@@ -1300,7 +1300,7 @@ function drawRecipe() {
 // 단면 그림(가운데)과 설명(오른쪽). 번호 = 결과표 구간, 기호 = 입력칸의 기호. 결과값은 넣지 않는다
 const WHERE = { inIn: '배관 입구', inOut: '배관 출구', sp: '판 위쪽 공간', ho: '판을 통과하는 홀', by: '판 둘레와 벽 사이 틈', shIn: '홀 입구', shMid: '홀 지름이 바뀌는 곳', shOut: '홀 출구', gap: 'Showerhead와 Wafer 사이', exhaust: 'Heater와 벽 사이 통로' };
 function diagram(r, c = state) { // c: 그림의 비율을 정하는 조건
-  const W = Math.max(414, Math.round($('#diagram').clientWidth)), CH = (W - 114) / 2, cx = 62 + CH, xDim = 38, xOut = cx + CH + 8, xNo = W - 18; // 칸 너비에 맞춰 그린다. CH: Chamber 반폭
+  const W = Math.max(440, Math.round($('#diagram').clientWidth)), CH = (W - 181) / 2, cx = 129 + CH, xDim = 38, xOut = cx + CH + 8, xNo = W - 18; // 칸 너비에 맞춰 그린다. CH: Chamber 반폭. 왼쪽부터 치수선, 홀 기호, Chamber, 구간 번호
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const shw = D => clamp(CH * D / c.chamberD, 78, CH), HE = clamp(CH * c.heaterD / c.chamberD, CH * .67, CH - 20), WA = Math.max(CH * .55, Math.min(HE - 16, HE * WAFER_D / c.heaterD)); // Heater, Wafer 반폭
   let F1 = shw(c.s1D), F2 = c.s2On ? shw(c.s2D) : F1; // Showerhead 1(= 그 위 내부 공간), 2의 반폭. 지름이 다르면 차이가 보이게 그린다
@@ -1314,7 +1314,6 @@ function diagram(r, c = state) { // c: 그림의 비율을 정하는 조건
   const sym = t => t.replace(/_(\w+)/g, '<tspan dy="3" font-size="8">$1</tspan><tspan dy="-3">\u200b</tspan>');
   const wide = t => t.split(' ').reduce((s, q) => { const [a, b = ''] = q.split('_'); return s + a.length * 3.6 + b.length * 2.8 + 1.7; }, 0); // 글자 폭의 절반
   const label = (x, y, t, bg, anchor = 'middle') => { over += `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="11.5" font-weight="600" stroke="${bg}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${sym(t)}</text>`; };
-  const pill = (x, y, t) => { const w = wide(t) + 5; over += `<rect x="${x - w}" y="${y - 9}" width="${w * 2}" height="18" rx="4" fill="var(--surface)"/>`; label(x, y + 4, t, 'var(--surface)'); return w; };
   const line = (...p) => { over += `<polyline points="${p.join(' ')}" fill="none" stroke="var(--text)" stroke-width=".9"/>`; };
   const tip = (x, y, dx, dy) => { over += `<polygon points="${x},${y} ${x - 6 * dx - 2.2 * dy},${y - 6 * dy - 2.2 * dx} ${x - 6 * dx + 2.2 * dy},${y - 6 * dy + 2.2 * dx}" fill="var(--text)"/>`; };
   const vdim = (y1, y2, t) => { line([xDim, y1], [xDim, y2]); tip(xDim, y1, 0, -1); tip(xDim, y2, 0, 1); label(xDim - 6, (y1 + y2) / 2 + 4, t, 'var(--surface)', 'end'); };
@@ -1353,30 +1352,27 @@ function diagram(r, c = state) { // c: 그림의 비율을 정하는 조건
     const shape = { straight: [[0, w], [1, w]], top: [[0, w2], [f, w], [1, w]], bottom: [[0, w], [1 - f, w], [1, w2]], glass: [[0, w2], [a, w], [b, w], [1, w2]], step: [[0, w], [f, w], [f, w2], [1, w2]] }[type];
     const [zIn, zOut] = { top: [f, 1], bottom: [0, 1 - f], glass: [a, b] }[type] || [0, 1]; // 계산하는 홀의 입구와 출구 위치
     const halfW = z => { const i = Math.max(1, shape.findIndex(q => q[0] >= z)), [q0, q1] = [shape[i - 1], shape[i]]; return (q1[0] === q0[0] ? q1[1] : q0[1] + (q1[1] - q0[1]) * (z - q0[0]) / (q1[0] - q0[0])) / 2; };
-    cv(cx - FS + 2, top + 2, FS * 2 - 4, GH - 4); pos['sp_' + k] = [cx + 40, top + 12];
+    cv(cx - FS + 2, top + 2, FS * 2 - 4, GH - 4); pos['sp_' + k] = [cx + 40, top + 9];
     box(cx - D, Y, D * 2, HT, 'var(--plate)');
+    const notes = plate ? [] : [[symOf(k + 'T')]]; // 왼쪽에 쓰는 기호와 가리키는 높이 비율(없으면 판)
     if (p.N) {
       const hole = x => { h += `<polygon points="${[...shape.map(([z, q]) => `${x + q / 2},${Y + z * HT}`), ...[...shape].reverse().map(([z, q]) => `${x - q / 2},${Y + z * HT}`)].join(' ')}" fill="var(--gas)"/>`; };
       xs.forEach(x => { hole(cx + x); if (x) hole(cx - x); });
-      const xc = [...xs].reverse().find(x => x <= D - 10) ?? 0; // 기호를 다는 홀
-      // 기호 칸은 판 가운데에 두고 왼쪽 홀을 가리킨다. 홀이 적어 가리킬 자리가 없으면 중심 홀의 왼쪽에 둔다
-      const note = (y, t, z) => {
-        const q = wide(t) + 5, yz = Y + z * HT, far = xc - halfW(z) > q + 5;
-        if (far) { pill(cx, y, t); const x = cx - xc + halfW(z); line([cx - q, y], [x, yz]); tip(x, yz, -1, 0); }
-        else { const x = cx - halfW(z), xp = x - 14 - q; pill(xp, y, t); line([xp + q, y], [x, yz]); tip(x, yz, 1, 0); }
-      };
-      const NH = `${symOf(k + 'N')} × ${symOf(k + 'H')}`, CF = `${symOf(k + 'C')} × ${symOf(k + 'F')}`, y0 = Y + (HT + 9) / 2, y1 = Y + 9 + (HT - 9) * .27, y2 = Y + 9 + (HT - 9) * .75;
-      if (type === 'top') { note(y1, CF, f * .5); note(y2, NH, (1 + f) / 2); }
-      else if (type === 'bottom') { note(y1, NH, (1 - f) * .6); note(y2, CF, 1 - f * .4); }
-      else if (type === 'step') { note(y1, NH, f * .6); note(y2, symOf(k + 'E'), (1 + f) / 2); }
-      else if (type === 'glass' && plate) { note(y1, NH, a + f * .25); note(y2, symOf(k + 'L'), a + f * .75); }
-      else note(y0, NH, (y0 - Y) / HT);
+      const xc = [...xs].reverse().find(x => x <= D - 10) ?? 0; // 구간 번호를 다는 홀
+      const NH = `${symOf(k + 'N')} × ${symOf(k + 'H')}`, CF = `${symOf(k + 'C')} × ${symOf(k + 'F')}`;
+      notes.push(...{ top: [[CF, f * .5], [NH, (1 + f) / 2]], bottom: [[NH, (1 - f) * .6], [CF, 1 - f * .4]], step: [[NH, f * .6], [symOf(k + 'E'), (1 + f) / 2]], glass: plate ? [[NH, a + f * .25], [symOf(k + 'L'), a + f * .75]] : [[NH, .5]], straight: [[NH, plate ? .5 : .7]] }[type]);
       if (k === end) { pos.shIn = [cx + xc, Y + zIn * HT + 4]; pos.shOut = [cx + xc, Y + zOut * HT - 4]; pos.shMid = [cx + xc, Y + f * HT - 4]; }
       else { pos['ho_' + k] = [cx + xc, Y + HT * .4]; xs.filter((_, j) => j % Math.ceil(26 / step) === 0).forEach(x => [-1, 1].forEach(g => flow(cx + g * x, Y + HT - 3, Y + HT + 9, .6))); }
     }
     if (p.by) { const x = (D + FS) / 2; for (const g of [-1, 1]) flow(cx + g * x, Y - 5, Y + HT + 8, .8); pos['by_' + k] = [cx + x, Y + HT * .6]; }
-    hdim(D, top + 24, D < FS ? Y : top + 32, symOf(k + 'D'), 'var(--gas)');
-    const q = pill(cx, Y, nm); if (!plate) pill(cx - q - 20, Y, symOf(k + 'T')); // 부품 이름은 판 윗면에 걸친다
+    hdim(D, top + 19, D < FS ? Y : top + 27, symOf(k + 'D'), 'var(--gas)'); label(cx, Y - 6, nm, 'var(--gas)');
+    // 홀을 가리지 않게 기호는 Chamber 왼쪽에 쓰고, 지시선으로 맨 왼쪽 홀을 가리킨다
+    const at = notes.map((_, n) => HT * (n + .5) / notes.length); // 글자 높이. Step은 두 구간의 경계선을 피한다
+    if (type === 'step' && p.N) { const m = at.length; at[m - 1] = HT * f + 11; at[m - 2] = HT * f - 10; if (m > 2) at[0] = at[1] - 14 < 8 ? -9 : at[1] - 14; }
+    notes.forEach(([t, z], n) => {
+      const y = Y + at[n], x0 = cx - CH - 11, hit = z !== undefined, x = hit ? cx - xs.at(-1) - halfW(z) : cx - D + 2, yz = hit ? Y + z * HT : Y + 4;
+      label(x0 - 3, y + 4, t, 'var(--surface)', 'end'); line([x0, y], [cx - CH - 2, y], [x, yz]); if (hit) tip(x, yz, 1, 0); else over += `<circle cx="${x}" cy="${yz}" r="2" fill="var(--text)"/>`;
+    });
     ext(Y, cx - D); ext(Y + HT, cx - D); vdim(top, Y, symOf('g' + k));
     if (type === 'step') { ext(Y + HT * f, cx - D); vdim(Y, Y + HT * f, symOf(k + 'L')); vdim(Y + HT * f, Y + HT, symOf(k + 'M')); }
     else if (type !== 'glass') vdim(Y, Y + HT, symOf(k + 'L')); else if (plate) vdim(Y, Y + HT, symOf(k + 'P')); else { ext(Y + HT * a, cx - D); ext(Y + HT * b, cx - D); vdim(Y + HT * a, Y + HT * b, symOf(k + 'L')); }
