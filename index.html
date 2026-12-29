@@ -105,7 +105,7 @@ b.q1::before, b.q2::before, b.q3::before { content:''; display:inline-block; wid
       <div id="cvcol"><div class="ch"><h2>Chamber Control Volume</h2></div><div id="diagram"></div></div>
       <div id="zncol"><div class="ch"><h2>Zones</h2></div><div id="zones"></div></div>
     </div>
-      <p class="note">번호는 아래 결과표의 구간, 기호(G, ØD 등)는 같은 줄 입력칸의 기호와 같습니다. 파란 화살표는 가스 흐름, 보라색 점선은 Control Volume 경계입니다. 그림은 실제 비율과 다릅니다.</p></section>
+      <p class="note">번호는 아래 결과표의 구간, 기호(G, ØD 등)는 같은 줄 입력칸의 기호와 같습니다. 파란 화살표는 가스 흐름, 보라색 점선은 Control Volume 경계입니다. 그림은 넣은 Plate Ø, Hole Count, Hole Ø, Hole Length에 따라 바뀝니다. 보기 쉽게 조절하므로 실제 비율과는 다르고, 홀이 많으면 줄여서 그립니다.</p></section>
   </form>
   <section id="errors" hidden role="alert"><h2>Check Inputs</h2><ul></ul></section>
   <section id="wait" hidden><h2>Results</h2><p>노란색 칸을 모두 입력하면 여기에 결과가 나옵니다.</p><p class="note">남은 칸: <span></span></p></section>
@@ -1196,7 +1196,7 @@ function renderReference() {
   $('#ref-list').innerHTML = REFS.map(([t, doi, use, ok], i) => `<li id="ref-${i + 1}" tabindex="-1"><span>${t}${doi ? `. ${WEB ? `<a href="https://doi.org/${doi}" target="_blank" rel="noopener noreferrer">doi:${doi}</a>` : `doi:${doi}`}` : ''}</span><small><b>Use</b> ${use}</small><small><b>Checked</b> ${ok}</small></li>`).join('');
 }
 
-const VERSION = 'v0.21 Draft';
+const VERSION = 'v0.22 Draft';
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 // 가상 예시값. Fill Example과, 입력이 끝나기 전 그림의 비율에만 쓴다
 const EXAMPLE = {
@@ -1302,10 +1302,10 @@ const WHERE = { inIn: '배관 입구', inOut: '배관 출구', sp: '판 위쪽 �
 function diagram(r, c = state) { // c: 그림의 비율을 정하는 조건
   const W = Math.max(414, Math.round($('#diagram').clientWidth)), CH = (W - 114) / 2, cx = 62 + CH, xDim = 38, xOut = cx + CH + 8, xNo = W - 18; // 칸 너비에 맞춰 그린다. CH: Chamber 반폭
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const shw = D => clamp(CH * D / c.chamberD, CH * .67, CH), HE = clamp(CH * c.heaterD / c.chamberD, CH * .67, CH - 20), WA = Math.max(CH * .55, Math.min(HE - 16, HE * WAFER_D / c.heaterD)); // Heater, Wafer 반폭
+  const shw = D => clamp(CH * D / c.chamberD, 78, CH), HE = clamp(CH * c.heaterD / c.chamberD, CH * .67, CH - 20), WA = Math.max(CH * .55, Math.min(HE - 16, HE * WAFER_D / c.heaterD)); // Heater, Wafer 반폭
   let F1 = shw(c.s1D), F2 = c.s2On ? shw(c.s2D) : F1; // Showerhead 1(= 그 위 내부 공간), 2의 반폭. 지름이 다르면 차이가 보이게 그린다
   if (c.s2On && c.s2D < c.s1D) F2 = Math.min(F2, F1 - 12); else if (c.s2On && c.s2D > c.s1D) F1 = Math.min(F1, F2 - 12);
-  const hw = D => D >= c.s1D ? F1 : clamp(F1 * D / c.s1D, 68, F1 - 12);
+  const hw = D => D >= c.s1D ? F1 : clamp(F1 * D / c.s1D, 62, F1 - 12);
   let h = '', over = ''; const bands = [], pos = {};
   const box = (x, y, w, ht, fill) => { h += `<rect x="${x}" y="${y}" width="${w}" height="${ht}" fill="${fill}"/>`; };
   const cv = (x, y, w, ht) => { h += `<rect x="${x}" y="${y}" width="${w}" height="${ht}" fill="none" stroke="var(--cv)" stroke-dasharray="5 3"/>`; };
@@ -1337,34 +1337,51 @@ function diagram(r, c = state) { // c: 그림의 비율을 정하는 조건
   box(cx - CH - 6, lid, CH * 2 + 12, yEnd - lid, 'var(--metal)');
   const room = k => k === 's2' ? Math.max(F1, F2) : F1; // 그 부품 위 공간의 반폭
   r.plates.forEach(p => {
-    const k = p.key, plate = k[0] === 'b', HT = plateH(k), type = holeType(state, k), FS = room(k), D = plate ? hw(c[k + 'D']) : k === 's2' ? F2 : F1, Y = top + GAP, ids = ['sp_' + k], nm = plateName(state, k);
-    const [step, w] = { ba: [16, 7], bk: [14, 4.5] }[k] || [9, 3], xs = [], w2 = Math.min(step - 2, w * 2.2); for (let x = 0; x < D - 4; x += step) xs.push(x); // 중심 홀부터 같은 간격
-    box(cx - FS, top, FS * 2, plate ? GAP + HT : GAP, 'var(--gas)');
-    // 홀의 옆모양 [높이 비율, 폭]. in, out: 계산하는 홀의 입구와 출구 위치, mid: 치수를 다는 높이
-    const eq = c[k + 'E'], dn = c[k + 'H'], [wu, wl] = eq > dn ? [w, w2] : eq < dn ? [w2, w] : [w, w];
-    const shape = { straight: [[0, w], [1, w]], top: [[0, w2], [.4, w], [1, w]], bottom: [[0, w], [.6, w], [1, w2]], glass: [[0, w2], [.36, w], [.76, w], [1, w2]], step: [[0, wu], [.5, wu], [.5, wl], [1, wl]] }[type];
-    const [zIn, zOut] = { top: [.4, 1], bottom: [0, .6], glass: [.36, .76] }[type] || [0, 1], mid = Y + { straight: 48, top: 82, bottom: 48, glass: plate ? 53 : 43, step: 45 }[type];
-    const halfW = y => { const z = (y - Y) / HT, i = Math.max(1, shape.findIndex(q => q[0] >= z)), [a, b] = [shape[i - 1], shape[i]]; return (b[0] === a[0] ? b[1] : a[1] + (b[1] - a[1]) * (z - a[0]) / (b[0] - a[0])) / 2; };
-    cv(cx - FS + 2, top + 2, FS * 2 - 4, GAP - 4); pos['sp_' + k] = [cx + 40, top + 12];
+    const k = p.key, plate = k[0] === 'b', HB = GAP + plateH(k), type = holeType(state, k), FS = room(k), D = plate ? hw(c[k + 'D']) : k === 's2' ? F2 : F1, ids = ['sp_' + k], nm = plateName(state, k), v = f => c[k + f];
+    // 두께: 홀 길이(Step은 두 길이의 합, Hourglass는 판 두께)가 길수록 두껍게. 영역 높이는 그대로 두고 그 안에서 바꾼다
+    const mm = type === 'step' ? v('L') + v('M') : type === 'glass' && plate ? v('P') : v('L'), [t0, t1] = plateH(k) > LAY.plate ? [56, 118] : [34, 76], HT = t0 + (t1 - t0) * mm / (mm + 12), GH = HB - HT, Y = top + GH;
+    // 홀: 지름 방향으로 늘어선 개수로 간격을, 홀 지름과 간격의 비율로 폭을 정한다. 홀이 많으면 겹치지 않게 줄여서 그린다
+    const across = Math.sqrt(4 * Math.max(1, v('N')) / Math.PI), step = Math.hypot(2 * D / across, 5.5);
+    const wOf = d => Math.min(step - 1.2, step * (.15 + .7 * Math.sqrt(d * across / v('D'))), Math.max(2 + 5 * Math.sqrt(d), d * 2 * D / v('D')));
+    let w = wOf(v('H')), w2 = w; const cone = type === 'top' || type === 'bottom';
+    if (type === 'step') { w2 = wOf(v('E')); if (v('E') > v('H')) w = Math.min(w, w2 * .7); else if (v('E') < v('H')) w2 = Math.min(w2, w * .7); }
+    else if (type !== 'straight') { w2 = Math.min(step - .8, Math.max(w * 1.5, cone ? wOf(v('C')) : 0)); w = Math.min(w, w2 * .7); }
+    const xs = [0]; for (let x = step; x + Math.max(w, w2) / 2 <= D - 3; x += step) xs.push(x); // 중심 홀부터 같은 간격
+    box(cx - FS, top, FS * 2, plate ? HB : GH, 'var(--gas)');
+    // 홀의 옆모양 [높이 비율, 폭]. f: 원뿔, 위쪽 홀, 가장 좁은 구간이 두께에서 차지하는 비율
+    const f = cone ? clamp(v('F') / v('L'), .25, .6) : type === 'step' ? clamp(v('L') / mm, .32, .68) : plate ? clamp(v('L') / mm, .3, .7) : .5, a = (1 - f) / 2, b = a + f;
+    const shape = { straight: [[0, w], [1, w]], top: [[0, w2], [f, w], [1, w]], bottom: [[0, w], [1 - f, w], [1, w2]], glass: [[0, w2], [a, w], [b, w], [1, w2]], step: [[0, w], [f, w], [f, w2], [1, w2]] }[type];
+    const [zIn, zOut] = { top: [f, 1], bottom: [0, 1 - f], glass: [a, b] }[type] || [0, 1]; // 계산하는 홀의 입구와 출구 위치
+    const halfW = z => { const i = Math.max(1, shape.findIndex(q => q[0] >= z)), [q0, q1] = [shape[i - 1], shape[i]]; return (q1[0] === q0[0] ? q1[1] : q0[1] + (q1[1] - q0[1]) * (z - q0[0]) / (q1[0] - q0[0])) / 2; };
+    cv(cx - FS + 2, top + 2, FS * 2 - 4, GH - 4); pos['sp_' + k] = [cx + 40, top + 12];
     box(cx - D, Y, D * 2, HT, 'var(--plate)');
     if (p.N) {
-      const hole = x => { h += `<polygon points="${[...shape.map(([z, v]) => `${x + v / 2},${Y + z * HT}`), ...[...shape].reverse().map(([z, v]) => `${x - v / 2},${Y + z * HT}`)].join(' ')}" fill="var(--gas)"/>`; };
+      const hole = x => { h += `<polygon points="${[...shape.map(([z, q]) => `${x + q / 2},${Y + z * HT}`), ...[...shape].reverse().map(([z, q]) => `${x - q / 2},${Y + z * HT}`)].join(' ')}" fill="var(--gas)"/>`; };
       xs.forEach(x => { hole(cx + x); if (x) hole(cx - x); });
-      const xc = [...xs].reverse().find(x => x <= D - 10) ?? xs[xs.length - 1]; // xc: 기호를 다는 홀
-      const note = (y, t) => { const q = pill(cx, y, t), x = cx - xc + halfW(y); line([cx - q, y], [x, y]); tip(x, y, -1, 0); };
-      note(mid, `${symOf(k + 'N')} × ${symOf(k + 'H')}`); if (type === 'glass' && plate) note(Y + 77, symOf(k + 'L'));
-      if (type === 'top') note(Y + 41, `${symOf(k + 'C')} × ${symOf(k + 'F')}`); if (type === 'bottom') note(Y + HT - 30, `${symOf(k + 'C')} × ${symOf(k + 'F')}`); if (type === 'step') note(Y + HT - 30, symOf(k + 'E'));
-      if (k === end) { pos.shIn = [cx + xc, Y + zIn * HT + 4]; pos.shOut = [cx + xc, Y + zOut * HT - 4]; pos.shMid = [cx + xc, Y + HT / 2 - 4]; }
-      else { pos['ho_' + k] = [cx + xc, Y + 14]; xs.filter((_, j) => j % Math.ceil(26 / step) === 0).forEach(x => [-1, 1].forEach(g => flow(cx + g * x, Y + HT - 3, Y + HT + 9, .6))); }
+      const xc = [...xs].reverse().find(x => x <= D - 10) ?? 0; // 기호를 다는 홀
+      // 기호 칸은 판 가운데에 두고 왼쪽 홀을 가리킨다. 홀이 적어 가리킬 자리가 없으면 중심 홀의 왼쪽에 둔다
+      const note = (y, t, z) => {
+        const q = wide(t) + 5, yz = Y + z * HT, far = xc - halfW(z) > q + 5;
+        if (far) { pill(cx, y, t); const x = cx - xc + halfW(z); line([cx - q, y], [x, yz]); tip(x, yz, -1, 0); }
+        else { const x = cx - halfW(z), xp = x - 14 - q; pill(xp, y, t); line([xp + q, y], [x, yz]); tip(x, yz, 1, 0); }
+      };
+      const NH = `${symOf(k + 'N')} × ${symOf(k + 'H')}`, CF = `${symOf(k + 'C')} × ${symOf(k + 'F')}`, y0 = Y + (HT + 9) / 2, y1 = Y + 9 + (HT - 9) * .27, y2 = Y + 9 + (HT - 9) * .75;
+      if (type === 'top') { note(y1, CF, f * .5); note(y2, NH, (1 + f) / 2); }
+      else if (type === 'bottom') { note(y1, NH, (1 - f) * .6); note(y2, CF, 1 - f * .4); }
+      else if (type === 'step') { note(y1, NH, f * .6); note(y2, symOf(k + 'E'), (1 + f) / 2); }
+      else if (type === 'glass' && plate) { note(y1, NH, a + f * .25); note(y2, symOf(k + 'L'), a + f * .75); }
+      else note(y0, NH, (y0 - Y) / HT);
+      if (k === end) { pos.shIn = [cx + xc, Y + zIn * HT + 4]; pos.shOut = [cx + xc, Y + zOut * HT - 4]; pos.shMid = [cx + xc, Y + f * HT - 4]; }
+      else { pos['ho_' + k] = [cx + xc, Y + HT * .4]; xs.filter((_, j) => j % Math.ceil(26 / step) === 0).forEach(x => [-1, 1].forEach(g => flow(cx + g * x, Y + HT - 3, Y + HT + 9, .6))); }
     }
-    if (p.by) { const x = (D + FS) / 2; for (const g of [-1, 1]) flow(cx + g * x, Y - 5, Y + HT + 8, .8); pos['by_' + k] = [cx + x, Y + 40]; }
-    hdim(D, top + 28, D < FS ? Y : top + 36, symOf(k + 'D'), 'var(--gas)');
-    const q = pill(cx, Y + 17, nm); if (!plate) pill(cx - q - 20, Y + 17, symOf(k + 'T'));
+    if (p.by) { const x = (D + FS) / 2; for (const g of [-1, 1]) flow(cx + g * x, Y - 5, Y + HT + 8, .8); pos['by_' + k] = [cx + x, Y + HT * .6]; }
+    hdim(D, top + 24, D < FS ? Y : top + 32, symOf(k + 'D'), 'var(--gas)');
+    const q = pill(cx, Y, nm); if (!plate) pill(cx - q - 20, Y, symOf(k + 'T')); // 부품 이름은 판 윗면에 걸친다
     ext(Y, cx - D); ext(Y + HT, cx - D); vdim(top, Y, symOf('g' + k));
-    if (type === 'step') { ext(Y + HT / 2, cx - D); vdim(Y, Y + HT / 2, symOf(k + 'L')); vdim(Y + HT / 2, Y + HT, symOf(k + 'M')); }
-    else if (type !== 'glass') vdim(Y, Y + HT, symOf(k + 'L')); else if (plate) vdim(Y, Y + HT, symOf(k + 'P')); else { ext(Y + HT * .36, cx - D); ext(Y + HT * .76, cx - D); vdim(Y + HT * .36, Y + HT * .76, symOf(k + 'L')); }
+    if (type === 'step') { ext(Y + HT * f, cx - D); vdim(Y, Y + HT * f, symOf(k + 'L')); vdim(Y + HT * f, Y + HT, symOf(k + 'M')); }
+    else if (type !== 'glass') vdim(Y, Y + HT, symOf(k + 'L')); else if (plate) vdim(Y, Y + HT, symOf(k + 'P')); else { ext(Y + HT * a, cx - D); ext(Y + HT * b, cx - D); vdim(Y + HT * a, Y + HT * b, symOf(k + 'L')); }
     if (k === end) ids.push('shIn', ...(type === 'step' ? ['shMid'] : []), 'shOut'); else { if (p.N) ids.push('ho_' + k); if (p.by) ids.push('by_' + k); }
-    band(nm, abbr(k), top, GAP + HT, ids);
+    band(nm, abbr(k), top, HB, ids);
     top = Y + HT;
   });
 
@@ -1434,12 +1451,30 @@ function run() {
   drawCV(); if (!bad) drawResult();
   drawPage();
 }
-// 입력이 끝나기 전에도 그림을 보여 준다. 이때 비율은 예시값, 부품 구성과 홀 모양은 지금 입력을 따른다
-let sketch = {};
+// 입력이 끝나기 전에도 그림을 보여 준다. 넣은 값은 그대로 쓰고, 빈 칸은 넣은 값과 어긋나지 않는 예시값으로 정한다
+function guess() {
+  const c = { ...EXAMPLE }, has = k => state[k] !== null; for (const k in c) if (has(k) && k !== 'gases') c[k] = state[k];
+  const D = Math.max(c.s1D, c.s2On ? c.s2D : 0);
+  if (!has('heaterD')) c.heaterD = Math.max(WAFER_D + 1, Math.min(c.heaterD, has('chamberD') ? c.chamberD * .85 : Infinity));
+  if (!has('chamberD')) c.chamberD = Math.max(c.chamberD, D * 1.2, c.heaterD * 1.18);
+  if (!has('inD')) c.inD = Math.min(c.inD, c.s1D / 5);
+  for (const k of PLATES) {
+    const v = f => c[k + f], set = (f, x) => { if (!has(k + f)) c[k + f] = x; }, y = holeType(c, k);
+    if (k[0] === 'b') set('D', c.s1D * EXAMPLE[k + 'D'] / EXAMPLE.s1D);
+    set('H', Math.min(v('H'), v('D') / 10)); set('C', Math.max(v('C'), v('H') * 2)); set('F', v('L') * .3); set('P', Math.max(v('P'), v('L') * 1.6));
+    const big = Math.max(v('H'), y === 'step' ? v('E') : y === 'top' || y === 'bottom' ? v('C') : 0); set('N', Math.max(1, Math.floor(Math.min(v('N'), .5 * (v('D') / big) ** 2))));
+  }
+  return c;
+}
+let sketch = {}; // 마지막으로 그린 조건. 값이 서로 맞지 않으면 이 모양을 유지한다
 function drawing() {
-  if (result.stations) return diagram(result);
-  const c = { ...EXAMPLE }; for (const k in c) if (/(On|Y)$/.test(k)) c[k] = state[k];
-  const key = JSON.stringify(c); if (sketch.key !== key) sketch = { key, c, r: calc(c) };
+  const kind = JSON.stringify(Object.entries(state).filter(([k]) => /(On|Y)$/.test(k)));
+  if (result.stations) sketch = { kind, c: copy(state), r: result };
+  else {
+    const c = guess(), r = calc(c);
+    if (r.stations) sketch = { kind, c, r };
+    else if (sketch.kind !== kind) { const e = { ...EXAMPLE }; for (const k in e) if (/(On|Y)$/.test(k)) e[k] = state[k]; sketch = { kind, c: e, r: calc(e) }; }
+  }
   return diagram(sketch.r, sketch.c);
 }
 function drawCV() { const dg = drawing(); $('#diagram').innerHTML = dg.svg; $('#zones').innerHTML = dg.zones; }
