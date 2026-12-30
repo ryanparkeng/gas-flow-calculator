@@ -48,7 +48,7 @@ input[type=number] { text-align:right; font-variant-numeric:tabular-nums; } inpu
 .kpis { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px; } .kpis .l { color:var(--sub); font-size:12px; } .kpis .v { font-size:22px; font-weight:600; } .kpis .v small { font-size:13px; font-weight:400; color:var(--sub); }
 table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; font-size:13px; } th, td { padding:7px 9px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; } th { color:var(--sub); font-weight:500; font-size:12px; } th:first-child, td:first-child { text-align:left; } .pa { color:var(--sub); } td.over { color:var(--bad); font-weight:700; } .flow { display:block; font-size:11px; color:var(--sub); } .flow.Turbulent, .flow.Transitional { color:var(--text); font-weight:700; } td small { display:block; color:var(--sub); white-space:normal; min-width:190px; }
 .chk { display:grid; grid-template-columns:62px 1fr; gap:10px; padding:7px 0; border-bottom:1px solid var(--line); } .chk:last-child { border:0; } .tag { font-size:12px; font-weight:600; } .tag i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; }
-.charts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; } .charts > *, .g2 > *, .gp > * { min-width:0; } .g2, .gp { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 32px; } .gp { grid-template-columns:fit-content(68%) minmax(0,1fr); } .chart { position:relative; } .chart svg { width:100%; display:block; } #an-field + .note { margin-bottom:20px; } .g2 h3, .gp h3, .charts h3, .chart h3 { margin-top:0; } #an-tau { margin-top:24px; }
+.charts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; } .charts > *, .g2 > *, .gp > * { min-width:0; } .g2, .gp { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 32px; } .gp { grid-template-columns:fit-content(68%) minmax(0,1fr); } .chart { position:relative; } .chart svg { width:100%; display:block; } #an-field + .note { margin-bottom:20px; } .g2 h3, .gp h3, .charts h3, .chart h3 { margin-top:0; } #an-tau, #sc-tau { margin-top:24px; }
 .tip { position:absolute; pointer-events:none; background:var(--surface); border:1px solid var(--line); border-radius:5px; padding:5px 9px; font-size:12px; white-space:nowrap; display:none; z-index:2; } .tip span { color:var(--sub); }
 .legend { display:flex; flex-wrap:wrap; gap:2px 14px; font-size:12px; margin-bottom:6px; } .legend i { display:inline-block; width:14px; height:3px; border-radius:2px; margin-right:5px; vertical-align:middle; }
 .bars { display:grid; grid-template-columns:auto minmax(40px,1fr) auto; gap:7px 10px; align-items:center; font-size:13px; } .bars i { display:block; height:14px; background:var(--c1); border-radius:0 4px 4px 0; } .bars .val { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; } .bars small { display:inline-block; width:52px; color:var(--sub); font-size:12px; }
@@ -77,6 +77,14 @@ b.q1::before, b.q2::before, b.q3::before { content:''; display:inline-block; wid
 /* 입력칸은 노란색. 비어 있으면 더 진하다 */
 #gases input, #gases select, #stack input, #stack select { background-color:var(--in); } #gases .todo, #stack .todo { background-color:var(--need); border-color:var(--need-line); } #gases .err, #stack .err { border-color:var(--bad); }
 #todo { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; margin-top:10px; font-size:13px; } #wait p { margin:0; } #wait .note { margin-top:6px; }
+
+/* 챔버 유형 */
+#types { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; } #types button { text-align:left; padding:9px 12px; } #types b { font-size:14px; } #types span { display:block; color:var(--sub); font-size:12px; line-height:1.4; } #types [aria-pressed=true] { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+#cases small { opacity:.75; font-size:11px; font-weight:400; } #gases.co2 { display:grid; gap:9px; max-width:620px; } #gases.co2 label { display:grid; grid-template-columns:170px 110px minmax(0,1fr); gap:10px; align-items:center; font-size:13px; } #gases.co2 small { color:var(--sub); }
+#stack.bsd .irow { justify-content:flex-start; } #stack.bsd .inlet { border-radius:0 0 3px 3px; } .bodyp { flex:1; } .purge { flex:1; } #stack.bsd .plate.bodyp .cells, .purge .cells { grid-template-columns:1fr 1fr; } .purge select { padding:2px 0; } .wf label { display:flex; gap:5px; align-items:center; } .wf input { width:56px; padding:1px 5px; color:var(--text); appearance:textfield; } #stack.bsd .wf { flex:none; height:30px; margin:0 14px; } #stack.scp .irow { justify-content:center; } #stack.scp .irow:first-child { justify-content:flex-end; } #stack.scp .irow:last-child { justify-content:flex-start; border-bottom:0; } #stack.scp .wf { margin:0 26px; } .outl { border-radius:0 0 3px 3px; }
+#stack.scp .irow:nth-child(5), #stack.scp .irow:nth-child(5) .gap { background:var(--metal); } #stack.bsd .irow:first-child { border-top:5px solid var(--metal); } #stack.bsd .irow:last-child { border-bottom:0; } #stack.scp .irow:nth-child(2) { border-top:5px solid var(--metal); }
+@media (max-width:620px) { #types { grid-template-columns:minmax(0,1fr); } #gases.co2 label { grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr); } }
+@container (max-width:420px) { #stack.bsd .wf { flex-wrap:wrap; height:auto; padding:3px 0; gap:2px 8px; } }
 </style>
 </head>
 <body>
@@ -93,32 +101,34 @@ b.q1::before, b.q2::before, b.q3::before { content:''; display:inline-block; wid
   <div id="casebar"><div id="cases" role="group" aria-label="Cases"></div><div class="cbtn"><button type="button" id="newCase">+ New Case</button><button type="button" id="copyCase">Copy Case</button><button type="button" id="delCase">Delete Case</button></div></div>
   <div id="pg-calc" class="page">
   <form id="form" autocomplete="off">
+    <section id="typebox"><h2>Chamber Type</h2><div id="types" role="group" aria-label="Chamber Type"></div></section>
     <section id="gasbox">
       <div><label>Case Name<input id="title" type="text" maxlength="60"></label><div id="todo"><span role="status"></span><button type="button" id="fill">Fill Example</button></div></div>
-      <div><h2>Gas Recipe <small>Flow: sccm</small> <button type="button" id="addGas">+ Gas</button></h2>
+      <div><h2><span id="recipe">Gas Recipe</span> <small>Flow: sccm</small> <button type="button" id="addGas">+ Gas</button></h2>
         <div id="gases"></div></div>
     </section>
     <section id="cvbox"><div id="cv">
       <div id="incol"><div class="ch"><h2>Hardware <small>mm</small></h2>
-        <label class="sw"><input type="checkbox" id="on-ba" data-on="baOn">Baffle</label><label class="sw"><input type="checkbox" id="on-bk" data-on="bkOn">Blocker Plate</label><label class="sw"><input type="checkbox" id="on-s2" data-on="s2On">Showerhead 2</label></div>
+        <label class="sw" data-ch="fsp bsd"><input type="checkbox" id="on-ba" data-on="baOn">Baffle</label><label class="sw" data-ch="fsp bsd"><input type="checkbox" id="on-bk" data-on="bkOn">Blocker Plate</label><label class="sw" data-ch="fsp bsd"><input type="checkbox" id="on-s2" data-on="s2On">Showerhead 2</label></div>
         <div id="stack"></div></div>
       <div id="cvcol"><div class="ch"><h2>Chamber Control Volume</h2></div><div id="diagram"></div></div>
       <div id="zncol"><div class="ch"><h2>Zones</h2></div><div id="zones"></div></div>
     </div>
-      <p class="note">번호는 아래 결과표의 구간, 기호(G, ØD 등)는 같은 줄 입력칸의 기호와 같습니다. 파란 화살표는 가스 흐름, 보라색 점선은 Control Volume 경계입니다. 그림은 넣은 Plate Ø, Hole Count, Hole Ø, Hole Length에 따라 바뀝니다. 보기 쉽게 조절하므로 실제 비율과는 다르고, 홀이 많으면 줄여서 그립니다.</p></section>
+      <p class="note">번호는 아래 결과표의 구간, 기호(G, ØD 등)는 같은 줄 입력칸의 기호와 같습니다. 파란 화살표는 가스 흐름, 보라색 점선은 Control Volume 경계입니다. 그림은 넣은 치수에 따라 바뀝니다. 보기 쉽게 조절하므로 실제 비율과는 다르고, 홀이 많으면 줄여서 그립니다.</p></section>
   </form>
   <section id="errors" hidden role="alert"><h2>Check Inputs</h2><ul></ul></section>
   <section id="wait" hidden><h2>Results</h2><p>노란색 칸을 모두 입력하면 여기에 결과가 나옵니다.</p><p class="note">남은 칸: <span></span></p></section>
   <div id="out">
     <section class="kpis" id="kpis"></section>
     <section><h2>Results by Zone</h2><div class="scroll" id="table"></div>
-      <p class="note">빨간색은 Mach 1 이상입니다. Re 2300 미만은 Laminar, 4000 초과는 Turbulent, 그 사이는 Transitional로 구분합니다.</p></section>
+      <p class="note"><span data-ch="fsp bsd">빨간색은 Mach 1 이상입니다. </span><span data-ch="scp">빨간색은 초임계 상태가 아닌 구간입니다. </span>Re 2300 미만은 Laminar, 4000 초과는 Turbulent, 그 사이는 Transitional로 구분합니다.</p></section>
     <section><h2>Checks</h2><div id="checks"></div></section>
   </div>
   </div>
   <div id="pg-analysis" class="page" hidden>
     <section><h2>Flow Characteristics</h2><div id="an-find" class="find"></div>
       <p class="note">계산값으로 자동 작성한 해석입니다. 소용돌이, 재순환, Inlet 제트처럼 이 계산에 없는 현상은 나타나지 않으므로 CFD로 확인해야 합니다.</p></section>
+    <div class="page" data-ch="fsp bsd">
     <section><h2>Pressure, Velocity, Residence Time</h2><div class="g2"><div><div id="an-dp"></div><div id="an-tau"></div></div><div id="an-vel" class="chart"></div></div></section>
     <section><h2>Inside Showerhead</h2><div class="charts"><div id="an-holes" class="chart"></div><div id="an-sh" class="chart"></div><div id="an-radial" class="chart"></div></div>
       <p class="note">Hole Flow가 0에서 벗어날수록 그 반경의 홀로 가스가 더(+) 또는 덜(−) 지나갑니다. 앞쪽 판의 편차가 Showerhead에서 얼마나 줄어드는지 비교하세요. Radial Velocity가 한 반경에서 꺾이는 것은 판 둘레 틈의 유량을 틈 가운데 한 곳에 모아 계산하기 때문입니다.</p>
@@ -127,22 +137,38 @@ b.q1::before, b.q2::before, b.q3::before { content:''; display:inline-block; wid
       <p class="note">색은 속도 크기입니다. 이웃한 두 유선 사이로 Showerhead 전체 유량의 10%가 지나갑니다. 높이는 실제보다 크게 늘려 그렸습니다.</p>
       <div class="charts"><div id="an-T" class="chart"></div><div id="an-u" class="chart"></div><div id="an-dim"></div></div>
       <details><summary>Data Table</summary><div id="an-profile"></div></details></section>
+    <section data-ch="bsd"><h2>Front Side Protection</h2><div class="g2"><div id="an-front" class="chart"></div><div id="an-ftable"></div></div>
+      <p class="note">Wafer 끝에서 안쪽으로 확산해 들어오는 공정 가스의 농도입니다(Wafer 끝 = 100%). Front Gap의 높이보다 짧은 거리에서는 높이 방향 분포를 무시할 수 없어 참고용입니다.</p></section>
     <section><h2>Flow Regime</h2><div id="an-reg" class="chart"></div></section>
+    </div>
+    <div class="page" data-ch="scp">
+    <section><h2>Pressure, Velocity, Residence Time</h2><div class="g2"><div><div id="sc-dp"></div><div id="sc-tau"></div></div><div id="sc-vel" class="chart"></div></div></section>
+    <section><h2>Above and below Wafer</h2><div class="charts"><div id="sc-u" class="chart"></div><div id="sc-T" class="chart"></div><div id="sc-rho" class="chart"></div></div>
+      <p class="note">Velocity는 높이 방향 평균입니다. 부력으로 생기는 흐름은 들어 있지 않습니다.</p></section>
+    <section><h2>Vent</h2><div class="g2"><div id="sc-vent" class="chart"></div><div id="sc-vtable"></div></div>
+      <p class="note">실제 온도는 Constant Temp.와 No Heat 선 사이에 있습니다. 빠르게 비울수록 No Heat 선에 가까워지고, 이 선이 Saturation 선과 겹치는 구간에서는 액체가 생깁니다. 0.52 MPa 아래에서는 드라이아이스가 생길 수 있어 계산하지 않습니다.</p></section>
+    </div>
     <section id="an-cmp" hidden><h2>Case Comparison</h2><div></div></section>
   </div>
   <div id="pg-process" class="page" hidden><div id="proc" class="page"></div>
-    <section><h2>Assumptions and Limits</h2><ul>
+    <section data-ch="fsp bsd"><h2>Assumptions and Limits</h2><ul>
         <li>정상상태, 축대칭을 가정한 간이 계산입니다. CFD 전에 조건과 설계를 빠르게 비교하는 용도입니다.</li>
-        <li>유로 순서는 Inlet → Baffle → Blocker Plate → Showerhead(1~2개) → Spacing → Exhaust입니다. 압력은 Chamber에서 Inlet 방향으로 거슬러 계산합니다.</li>
+        <li data-ch="bsd">구조: 가스가 아래에서 위로 흐르고, Wafer는 가장자리의 Support Ring이 받치며, 위쪽 Purge Plate가 Wafer 앞면에 Purge 가스를 고르게 흘린다고 봅니다. 배기는 Body 옆 통로로 내려갑니다. 장비 구조가 다르면 결과를 쓰지 마세요.</li>
+        <li data-ch="bsd">유로 순서는 Inlet → Baffle → Blocker Plate → Showerhead(1~2개) → Spacing → Exhaust이고, 뒤집힌 것 말고는 Front Side Process와 같은 식을 씁니다. 중력이 압력과 속도에 주는 영향은 작아서 넣지 않습니다.</li>
+        <li data-ch="bsd">Body의 안쪽 벽, Baffle, Blocker Plate, Showerhead는 모두 Body Temp.와 같다고 봅니다. Wafer 온도는 복사의 영향이 커서 계산하지 않고 입력한 Wafer Temp.를 씁니다.</li>
+        <li data-ch="bsd">Support Ring이 가스 흐름을 막거나 Wafer 가장자리를 가리는 영향, 링과 Wafer 사이로 새는 가스는 계산하지 않습니다.</li>
+        <li data-ch="bsd">앞면으로 들어오는 공정 가스는 Purge 흐름을 거슬러 확산하는 양만 계산합니다. 농도는 Front Gap의 높이 방향으로 고르고, Wafer 지름만큼의 Purge Plate에서 가스가 고르게 나온다고 봅니다. 소용돌이로 끌려 들어오는 가스와 증착되어 없어지는 가스는 넣지 않습니다. 확산계수는 Chapman-Enskog 식이고 오차는 약 10%입니다.</li>
+        <li data-ch="bsd">Wafer Lift는 뒷면과 앞면의 평균 압력차를 Wafer 무게(17.7 Pa)로 나눈 값입니다. 정전기력, 링의 마찰, 펌핑 중 압력 변화는 넣지 않습니다.</li>
+        <li data-ch="fsp">유로 순서는 Inlet → Baffle → Blocker Plate → Showerhead(1~2개) → Spacing → Exhaust입니다. 압력은 Chamber에서 Inlet 방향으로 거슬러 계산합니다.</li>
         <li>내부 공간을 반경 방향으로 나누어 각 판의 Hole, Edge Gap(판 둘레 틈), 옆으로 퍼지는 흐름을 동시에 풀고 Showerhead 홀 유량 분포를 구합니다. Inlet, Hole, Edge Gap은 압축성을 포함하고, 저압에서는 희박기체 보정을 적용합니다.</li>
         <li>내부 공간에서는 점성에 의한 압력 손실만 계산합니다. Inlet 제트의 충돌, 유동 관성, 소용돌이는 반영하지 않으므로 Inlet 부근 분포는 CFD로 확인해야 합니다.</li>
         <li>홀은 판의 중심(원점)에 1개가 있고, 거기서부터 Plate Ø 전체에 같은 간격으로 뚫려 있다고 봅니다. 한 판의 홀은 크기와 모양이 모두 같습니다. Baffle과 Blocker Plate가 놓이는 내부 공간의 지름은 바로 아래 Showerhead(2개이면 Showerhead 1)의 Plate Ø와 같다고 봅니다. 두 Showerhead 사이 공간의 지름은 둘 중 큰 쪽입니다.</li>
         <li>Hole Type: Chamfer는 원뿔 구간의 마찰을 계산하고, Hourglass는 가장 좁은 구간만 계산합니다. Hourglass의 Thickness는 Baffle과 Blocker Plate의 Edge Gap 계산에만 쓰고, Showerhead에서는 그림에만 씁니다. Step은 지름이 한 번 바뀌는 홀이고 두 구간을 이어서 계산합니다. Chamfer와 Hourglass의 홀 입구와 출구 값은 좁은 구간의 값입니다.</li>
-        <li>Inlet의 가스 온도는 일정하고, Lid 안쪽 벽, Baffle, Blocker Plate, Showerhead(2개이면 둘 다)는 모두 Lid Temp.와 같다고 봅니다. Heater의 열로 Showerhead가 Lid보다 뜨거워지는 것은 반영하지 않습니다.</li>
-        <li>Heater Ø와 두께, Chamber Inner Diameter와 Wall Temp.는 Exhaust의 가스 온도와 속도에만 쓰입니다. 앞 구간의 결과는 바뀌지 않습니다. Wafer 끝에서 통로 입구까지의 온도 변화는 반영하지 않습니다.</li>
-        <li>Wafer는 Heater 안에 들어가 있고, 윗면이 Heater Edge 면과 같은 높이라고 봅니다. Spacing은 Showerhead부터 이 면까지의 거리이고, 가스가 흐르는 높이와 같습니다. Wafer와 Heater Edge 사이 틈으로 드나드는 가스는 계산하지 않습니다.</li>
-        <li>Heater Thickness는 Edge 면부터 Heater 하부면까지입니다.</li>
-        <li>Wafer 온도는 Heater Temp.와 같다고 봅니다. 실제 Wafer는 이보다 차가우므로 Spacing의 가스 온도와 Heat Flux가 실제보다 높게 나올 수 있습니다.</li>
+        <li data-ch="fsp">Inlet의 가스 온도는 일정하고, Lid 안쪽 벽, Baffle, Blocker Plate, Showerhead(2개이면 둘 다)는 모두 Lid Temp.와 같다고 봅니다. Heater의 열로 Showerhead가 Lid보다 뜨거워지는 것은 반영하지 않습니다.</li>
+        <li data-ch="fsp">Heater Ø와 두께, Chamber Inner Diameter와 Wall Temp.는 Exhaust의 가스 온도와 속도에만 쓰입니다. 앞 구간의 결과는 바뀌지 않습니다. Wafer 끝에서 통로 입구까지의 온도 변화는 반영하지 않습니다.</li>
+        <li data-ch="fsp">Wafer는 Heater 안에 들어가 있고, 윗면이 Heater Edge 면과 같은 높이라고 봅니다. Spacing은 Showerhead부터 이 면까지의 거리이고, 가스가 흐르는 높이와 같습니다. Wafer와 Heater Edge 사이 틈으로 드나드는 가스는 계산하지 않습니다.</li>
+        <li data-ch="fsp">Heater Thickness는 Edge 면부터 Heater 하부면까지입니다.</li>
+        <li data-ch="fsp">Wafer 온도는 Heater Temp.와 같다고 봅니다. 실제 Wafer는 이보다 차가우므로 Spacing의 가스 온도와 Heat Flux가 실제보다 높게 나올 수 있습니다.</li>
         <li>Spacing에서는 가스가 전체 면적에서 고르게 내려온다고 보고 속도와 온도 분포를 풉니다. 홀별 제트는 나타나지 않습니다.</li>
         <li>Max Velocity는 완전 발달한 속도 분포를 가정한 값입니다(층류 원형 홀은 평균의 2배, 좁은 틈은 1.5배, 난류는 약 1.2배, 저압 미끄럼 반영). 홀이 짧거나 음속에 가까우면 실제 최고속도는 이보다 낮습니다. 판에서는 유량이 가장 많은 홀, 내부 공간과 Spacing에서는 가장 빠른 반경을 기준으로 하고, Re도 그 위치의 단면 평균속도로 계산합니다. Spacing의 분포는 직접 푼 값입니다.</li>
         <li>Mach는 최고속도와 평균속도로 각각 계산합니다. 평균속도가 음속에 도달하면 계산상 Mach 1에서 멈춥니다.</li>
@@ -154,6 +180,19 @@ b.q1::before, b.q2::before, b.q3::before { content:''; display:inline-block; wid
         <li>측정 범위보다 뜨거운 구간은 이론식으로 늘린 값이고, 고온에서 분해되는 가스(SiH₄, TEOS 등)도 분해되지 않은 분자로 계산합니다.</li>
         <li>상온에서 액체인 가스(TEOS, OMCTS 등)가 찬 부품에서 응축되는지는 계산하지 않습니다.</li>
       </ul></section>
+    <section data-ch="scp"><h2>Assumptions and Limits</h2><ul>
+        <li>구조: CO₂가 위쪽 중심으로 들어와 Wafer 위에서 바깥으로 퍼지고, 둘레 틈을 지나 Wafer 아래에서 중심으로 모여 아래쪽으로 나간다고 봅니다. 옆에서 옆으로 흐르거나 공급구가 여러 개인 장비에는 맞지 않습니다.</li>
+        <li>압력과 유량이 일정한 상태의 축대칭 계산입니다. 가압과 감압은 시작과 끝 상태의 차이로만 계산합니다.</li>
+        <li>순수 CO₂만 계산합니다. IPA가 섞이면 임계점, 밀도, 점도가 달라지고, 섞이고 씻겨 나가는 과정은 계산하지 않습니다.</li>
+        <li>물성은 압력과 온도로 구하지만 압력 손실이 작다고 보고 모든 구간에서 Process Pressure를 씁니다.</li>
+        <li>Chamber 안쪽 벽과 Wafer는 모두 Chamber Temp.와 같다고 봅니다.</li>
+        <li>Gap은 평행한 판 사이의 흐름으로 봅니다. 난류는 매끈한 벽의 Blasius 식과 Gnielinski 식을 쓰고, Inlet에서 Wafer로 부딪히는 제트와 Wafer 지지대의 영향은 넣지 않습니다.</li>
+        <li>초임계 CO₂는 온도에 따라 밀도가 크게 변해 부력이 강합니다. 이 계산에는 부력으로 생기는 흐름이 없으므로 Ri가 1보다 크면 CFD로 확인해야 합니다.</li>
+        <li>Volume Exchange Time은 안에 있는 CO₂의 양을 유량으로 나눈 값입니다. 완전히 섞이는 흐름이라면 안쪽 유체의 95%를 바꾸는 데 약 3배가 걸립니다.</li>
+        <li>Fill Time은 대기압의 CO₂에서 Process Pressure까지 같은 유량으로 채우는 시간이고, 온도는 Chamber Temp.로 일정하다고 봅니다.</li>
+        <li>Vent의 No Heat 선은 열을 전혀 받지 못하는 가장 나쁜 경우입니다. Heat Needed는 비우는 동안 CO₂ 온도를 Chamber Temp.로 유지하는 데 필요한 평균 열입니다.</li>
+        <li>용기의 강도, 밀봉, 안전 기준은 다루지 않습니다.</li>
+</ul></section>
   </div>
   <div id="pg-ref" class="page" hidden>
     <section><h2>Gas Properties</h2><div class="ctl"><label>Temperature <input type="number" id="ref-T" min="0" max="1000" step="10"> °C</label><label>Pressure <input type="number" id="ref-P" min="0.1" max="800000" step="any"> mTorr</label><label>Graph <select id="ref-prop"><option value="mu">Viscosity</option><option value="k">Thermal Conductivity</option><option value="cp">Molar Cp</option></select></label></div>
@@ -163,11 +202,15 @@ b.q1::before, b.q2::before, b.q3::before { content:''; display:inline-block; wid
       <details><summary>Reference Data Comparison</summary><div id="ref-nist"></div><p class="note">계산값 / 기준값. 저압 값이며 자료마다 있는 물성만 비교합니다.</p></details></section>
     <section><h2>Solid Properties</h2><div id="ref-solid"></div><p class="note">참고용 대표값이며 이 계산기의 계산에는 쓰지 않습니다. 등급, 순도, 열처리에 따라 다르므로 설계에는 공급사 자료를 쓰세요.</p></section>
     <section><h2>Liquid Properties</h2><div id="ref-liquid"></div><p class="note">25°C 대표값이며 이 계산기의 계산에는 쓰지 않습니다. Dynamic Viscosity와 Pr은 표의 값으로 계산했습니다. 점도는 온도에 따라 크게 달라지므로 설계에는 공급사 자료를 쓰세요.</p></section>
+    <section><h2>Supercritical CO₂ Properties</h2><div class="ctl"><label>Pressure <input type="number" id="ref-xP" min="0.1" max="40" step="any"> MPa</label></div><div class="g2"><div id="ref-co2"></div><div id="ref-co2c" class="chart"></div></div>
+      <p class="note">임계점 30.98°C, 7.377 MPa. 10~200°C, 0.1~40 MPa에서 기준값(CoolProp)과 밀도 0.01%, Cp 0.1%, 열전도도 2%, 점도 3% 이내로 일치합니다.</p></section>
     <section><h2>Theory</h2><div id="ref-theory"></div></section>
     <div class="g2"><section><h2>Criteria</h2><div id="ref-limits"></div></section><section><h2>Constants and Units</h2><div id="ref-consts"></div></section></div>
     <section><h2>Verification</h2><ul>
         <li>이론해와 비교: Hagen-Poiseuille 유동 1%, 지름이 바뀌는 홀 0.1%, 평행 틈 열전달 2.5%, 자유분자 관 유동 2%, 평행 틈 유동 1%, 윤활 이론 1%, 비점성 정체 유동 8% 이내입니다.</li>
         <li>희박기체 관 유량은 볼츠만 방정식 해와 2.5% 이내로 일치합니다 <button type="button" class="cite" data-ref="3">[3]</button>.</li>
+        <li>초임계: 가열량과 엔탈피 변화가 0.1% 이내로 일치하고, 열 없이 비울 때 엔트로피가 일정한지 확인했습니다.</li>
+        <li>확산계수: N₂–Ar, O₂–N₂, H₂–N₂, He–Ar의 문헌값과 8% 이내로 일치합니다.</li>
         <li>보존 법칙: 모든 판에서 질량, Spacing에서 에너지와 운동량이 보존되는지 확인했습니다.</li>
         <li>CFD와 실측 비교는 아직 하지 않았습니다.</li></ul></section>
     <section><h2>Literature</h2><ol id="ref-list"></ol></section>
@@ -439,6 +482,12 @@ function recipe(gases, db) {
   const sccm = n.reduce((a, b) => a + b, 0), mdot = m.reduce((a, b) => a + b, 0);
   return { sccm, mdot, rows: gases.map((_, i) => ({ sccm: n[i], m: m[i], x: sccm ? n[i] / sccm : 0, w: mdot ? m[i] / mdot : 0 })) };
 }
+// 두 가스의 상호 확산계수 [m²/s]. Chapman-Enskog 식, 충돌적분은 Neufeld 등
+function diffusivity(a, b, P, T) {
+  const s = (a.sigma + b.sigma) / 2, t = T / Math.sqrt(a.eps * b.eps), M = 2 / (1 / a.M + 1 / b.M);
+  const om = 1.06036 / t ** 0.1561 + 0.193 / Math.exp(0.47635 * t) + 1.03587 / Math.exp(1.52996 * t) + 1.76474 / Math.exp(3.89411 * t);
+  return 2.66e-7 * T ** 1.5 / (P / 1e5 * Math.sqrt(M) * s * s * om);
+}
 const rhoOf = (p, P, T) => P * p.M / (R * T);
 const mfp = (p, P, T) => p.mu / P * Math.sqrt(Math.PI * R * T / (2 * p.M));
 const sound = (p, T) => Math.sqrt(p.gamma * R * T / p.M);
@@ -645,6 +694,14 @@ const slitNu = gz => 7.54 + 0.03 * gz / (1 + 0.016 * gz ** (2 / 3));
 
 // ---------- 전체 계산 ----------
 const WAFER_D = 300, WAFER_T = 0.775; // 고정 치수 [mm]
+const WAFER_W = 2329 * WAFER_T * 1e-3 * 9.80665; // Wafer 무게 / 면적 [Pa]. 실리콘 밀도 2329 kg/m³
+// 챔버 유형: [이름, 약자, 설명]
+const CHAMBERS = {
+  fsp: ['Front Side Process', 'FSP', '위쪽 Showerhead로 Wafer 앞면을 증착하거나 식각'],
+  bsd: ['Back Side Deposition', 'BSD', '아래쪽 Showerhead로 Wafer 뒷면을 증착하고 앞면은 Purge 가스로 보호'],
+  scp: ['Supercritical Process', 'SCP', '고압의 초임계 CO₂로 건조하거나 세정'],
+};
+const chamberOf = inp => Object.hasOwn(CHAMBERS, inp.chamber ?? '') ? inp.chamber : 'fsp';
 const plateFields = (k, n) => ({
   [k + 'D']: [n.replace(' Plate', '') + ' Plate Ø', 'mm', k[0] === 's' ? 10 : 5, 2000],
   [k + 'H']: [n + ' Hole Ø', 'mm', 0.02, 100], [k + 'L']: [n + ' Hole Length', 'mm', 0.1, 200], [k + 'N']: [n + ' Hole Count', 'ea', k[0] === 's' ? 1 : 0, 1e6],
@@ -661,9 +718,18 @@ const FIELDS = { // 입력 이름: [표시 이름, 단위, 최소, 최대]
   gbk: ['Gap above Blocker Plate', 'mm', 0.2, 500], ...plateFields('bk', 'Blocker Plate'),
   gs1: ['Gap above Showerhead 1', 'mm', 0.2, 500], ...plateFields('s1', 'Showerhead 1'),
   gs2: ['Gap above Showerhead 2', 'mm', 0.2, 500], ...plateFields('s2', 'Showerhead 2'),
+  // Back Side Deposition: 가스 공급부 전체(Body), Wafer 온도, 앞면을 보호하는 Purge Plate
+  bdD: ['Body Ø', 'mm', 20, 2000], bdL: ['Body Height', 'mm', 0.5, 1000], Twf: ['Wafer Temp.', '°C', 0, 1200],
+  gpp: ['Front Gap (Wafer–Purge Plate)', 'mm', 0.2, 200], Tpp: ['Purge Plate Temp.', '°C', 0, 1200], Qpp: ['Purge Flow', 'sccm', 0, 1e6],
   heaterD: ['Heater Ø', 'mm', WAFER_D + 1, 2000], heaterL: ['Heater Thickness', 'mm', 0.5, 500],
   chamberD: ['Chamber Inner Diameter', 'mm', 10, 3000], Tch: ['Chamber Wall Temp.', '°C', 0, 800],
+  // Supercritical Process (x로 시작)
+  xM: ['CO₂ Flow', 'kg/min', 0.001, 100], xP: ['Process Pressure', 'MPa', 7.4, 40], xV: ['Vent Time', 's', 1, 36000],
+  xTin: ['Inlet Fluid Temp.', '°C', 0, 200], xInD: ['Inlet Ø', 'mm', 0.5, 200], xInL: ['Inlet Length', 'mm', 0, 10000],
+  xGu: ['Upper Gap', 'mm', 0.5, 200], xGl: ['Lower Gap', 'mm', 0.5, 200], xD: ['Chamber Inner Diameter', 'mm', WAFER_D + 1, 1000], xTw: ['Chamber Temp.', '°C', 0, 200],
+  xOutD: ['Outlet Ø', 'mm', 0.5, 200], xOutL: ['Outlet Length', 'mm', 0, 10000],
 };
+const ONLY = { Theater: 'fsp', heaterD: 'fsp', heaterL: 'fsp', bdD: 'bsd', bdL: 'bsd', Twf: 'bsd', gpp: 'bsd', Tpp: 'bsd', Qpp: 'bsd' }; // 한 유형에서만 쓰는 입력
 const PLATES = ['ba', 'bk', 's1', 's2']; // 유로 순서
 const isOn = (inp, k) => k === 's1' || !!inp[k + 'On'];
 const partOf = f => (f.match(/^g?(ba|bk|s1|s2)/) || [])[1]; // 입력 이름이 속한 판
@@ -671,10 +737,11 @@ const partOf = f => (f.match(/^g?(ba|bk|s1|s2)/) || [])[1]; // 입력 이름이 
 const HOLES = { straight: 'Straight Hole', top: 'Top Chamfer', bottom: 'Bottom Chamfer', glass: 'Hourglass', step: 'Step Hole' };
 const HOLE_EXTRA = { C: ['top', 'bottom'], F: ['top', 'bottom'], E: ['step'], M: ['step'], P: ['glass'] };
 const holeType = (inp, k) => Object.hasOwn(HOLES, inp[k + 'Y'] ?? '') ? inp[k + 'Y'] : 'straight';
-const usesField = (inp, f) => { const k = partOf(f); return !k || isOn(inp, k) && (f[0] === 'g' || !HOLE_EXTRA[f[2]] || HOLE_EXTRA[f[2]].includes(holeType(inp, k))); };
+const usesField = (inp, f) => { const k = partOf(f), ch = chamberOf(inp); if (ch === 'scp' || f[0] === 'x') return ch === 'scp' && f[0] === 'x'; if (ONLY[f] && ONLY[f] !== ch) return false; return !k || isOn(inp, k) && (f[0] === 'g' || !HOLE_EXTRA[f[2]] || HOLE_EXTRA[f[2]].includes(holeType(inp, k))); };
 const fieldName = (inp, f) => {
   const k = partOf(f), pre = k && f[0] !== 'g' && 'HL'.includes(f[2]) ? { step: 'Upper Hole', glass: 'Min. Hole' }[holeType(inp, k)] : 0, n = pre ? FIELDS[f][0].replace('Hole', pre) : FIELDS[f][0];
-  return inp.s2On ? n : n.replace('Showerhead 1', 'Showerhead');
+  const q = chamberOf(inp) === 'bsd' ? n.replace('Gap above', 'Gap below').replace('Lid', 'Body').replace('Showerhead–Heater', 'Showerhead–Wafer') : n;
+  return inp.s2On ? q : q.replace('Showerhead 1', 'Showerhead');
 };
 // 홀을 위에서부터 나눈 구간 {d, L, Lf} [m]와 판 두께. Lf: 같은 저항을 갖는 지름 d의 길이. 원뿔은 ∫(d/D)⁴dz를 푼 값(층류)
 function holeShape(inp, k) {
@@ -687,7 +754,7 @@ function holeShape(inp, k) {
 const plateName = (inp, k) => ({ ba: 'Baffle', bk: 'Blocker Plate', s1: inp.s2On ? 'Showerhead 1' : 'Showerhead', s2: 'Showerhead 2' })[k];
 const filledIn = v => typeof v === 'number' && isFinite(v);
 // 아직 입력하지 않은 칸의 이름
-const blanks = inp => [...inp.gases.flatMap((g, i) => [...(g.id ? [] : [`Gas ${i + 1}`]), ...(filledIn(g.sccm) ? [] : [`Gas ${i + 1} Flow`])]), ...Object.keys(FIELDS).filter(k => usesField(inp, k) && !filledIn(inp[k])).map(k => fieldName(inp, k))];
+const blanks = inp => [...(chamberOf(inp) === 'scp' ? [] : inp.gases).flatMap((g, i) => [...(g.id ? [] : [`Gas ${i + 1}`]), ...(filledIn(g.sccm) ? [] : [`Gas ${i + 1} Flow`])]), ...Object.keys(FIELDS).filter(k => usesField(inp, k) && !filledIn(inp[k])).map(k => fieldName(inp, k)), ...(chamberOf(inp) === 'bsd' && !inp.pgId ? ['Purge Gas'] : [])];
 // 오류 문장. 앞에서부터 blanks()의 개수만큼은 빈 칸, 그 뒤는 잘못된 값이다
 function validate(inp, db) {
   const e = blanks(inp).map(n => `${n}: 값을 입력하세요.`);
@@ -697,12 +764,20 @@ function validate(inp, db) {
     if (v < lo || v > hi) e.push(`${n}: ${lo}~${hi} ${u} 범위로 입력하세요.`);
     else if (/N$/.test(k) && v % 1) e.push(`${n}: 정수로 입력하세요.`);
   }
+  const ch = chamberOf(inp), bsd = ch === 'bsd';
+  if (ch === 'scp') {
+    if (e.length) return e;
+    for (const k of ['xInD', 'xOutD']) if (inp[k] >= WAFER_D) e.push(`${fieldName(inp, k)}: Wafer Ø ${WAFER_D} mm보다 작아야 합니다.`);
+    return e;
+  }
+  if (bsd && inp.pgId && !db[inp.pgId]) e.push('Purge Gas: 목록에 없는 가스입니다. 다른 가스를 고르세요.');
   if (inp.gases.every(g => filledIn(g.sccm)) && !inp.gases.some(g => g.sccm > 0)) e.push('Gas flow를 하나 이상 입력하세요.');
   if (inp.gases.some(g => g.sccm < 0)) e.push('Gas flow: 0 이상의 숫자를 입력하세요.');
   if (inp.gases.some(g => g.id && !db[g.id])) e.push('목록에 없는 가스가 있습니다. 다른 가스를 고르세요.');
   if (e.length) return e;
   const top = fieldName(inp, 's1D');
-  if (inp.chamberD <= inp.heaterD) e.push('Chamber Inner Diameter: Heater Ø보다 커야 합니다.');
+  if (inp.chamberD <= (bsd ? inp.bdD : inp.heaterD)) e.push(`Chamber Inner Diameter: ${bsd ? 'Body' : 'Heater'} Ø보다 커야 합니다.`);
+  if (bsd && inp.bdD < Math.max(inp.s1D, inp.s2On ? inp.s2D : 0)) e.push('Body Ø: Showerhead Plate Ø 이상이어야 합니다.');
   if (inp.inD >= inp.s1D) e.push(`Inlet Ø: ${top}보다 작아야 합니다.`);
   for (const k of PLATES) {
     if (!isOn(inp, k)) continue;
@@ -719,9 +794,9 @@ function validate(inp, db) {
 function solve(inp, db) {
   const errors = validate(inp, db);
   if (errors.length) return { errors };
-  const mm = 1e-3, K0 = 273.15, PI = Math.PI;
+  const mm = 1e-3, K0 = 273.15, PI = Math.PI, bsd = chamberOf(inp) === 'bsd'; // bsd: 같은 유로를 위아래로 뒤집은 구조. Lid 온도 자리에 Body 온도가 들어간다
   const { sccm, mdot, rows } = recipe(inp.gases, db), mix = inp.gases.map((g, i) => ({ g: db[g.id], x: rows[i].x })).filter(q => q.x > 0), props = T => mixture(mix, T);
-  const Pch = inp.Pch * TORR, Tin = inp.Tin + K0, Tw = inp.Theater + K0, Tch = inp.Tch + K0; // Wafer 온도는 알 수 없어 Heater 온도와 같다고 본다
+  const Pch = inp.Pch * TORR, Tin = inp.Tin + K0, Tw = (bsd ? inp.Twf : inp.Theater) + K0, Tch = inp.Tch + K0; // FSP의 Wafer 온도는 알 수 없어 Heater 온도와 같다고 본다
   // Wafer는 Heater 안에 들어가 있고 윗면이 Heater Edge 면과 같은 높이다 → 유로 높이 H = Spacing
   const Rw = WAFER_D * mm / 2, H = inp.spacing * MIL * mm, Rc = inp.s1D * mm / 2, di = inp.inD * mm, Li = inp.inL * mm;
   // 웨이퍼를 마주 보는 마지막 Showerhead. 홀은 판 전체에 고르게 있다고 본다. Rc: Showerhead 1 위 내부 공간의 반지름
@@ -733,7 +808,7 @@ function solve(inp, db) {
   const short = k => plateName(inp, k).replace(' Plate', '');
   const spaces = keys.map((k, i) => ({ h: inp['g' + k] * mm, R: k === 's2' ? Math.max(Rc, Rs) : Rc, below: k, name: k === 's2' ? 'Showerhead 1–2 Gap' : `${i ? short(keys[i - 1]) : 'Inlet'}–${short(k)} Gap` }));
   // 온도: 벽 온도가 Twall인 유로를 지난 가스 온도(NTU 법). 내부 공간의 벽, Baffle, Blocker Plate, Showerhead는 모두 Lid 온도
-  const heat = (Ta, Twall, hA) => { let Tb = Twall; for (let i = 0; i < 30; i++) { const p = props((Ta + Tb) / 2); Tb = Twall - (Twall - Ta) * Math.exp(-hA(p) / (mdot * p.cp)); } return Tb; };
+  const heat = (Ta, Twall, hA, props_ = props, m = mdot) => { let Tb = Twall; for (let i = 0; i < 30; i++) { const p = props_((Ta + Tb) / 2); Tb = Twall - (Twall - Ta) * Math.exp(-hA(p) / (m * p.cp)); } return Tb; };
   const holeHeat = (Ta, k, secs = shape[k].secs) => secs.reduce((T, { d: dh, L: l }) => { const n = inp[k + 'N'], g = mdot / (n * PI * dh * dh / 4); return heat(T, Tlid, p => { const Gz = dh / l * (g * dh / p.mu) * (p.cp * p.mu / p.k); return (3.66 + 0.0668 * Gz / (1 + 0.04 * Gz ** (2 / 3))) * p.k / dh * PI * dh * l * n; }); }, Ta);
   let Tg = Tin, T1o; // T1o: Showerhead가 2개일 때 Showerhead 1 홀 출구
   for (const sp of spaces) {
@@ -776,12 +851,12 @@ function solve(inp, db) {
 
   const st = [];
   // u: 평균속도, len: 수력지름. slit: 평행 틈, uTop: 가장 빠른 곳의 단면 평균속도(Re 기준), umax: 분포를 직접 푼 최고속도
-  const add = (id, name, P, T, u, len, desc, tau, { slit = false, uTop = u, umax } = {}) => {
-    const p = props(T), rho = rhoOf(p, P, T), Re = rho * uTop * len / p.mu, l = mfp(p, P, T), um = umax ?? uTop * peakFactor(Re, l / (slit ? len / 2 : len), slit);
+  const add = (id, name, P, T, u, len, desc, tau, { slit = false, uTop = u, umax, gas = props } = {}) => {
+    const p = gas(T), rho = rhoOf(p, P, T), Re = rho * uTop * len / p.mu, l = mfp(p, P, T), um = umax ?? uTop * peakFactor(Re, l / (slit ? len / 2 : len), slit);
     st.push({ id, name, P, T, u, umax: um, rho, mu: p.mu, k: p.k, cp: p.cp, Re, flow: Re < 2300 ? 'Laminar' : Re <= 4000 ? 'Transitional' : 'Turbulent', Ma: u / sound(p, T), MaMax: um / sound(p, T), Kn: l / len, mfp: l, tau, desc });
   };
   const holeTop = k => { const g = net.perHole[k].filter(v => v !== null), q = plates[k]; return Math.max(...g) / (q.mHole / q.N); }; // 유량이 가장 많은 홀 / 평균
-  const uOf = (m, P, T, A) => m / rhoOf(props(T), P, T) / A, fx = v => Number(v.toPrecision(3)).toString();
+  const uOf = (m, P, T, A, gas = props) => m / rhoOf(gas(T), P, T) / A, fx = v => Number(v.toPrecision(3)).toString();
   const u1 = uOf(mdot, pipe.Pup, Tin, Ai), u2 = uOf(mdot, pipe.Pexit, Tin, Ai);
   add('inIn', 'Inlet (in)', pipe.Pup, Tin, u1, di, '배관 입구');
   add('inOut', 'Inlet (out)', pipe.Pexit, Tin, u2, di, '배관 출구', Li / ((u1 + u2) / 2));
@@ -810,14 +885,36 @@ function solve(inp, db) {
   const tauW = PI * Rs * Rs * H * rhoOf(props(gap.Tmean), Pg, gap.Tmean) / mdot, rE = Math.min(Rw, Rs);
   add('gap', 'Spacing', Pg, gap.Tbulk, 2 / 3 * rE * gap.Vmean, 2 * H, `Wafer 위 평균. 반경 방향 속도, 최고는 중심에서 ${fx(rE * 1e3)} mm`, tauW, { slit: true, uTop: rE * gap.Vmean, umax: rE * gap.Vmax });
   add('wafer', 'Spacing (edge)', inside ? PgS + gap.Lam * (Rs * Rs - Rw * Rw) / 2 : Pch, gap.Tbulk, uw, 2 * H, '반경 방향 평균. 온도는 유량 가중 평균', tauW, { slit: true });
-  // Exhaust: Heater 옆면(T_HTR)과 Chamber 벽(T_CH) 사이 환형 통로. 길이 = Heater 두께(Edge 면~하부면)
-  const Dx = (inp.chamberD - inp.heaterD) * mm, Ax = PI / 4 * (inp.chamberD ** 2 - inp.heaterD ** 2) * mm * mm, Lx = inp.heaterL * mm, Sx = PI * (inp.chamberD + inp.heaterD) * mm * Lx;
-  const Twx = (inp.heaterD * Tw + inp.chamberD * Tch) / (inp.heaterD + inp.chamberD), Tex = heat(gap.Tbulk, Twx, p => slitNu(Dx / Lx * (mdot / Ax * Dx / p.mu) * (p.cp * p.mu / p.k)) * p.k / Dx * Sx);
-  add('exhaust', 'Exhaust', Pch, Tex, uOf(mdot, Pch, Tex, Ax), Dx, 'Heater와 Chamber 벽 사이 하강류. Heater 아랫면 높이 기준', Lx / uOf(mdot, Pch, (gap.Tbulk + Tex) / 2, Ax), { slit: true });
+  // 앞면 보호(BSD): Purge Plate에서 고르게 나온 가스가 Wafer 앞면 위를 지나 바깥으로 나간다
+  let front = null, mPg = 0, gasX = props, Tx0 = gap.Tbulk;
+  if (bsd) {
+    const pg = db[inp.pgId], pp = T => mixture([{ g: pg, x: 1 }], T), Hf = inp.gpp * mm, Tpp = inp.Tpp + K0; mPg = inp.Qpp * SCCM * pg.M * mm;
+    // 뒷면과 앞면의 압력 차이 ÷ Wafer 무게
+    const back = inside ? PgS + gap.Lam * (Rs * Rs - Rw * Rw / 2) / 2 : ((PgS + gap.Lam * Rs * Rs / 4) * Rs * Rs + (PgS + Pch) / 2 * (Rw * Rw - Rs * Rs)) / (Rw * Rw);
+    front = { name: pg.name, m: mPg, H: Hf, Tpp, back, P: Pch, gases: [] };
+    if (mPg > 0) {
+      let P = Pch, g; for (let i = 0; i < 3; i++) { g = solveGap(pp, P, mPg / (PI * Rw * Rw), Hf, Tpp, Tw); P = Pch + g.Lam * Rw * Rw / 4; }
+      const ue = uOf(mPg, Pch, g.Tbulk, 2 * PI * Rw * Hf, pp); Object.assign(front, { gap: g, P, ue });
+      add('front', 'Front Gap', P, g.Tbulk, 2 / 3 * Rw * g.Vmean, 2 * Hf, 'Wafer 앞면 위의 Purge 가스. 최고는 Wafer 끝', PI * Rw * Rw * Hf * rhoOf(pp(g.Tmean), P, g.Tmean) / mPg, { slit: true, uTop: Rw * g.Vmean, umax: Rw * g.Vmax, gas: pp });
+      // 끝에서 안쪽으로 확산하는 공정 가스: C/C끝 = exp(-(u끝 / 2RD)(R² - r²)). reach: 농도가 c배로 줄어드는 거리
+      front.gases = [...new Set(inp.gases.filter((q, i) => rows[i].x && q.id !== inp.pgId).map(q => q.id))].map(id => {
+        const D = diffusivity(db[id], pg, Pch, g.Tbulk), a = ue / (2 * Rw * D), reach = c => { const q = Rw * Rw - Math.log(1 / c) / a; return q > 0 ? Rw - Math.sqrt(q) : Rw; };
+        return { id, name: db[id].name, D, Pe: ue * Hf / D, reach, ratio: x => Math.exp(-a * (Rw * Rw - (Rw - x) ** 2)), d1: reach(.01), d01: reach(.001) };
+      }).sort((a, b) => b.d1 - a.d1);
+      const mol = [...mix.map((q, i) => ({ g: q.g, x: q.x * sccm })), { g: pg, x: inp.Qpp }], all = sccm + inp.Qpp; mol.forEach(q => { q.x /= all; }); gasX = T => mixture(mol, T);
+      const c1 = mdot * props(gap.Tbulk).cp, c2 = mPg * pp(g.Tbulk).cp; Tx0 = (c1 * gap.Tbulk + c2 * g.Tbulk) / (c1 + c2);
+    }
+    front.lift = (back - front.P) / WAFER_W;
+  }
+  // Exhaust: 안쪽 기둥(FSP: Heater 옆면, BSD: Body 옆면)과 Chamber 벽 사이 환형 통로를 내려간다. 길이 = Heater 두께 또는 Body 높이
+  const Dk = bsd ? inp.bdD : inp.heaterD, Tk = bsd ? Tlid : Tw, mx = mdot + mPg;
+  const Dx = (inp.chamberD - Dk) * mm, Ax = PI / 4 * (inp.chamberD ** 2 - Dk ** 2) * mm * mm, Lx = (bsd ? inp.bdL : inp.heaterL) * mm, Sx = PI * (inp.chamberD + Dk) * mm * Lx;
+  const Twx = (Dk * Tk + inp.chamberD * Tch) / (Dk + inp.chamberD), Tex = heat(Tx0, Twx, p => slitNu(Dx / Lx * (mx / Ax * Dx / p.mu) * (p.cp * p.mu / p.k)) * p.k / Dx * Sx, gasX, mx);
+  add('exhaust', 'Exhaust', Pch, Tex, uOf(mx, Pch, Tex, Ax, gasX), Dx, bsd ? 'Body와 Chamber 벽 사이 하강류. Purge 가스 포함, Body 아랫면 높이 기준' : 'Heater와 Chamber 벽 사이 하강류. Heater 아랫면 높이 기준', Lx / uOf(mx, Pch, (Tx0 + Tex) / 2, Ax, gasX), { slit: true, gas: gasX });
 
   // 판정 지표
   const O = Object.fromEntries(st.map(s => [s.id, s]));
-  const pm = props(gap.Tmean), rm = rhoOf(pm, Pg, gap.Tmean), dT = Math.max(0, Tw - Tlid);
+  const pm = props(gap.Tmean), rm = rhoOf(pm, Pg, gap.Tmean), dT = Math.max(0, bsd ? Tlid - Tw : Tw - Tlid); // 아래쪽이 뜨거울 때만 자연대류가 생긴다
   const Ra = 9.81 * dT / gap.Tmean * H ** 3 / ((pm.mu / rm) * (pm.k / (rm * pm.cp)));
   const uIn = uOf(mdot, spaces[0].Pc, Tin, PI * di * spaces[0].h), jet = 0.5 * O.inOut.rho * Math.max(u2, uIn) ** 2 / sh.dP * 100;
   const checks = [], chk = (level, title, text) => checks.push({ level, title, text });
@@ -830,21 +927,174 @@ function solve(inp, db) {
   if (sonic.length) chk('warn', 'Mach 1 Exceeded (Max Velocity)', `최고속도가 음속을 넘는 구간: ${list(sonic)}. 최고속도는 완전 발달 분포를 가정한 값이라 음속 부근에서는 실제보다 높게 나옵니다. CFD로 확인하세요.`);
   if (fast.length) chk('warn', 'Compressibility', `최고속도 Mach 0.3 초과 구간: ${list(fast)}. 등온으로 계산하므로 실제 온도와 속도는 다를 수 있습니다.`);
   if (O.inOut.Re > 2300) chk('warn', 'Turbulent Inlet', `Inlet Re = ${f(O.inOut.Re)}. 2300을 넘어 층류가 아닐 수 있습니다.`);
-  if (nu > 1) chk('warn', 'Showerhead Flow Non-uniformity', `Wafer 위 홀 유량의 불균일도가 ${f(nu, 2)}%입니다. ${last} 홀 차압을 높이거나 위쪽 Gap을 넓히면 줄어듭니다.`);
-  if (jet > 10) chk('warn', 'Inlet Jet', `Inlet 부근 동압이 ${last} 홀 차압의 ${f(jet, 2)}%입니다. 이 계산은 제트와 관성을 반영하지 않으므로 ${keys.length > 1 ? '위쪽 판이 제트를 충분히 막는지' : '중심부 홀에 유량이 몰리는지'} CFD로 확인하세요.`);
+  if (nu > 1) chk('warn', 'Showerhead Flow Non-uniformity', `Wafer 위 홀 유량의 불균일도가 ${f(nu, 2)}%입니다. ${last} 홀 차압을 높이거나 바로 앞 Gap을 넓히면 줄어듭니다.`);
+  if (jet > 10) chk('warn', 'Inlet Jet', `Inlet 부근 동압이 ${last} 홀 차압의 ${f(jet, 2)}%입니다. 이 계산은 제트와 관성을 반영하지 않으므로 ${keys.length > 1 ? '앞쪽 판이 제트를 충분히 막는지' : '중심부 홀에 유량이 몰리는지'} CFD로 확인하세요.`);
   plates.forEach(q => { if (q.by && q.N && q.mBy > q.mHole) chk('info', `Edge Bypass: ${nm(q)}`, `유량의 ${f(q.mBy / mdot * 100)}%가 홀이 아닌 Edge Gap으로 지나갑니다.`); });
   const slip = st.filter(s => /^(ho_|by_|shMid|shOut)/.test(s.id) && s.Kn > 0.01);
   if (slip.length) chk('info', 'Slip Flow', `Kn 0.01 초과 구간: ${list(slip)}. 압력 계산에 희박기체 보정을 적용했습니다.`);
   if (O.wafer.Kn > 0.05) chk('bad', 'Rarefied Spacing', 'Spacing의 Kn이 커서 연속체 가정이 맞지 않습니다. DSMC 등 희박기체 해석이 필요합니다.');
   else if (O.wafer.Kn > 0.005) chk('warn', 'Temperature Jump', 'Spacing의 Kn이 작지 않습니다. 벽면 온도 점프와 미끄럼은 반영하지 않습니다.');
   if (Math.abs(Tlid - Tho) > 5) chk('warn', 'Gas Temp. at Showerhead Exit', `홀을 나오는 가스가 ${last}보다 ${f(Math.abs(Tlid - Tho), 2)}°C ${Tho < Tlid ? '낮습니다' : '높습니다'}. Spacing 계산은 가스가 ${last} 온도로 들어온다고 가정합니다.`);
+  if (bsd) {
+    const w = front.gases[0], L = front.lift;
+    if (!mPg) chk('bad', 'No Purge', 'Purge Flow가 0이라 공정 가스가 확산으로 Wafer 앞면 전체에 퍼질 수 있습니다.');
+    else if (w && w.d1 > 0.003) chk('warn', 'Process Gas on Front Side', `${w.name}의 농도가 Wafer 끝에서 ${w.d1 >= Rw ? '중심까지 가도 1%로 줄지 않습니다' : `${f(w.d1 * 1e3)} mm 안쪽까지 끝 농도의 1%를 넘습니다`}. Purge Flow를 늘리거나 Front Gap을 줄이면 짧아집니다.`);
+    if (mPg && !front.gap.converged) chk('bad', 'Not Converged: Front Gap', 'Front Gap 계산이 수렴하지 않았습니다. 결과를 사용하지 마세요.');
+    if (L >= 1) chk('bad', 'Wafer Lift', `뒷면이 앞면보다 ${f(front.back - front.P)} Pa 높아 Wafer 무게(${f(WAFER_W)} Pa)를 넘습니다. Wafer가 뜰 수 있습니다.`);
+    else if (L > 0.3) chk('warn', 'Wafer Lift', `뒷면과 앞면의 압력차가 Wafer 무게의 ${f(L * 100, 2)}%입니다. 미끄러지거나 흔들릴 수 있습니다.`);
+    if (O.front?.Kn > 0.05) chk('bad', 'Rarefied Front Gap', 'Front Gap의 Kn이 커서 연속체 가정이 맞지 않습니다.');
+  }
   const est = f => [...new Set(inp.gases.filter((g, i) => rows[i].x && f(db[g.id].est)).map(g => db[g.id].name))].join(', '), eAll = est(e => e && e !== 'k'), eK = est(e => e === 'k');
   if (eAll || eK) chk('info', 'Estimated Gas Properties', [eAll && `${eAll}의 점도와 열전도도는 측정값이 아니라 추정값입니다. 오차는 점도 약 10~15%, 열전도도 약 25%로 봅니다.`, eK && `${eK}의 열전도도는 추정값입니다. 오차는 약 15%로 봅니다.`, '근거는 Reference의 Property Sources에 있습니다.'].filter(Boolean).join(' '));
   if (Ra > 1708) chk('warn', 'Natural Convection', `Spacing Ra = ${f(Ra)}. 1708을 넘어 자연대류가 생길 수 있으며 이 계산에는 반영되지 않습니다.`);
-  if (Rw > Rs) chk('warn', 'Showerhead smaller than Wafer', 'Wafer 바깥쪽에는 위에서 공급되는 가스가 없어 가장자리 분포가 달라질 수 있습니다.');
-  return { errors: [], endName: last, stations: st, gap, net, plates, spaces, dist, checks, end, rEdge: Math.min(Rw, Rs), mdot, sccm, recipe: rows, trace: { props, Tin, Tlid, T1o, Tw, Tch, Twx, Tex, Tpl, Tho, m0, Pg, PgS, Pc, Pch, Rs, Rw, Rc, H, Ah, N, d, choked: pipe.choked }, kpi: { dPhole: sh.dP, nu, jet, Ra, qWafer: gap.qWafer, tauGap: O.wafer.tau } };
+  if (Rw > Rs) chk('warn', 'Showerhead smaller than Wafer', 'Wafer 바깥쪽에는 마주 보는 홀이 없어 가장자리 분포가 달라질 수 있습니다.');
+  return { errors: [], chamber: chamberOf(inp), front, endName: last, stations: st, gap, net, plates, spaces, dist, checks, end, rEdge: Math.min(Rw, Rs), mdot, sccm, recipe: rows, trace: { props, gasX, Tx0, mx, Tin, Tlid, T1o, Tw, Tch, Twx, Tex, Tpl, Tho, m0, Pg, PgS, Pc, Pch, Rs, Rw, Rc, H, Ah, N, d, choked: pipe.choked }, kpi: { dPhole: sh.dP, nu, jet, Ra, qWafer: gap.qWafer, tauGap: O.wafer.tau } };
 }
-if (typeof module !== 'undefined') module.exports = { R, TORR, MIL, SCCM, FIELDS, recipe, slitNu, viscosity, conductivity, cpMolar, mixture, rhoOf, mfp, tubeFlow, rarefaction, upstreamPressure, peakFactor, elementFlux, holeShape, HOLES, solveNetwork, solveGap, solve, validate, blanks, isOn, plateName, PLATES, WAFER_D };
+if (typeof module !== 'undefined') module.exports = { CHAMBERS, chamberOf, WAFER_T, WAFER_W, usesField, friction, slitNu, diffusivity, R, TORR, MIL, SCCM, FIELDS, recipe, viscosity, conductivity, cpMolar, mixture, rhoOf, mfp, tubeFlow, rarefaction, upstreamPressure, peakFactor, elementFlux, holeShape, HOLES, solveNetwork, solveGap, solve, validate, blanks, isOn, plateName, PLATES, WAFER_D };
+
+// CO₂ 물성: 상태식 Span & Wagner (1996), 점도 Fenghour 등 (1998), 열전도도 Huber 등 (2016). 단위 SI, 유효 범위 약 0~200°C, 0.1~40 MPa
+const CO2 = { M: 0.0440098, R: 8.31451, Tc: 304.1282, Pc: 7.3773e6, rc: 467.6 };
+const CO2_N = [.388568232032, 2.93854759427, -5.5867188535, -.767531995925, .317290055804, .548033158978, .122794112203, 2.16589615432, 1.58417351097, -.231327054055, .0581169164314, -.553691372054, .489466159094, -.0242757398435, .0624947905017, -.121758602252, -.370556852701, -.0167758797004, -.11960736638, -.0456193625088, .0356127892703, -.00744277271321, -.00173957049024, -.0218101212895, .0243321665592, -.0374401334235, .143387157569, -.134919690833, -.0231512250535, .0123631254929, .00210583219729, -.000339585190264, .00559936517716, -.000303351180556];
+const CO2_D = [1, 1, 1, 1, 2, 2, 3, 1, 2, 4, 5, 5, 5, 6, 6, 6, 1, 1, 4, 4, 4, 7, 8, 2, 3, 3, 5, 5, 6, 7, 8, 10, 4, 8], CO2_T = [0, .75, 1, 2, .75, 2, .75, 1.5, 1.5, 2.5, 0, 1.5, 2, 0, 1, 2, 3, 6, 3, 6, 8, 6, 0, 7, 12, 16, 22, 24, 16, 24, 8, 2, 28, 14], CO2_L = [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 6];
+const CO2_G = [[-213.654886883, 2, 1, 25, 325, 1.16], [26641.5691493, 2, 0, 25, 300, 1.19], [-24027.2122046, 2, 1, 25, 300, 1.19], [-283.41603424, 3, 3, 15, 275, 1.25], [212.472844002, 3, 3, 20, 275, 1.22]]; // n, d, t, α, β, γ
+const CO2_A = [[-.666422765408, 3.5, .875, .3, .7, .3, 10, 275], [.726086323499, 3.5, .925, .3, .7, .3, 10, 275], [.0550686686128, 3, .875, .3, .7, 1, 12.5, 275]]; // n, a, b, β, A, B, C, D
+const CO2_0 = [[1.99427042, 3.15163], [.62105248, 6.1119], [.41195293, 6.77708], [1.04028922, 11.32384], [.08327678, 27.08792]];
+// 임계점 항: Δ^b·δ·ψ. 이웃 점의 차이로 미분한다(나머지 항은 직접 미분)
+const co2Crit = (d, t) => CO2_A.reduce((s, [n, a, b, be, A, B, C, D]) => { const y = (d - 1) ** 2, th = 1 - t + A * y ** (1 / (2 * be)); return s + n * (th * th + B * y ** a) ** b * d * Math.exp(-C * y - D * (t - 1) ** 2); }, 0);
+// 무차원 헬름홀츠 에너지와 도함수. d: δ=ρ/ρc, t: τ=Tc/T
+function co2Phi(d, t) {
+  let f = 0, fd = 0, fdd = 0, ft = 0, ftt = 0, fdt = 0;
+  CO2_N.forEach((n, i) => {
+    const D = CO2_D[i], T = CO2_T[i], l = CO2_L[i], e = l ? d ** l : 0, v = n * d ** D * t ** T * (l ? Math.exp(-e) : 1), a = D - l * e;
+    f += v; fd += v * a / d; fdd += v * (a * (a - 1) - l * l * e) / d ** 2; ft += v * T / t; ftt += v * T * (T - 1) / t ** 2; fdt += v * a * T / d / t;
+  });
+  CO2_G.forEach(([n, D, T, al, be, ga]) => {
+    const v = n * d ** D * t ** T * Math.exp(-al * (d - 1) ** 2 - be * (t - ga) ** 2), a = D / d - 2 * al * (d - 1), b = T / t - 2 * be * (t - ga);
+    f += v; fd += v * a; fdd += v * (a * a - D / d ** 2 - 2 * al); ft += v * b; ftt += v * (b * b - T / t ** 2 - 2 * be); fdt += v * a * b;
+  });
+  if (Math.abs(d - 1) < 1 && Math.abs(t - 1) < .35) {
+    const h = 2e-4, g = co2Crit, c = g(d, t), p = g(d + h, t), m = g(d - h, t), u = g(d, t + h), w = g(d, t - h);
+    f += c; fd += (p - m) / 2 / h; fdd += (p - 2 * c + m) / h ** 2; ft += (u - w) / 2 / h; ftt += (u - 2 * c + w) / h ** 2; fdt += (g(d + h, t + h) - g(d + h, t - h) - g(d - h, t + h) + g(d - h, t - h)) / 4 / h ** 2;
+  }
+  return { f, fd, fdd, ft, ftt, fdt };
+}
+const co2P = (r, T) => { const d = r / CO2.rc; return r * CO2.R / CO2.M * T * (1 + d * co2Phi(d, CO2.Tc / T).fd); };
+// 포화압력과 포화 밀도(보조식)
+const co2Sat = (T, a) => { const th = 1 - T / CO2.Tc; return a.reduce((s, [n, e]) => s + n * th ** e, 0); };
+const co2Psat = T => CO2.Pc * Math.exp(CO2.Tc / T * co2Sat(T, [[-5.867399337600407, .983], [-7.10969550015274, 1.322], [11.022781986239263, 1.488], [4.8260764050219995, 2.807], [-6.240803382557819, 3.571], [-6.7009642572439, 1.941]]));
+const co2RhoL = T => CO2.rc * (1 + co2Sat(T, [[.861951794789174, .264], [5.535795098719573, .672], [-21.766373764605415, .986], [20.01416999278327, 1.092], [-2.2218647220786862, 1.714], [888.2387848519858, 9.902]]));
+const co2RhoV = T => CO2.rc * Math.exp(CO2.Tc / T * co2Sat(T, [[-1.1635587811569494, .306], [-3.64216164754343, .569], [2.7773118075713237, .677], [-3.2573848494624533, .891], [-1.9739104682508852, 3.206], [-16.057319994659142, 6.093]]));
+// P, T에서의 밀도. 임계온도 아래에서는 포화압력으로 액체와 기체를 가른다
+function co2Rho(P, T) {
+  let lo = 1e-6, hi = 1400;
+  if (T < CO2.Tc) { if (P > co2Psat(T)) lo = co2RhoL(T) * .995; else hi = co2RhoV(T) * 1.005; }
+  let r = Math.min(hi * .999, Math.max(lo * 1.001, T < CO2.Tc && P > co2Psat(T) ? lo * 1.02 : P * CO2.M / (CO2.R * T)));
+  for (let i = 0; i < 100; i++) {
+    const d = r / CO2.rc, q = co2Phi(d, CO2.Tc / T), c = CO2.R / CO2.M * T, F = r * c * (1 + d * q.fd) - P, dF = c * (1 + 2 * d * q.fd + d * d * q.fdd);
+    if (Math.abs(F) < 1e-9 * P) break; if (F > 0) hi = r; else lo = r;
+    const n = r - F / dF; r = dF > 0 && n > lo && n < hi ? n : (lo + hi) / 2; if (hi - lo < 1e-10 * r) break;
+  }
+  return r;
+}
+function co2Mu(r, T) {
+  const t = T / 251.196, L = Math.log(t), G = Math.exp(.235156 + L * (-.491266 + L * (.05211155 + L * (.05347906 - .01537102 * L))));
+  return (1.00697 * Math.sqrt(T) / G + .4071119e-2 * r + .7198037e-4 * r ** 2 + .2411697e-16 * r ** 6 / t ** 3 + (.2971072e-22 - .1627888e-22 / t) * r ** 8) * 1e-6;
+}
+const co2Krt = (r, T) => 1 / co2dP(r, T); // (∂ρ/∂P)_T
+const co2dP = (r, T) => { const d = r / CO2.rc, q = co2Phi(d, CO2.Tc / T); return CO2.R / CO2.M * T * (1 + 2 * d * q.fd + d * d * q.fdd); };
+function co2K(r, T, cp, cv, mu) {
+  const t = T / CO2.Tc, d = r / CO2.rc, B1 = [.0100128, .0560488, -.081162, .0624337, -.0206336, .00253248], B2 = [.00430829, -.0358563, .067148, -.0522855, .0174571, -.00196414];
+  const k0 = Math.sqrt(t) / (.0151874307 + .028067404 / t + .022856419 / t ** 2 - .0074162421 / t ** 3) * 1e-3, kr = B1.reduce((s, b, i) => s + (b + B2[i] * t) * d ** (i + 1), 0);
+  // 임계점 부근의 증가분(Olchowy-Sengers)
+  const Tr = 456.19, chi = (T0, x) => CO2.Pc * r / CO2.rc ** 2 * co2Krt(r, T0) * x, dc = chi(T, 1) - chi(Tr, Tr / T); let kc = 0;
+  if (dc > 0) { const xi = 1.5e-10 * (dc / .052) ** (.63 / 1.239), y = xi * 2.5e9, z = cv / cp, O = 2 / Math.PI * ((1 - z) * Math.atan(y) + z * y), O0 = 2 / Math.PI * (1 - Math.exp(-1 / (1 / y + (y / d) ** 2 / 3))); kc = r * cp * 1.02 * 1.380649e-23 * T / (6 * Math.PI * mu * xi) * (O - O0); }
+  return k0 + kr + Math.max(0, kc);
+}
+// P, T에서의 모든 물성. h, s의 기준점은 임의(차이만 쓴다)
+function co2At(P, T, r = co2Rho(P, T)) {
+  const Rg = CO2.R / CO2.M, d = r / CO2.rc, t = CO2.Tc / T, q = co2Phi(d, t), x = t * t * (-2.5 / t ** 2 - CO2_0.reduce((s, [a, th]) => { const e = Math.exp(-th * t); return s + a * th * th * e / (1 - e) ** 2; }, 0));
+  const a0 = Math.log(d) + 8.37304456 - 3.70454304 * t + 2.5 * Math.log(t) + CO2_0.reduce((s, [a, th]) => s + a * Math.log(1 - Math.exp(-th * t)), 0), a0t = -3.70454304 + 2.5 / t + CO2_0.reduce((s, [a, th]) => s + a * th * (1 / (1 - Math.exp(-th * t)) - 1), 0);
+  const cv = -Rg * (x + t * t * q.ftt), D1 = 1 + d * q.fd - d * t * q.fdt, D2 = 1 + 2 * d * q.fd + d * d * q.fdd, cp = cv + Rg * D1 ** 2 / D2, mu = co2Mu(r, T);
+  return { P, T, rho: r, cp, cv, mu, k: co2K(r, T, cp, cv, mu), c: Math.sqrt(Rg * T * (D2 + D1 ** 2 / (cv / Rg))), h: Rg * T * (1 + t * (a0t + q.ft) + d * q.fd), s: Rg * (t * (a0t + q.ft) - a0 - q.f), beta: D1 / D2 / T };
+}
+const co2State = (P, T) => T >= CO2.Tc ? P >= CO2.Pc ? 'Supercritical' : 'Gas' : P >= co2Psat(T) ? 'Liquid' : 'Gas';
+if (typeof module !== 'undefined') module.exports = { CO2, co2At, co2Rho, co2P, co2Psat, co2RhoL, co2RhoV, co2State };
+
+// Supercritical Process 계산: 위 중심 Inlet → Upper Gap(바깥으로) → Edge Gap → Lower Gap(안쪽으로) → 아래 중심 Outlet. 순수 CO₂, 정상상태
+if (typeof require !== 'undefined' && typeof validate === 'undefined') Object.assign(globalThis, require('./physics.js'), require('./co2.js'));
+const ATM = 101325, TRIPLE = 216.592;
+const co2Tsat = P => { let lo = TRIPLE, hi = CO2.Tc; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (co2Psat(m) > P) hi = m; else lo = m; } return (lo + hi) / 2; };
+// 열 출입 없이 압력만 낮출 때의 온도(가장 빠른 배기). 포화선에 닿으면 액체와 기체가 함께 있는 상태(wet)
+function co2Expand(P0, T0, n = 48) {
+  const s0 = co2At(P0, T0).s, Pend = co2Psat(TRIPLE) * 1.001, out = [{ P: P0, T: T0, wet: false }]; let top = T0;
+  for (let i = 1; i <= n; i++) {
+    const P = P0 * (Pend / P0) ** (i / n); let lo = TRIPLE;
+    if (P < CO2.Pc) {
+      const Ts = co2Tsat(P), sV = co2At(P, Ts, co2RhoV(Ts)).s, sL = co2At(P, Ts, co2RhoL(Ts)).s;
+      if (s0 > sL && s0 < sV) {
+        const q = out.at(-1); if (!q.wet) { let a = P, b = Math.min(q.P, CO2.Pc * .9999); for (let k = 0; k < 30; k++) { const m = (a + b) / 2, t = co2Tsat(m); if (s0 > co2At(m, t, co2RhoL(t)).s && s0 < co2At(m, t, co2RhoV(t)).s) a = m; else b = m; } out.push({ P: a, T: co2Tsat(a), wet: true, x: 0 }); } // 포화선에 닿는 압력
+        out.push({ P, T: Ts, wet: true, x: (s0 - sL) / (sV - sL) }); top = Ts; continue;
+      }
+      if (s0 >= sV) lo = Ts; else top = Math.min(top, Ts);
+    }
+    let hi = Math.max(top, lo) + 1e-6; for (let k = 0; k < 45; k++) { const m = (lo + hi) / 2; if (co2At(P, m).s > s0) hi = m; else lo = m; }
+    top = (lo + hi) / 2; out.push({ P, T: top, wet: false });
+  }
+  return out;
+}
+function solveScp(inp) {
+  const errors = validate(inp, {}); if (errors.length) return { errors };
+  const mm = 1e-3, PI = Math.PI, K0 = 273.15, P = inp.xP * 1e6, Tin = inp.xTin + K0, Tw = inp.xTw + K0, m = inp.xM / 60;
+  const Rw = WAFER_D * mm / 2, Rc = inp.xD * mm / 2, di = inp.xInD * mm, dOut = inp.xOutD * mm, Hu = inp.xGu * mm, Hl = inp.xGl * mm;
+  const at = T => co2At(P, T), slitF = Re => { const w = Math.min(1, Math.max(0, (Re - 2300) / 1700)); return 96 / Re * (1 - w) + 0.316 / Re ** 0.25 * w; }; // 압력 손실이 압력에 비해 매우 작아 물성은 공정 압력에서 구한다
+  const nuOf = (Re, Pr) => { const g = () => { const R2 = Math.max(Re, 4000), f = (0.79 * Math.log(R2) - 1.64) ** -2; return f / 8 * (R2 - 1000) * Pr / (1 + 12.7 * Math.sqrt(f / 8) * (Pr ** (2 / 3) - 1)); }, w = Math.min(1, Math.max(0, (Re - 2300) / 1700)); return 7.54 * (1 - w) + (w ? g() * w : 0); };
+  // 반경 방향 유로 한 층. 위아래 벽(Chamber와 Wafer)은 모두 Chamber 온도. 한 칸마다 엔탈피 수지를 맞춘다
+  const layer = (Ta, r0, r1, H, n = 80) => {
+    let T = Ta, dP = 0, q = 0, sA = 0, sT = 0, sM = 0, sU = 0; const xs = [], out = [], us = [];
+    for (let i = 0; i < n; i++) {
+      const a = r0 + (r1 - r0) * i / n, b = r0 + (r1 - r0) * (i + 1) / n, r = (a + b) / 2, dA = Math.abs(PI * (b * b - a * a)), p = at(T), Re = m / (PI * r * p.mu), u = m / (p.rho * 2 * PI * r * H), G = nuOf(Re, p.cp * p.mu / p.k) * p.k / (2 * H) * 2 * dA;
+      let cp = p.cp, Tn = T, pn = p; for (let k = 0; k < 6 && Math.abs(Tw - T) > 1e-6; k++) { Tn = Tw - (Tw - T) * Math.exp(-G / (m * cp)); pn = at(Tn); const c = Math.abs(Tn - T) > 1e-7 ? (pn.h - p.h) / (Tn - T) : cp; if (Math.abs(c / cp - 1) < 1e-6) break; cp = c; }
+      q += m * (pn.h - p.h); dP += slitF(Re) / (2 * H) * p.rho * u * u / 2 * Math.abs(b - a);
+      const Tm = (T + Tn) / 2, rm = (p.rho + pn.rho) / 2; sA += dA; sT += rm * Tm * dA; sM += rm * dA; sU += u * dA; xs.push(r); out.push(Tm); us.push(u); T = Tn;
+    }
+    return { T, dP, q, Tm: sT / sM, mass: sM * H, uAvg: sU / sA, xs, Ts: out, us };
+  };
+  const up = layer(Tin, di / 2, Rc, Hu), lo = layer(up.T, Rc, dOut / 2, Hl);
+  const tube = (T, d, L, K) => { const p = at(T), A = PI * d * d / 4, u = m / (p.rho * A), Re = m / A * d / p.mu; return { p, u, Re, dP: (friction(Re) * L / d + K) * p.rho * u * u / 2 }; };
+  const inn = tube(Tin, di, inp.xInL * mm, 0), out = tube(lo.T, dOut, inp.xOutL * mm, 1.5); // 1.5: 입구 손실 0.5 + 속도수두 1
+  const st = [], add = (id, name, Ps, T, u, uTop, Re, Dh, tau, desc, slit) => { const p = at(T), um = uTop * peakFactor(Re, 0, slit); st.push({ id, name, P: Ps, T, u, umax: um, rho: p.rho, mu: p.mu, k: p.k, cp: p.cp, Re, flow: Re < 2300 ? 'Laminar' : Re <= 4000 ? 'Transitional' : 'Turbulent', Ma: u / p.c, MaMax: um / p.c, state: co2State(P, T), tau, desc, Dh }); };
+  const f = (v, n = 3) => Number(v.toPrecision(n)).toString(), ax = PI * (Rc * Rc - Rw * Rw), pe = at(up.T), c = Rc - Rw, ue = m / (pe.rho * ax);
+  const muU = at(up.Ts[0]).mu, muL = at(lo.Ts.at(-1)).mu;
+  add('xin', 'Inlet', P + up.dP + inn.dP, Tin, inn.u, inn.u, inn.Re, di, inp.xInL * mm / inn.u, '배관. 압력은 배관 입구 기준', false);
+  add('xup', 'Upper Gap', P + up.dP / 2, up.Tm, up.uAvg, up.us[0], m / (PI * up.xs[0] * muU), 2 * Hu, up.mass / m, `Wafer 위. 최고는 Inlet 가장자리(반경 ${f(di / 2 / mm)} mm)`, true);
+  add('xed', 'Edge Gap', P, up.T, ue, ue, m / ax * 2 * c / pe.mu, 2 * c, WAFER_T * mm / ue, `Wafer 둘레 틈 ${f(c / mm)} mm`, true);
+  add('xlo', 'Lower Gap', P - lo.dP / 2, lo.Tm, lo.uAvg, lo.us.at(-1), m / (PI * lo.xs.at(-1) * muL), 2 * Hl, lo.mass / m, `Wafer 아래. 최고는 Outlet 가장자리(반경 ${f(dOut / 2 / mm)} mm)`, true);
+  add('xout', 'Outlet', P - lo.dP - out.dP, lo.T, out.u, out.u, out.Re, dOut, inp.xOutL * mm / out.u, '배관. 압력은 배관 출구 기준', false);
+
+  // 채우고 비우기: Chamber 온도가 일정하다고 본 값
+  const V = PI * Rc * Rc * (Hu + Hl + WAFER_T * mm) - PI * Rw * Rw * WAFER_T * mm, full = at(Tw), air = co2At(ATM, Tw), mass = up.mass + lo.mass + pe.rho * ax * WAFER_T * mm;
+  const fill = (full.rho - air.rho) * V, uIn = q => q.h - q.P / q.rho;
+  // 비우는 동안 온도를 유지하는 데 필요한 열: Q = Δ(ρu)V + ∫h dρ·V. 임계점 부근에서 밀도가 급하게 변하므로 밀도로 나누어 적분한다
+  let carry = 0, prev = full; const nV = 200, iso = [];
+  for (let i = 1; i <= nV; i++) { const r = full.rho * (air.rho / full.rho) ** (i / nV), q = Tw >= CO2.Tc ? co2At(co2P(r, Tw), Tw, r) : null; if (!q) break; carry += (q.h + prev.h) / 2 * (prev.rho - r); prev = q; if (i % 8 === 0) iso.push({ P: q.P, T: Tw, rho: r }); }
+  const Qv = Tw >= CO2.Tc ? (air.rho * uIn(air) - full.rho * uIn(full) + carry) * V : null, path = co2Expand(P, Tw), wet = path.find(q => q.wet);
+  const tV = inp.xV, vent = { time: tV, m: fill / tV, rate: (P - ATM) / tV, Q: Qv, W: Qv === null ? null : Qv / tV, path, wet, iso };
+
+  // 부력: 유로 안 온도차가 만드는 흐름과 공급 흐름의 비교. Ri = Gr/Re²
+  const buoy = (La, H, T, r) => { const p = at(T), dT = Math.abs(Tw - T), u = m / (p.rho * 2 * PI * r * H); return { dT, Ri: 9.80665 * p.beta * dT * H / (u * u) }; };
+  const bu = buoy(up, Hu, up.Ts[Math.floor(up.Ts.length / 2)], Rw / 2), bl = buoy(lo, Hl, lo.Tm, Rw / 2), dPall = up.dP + lo.dP + inn.dP + out.dP, O = Object.fromEntries(st.map(s => [s.id, s]));
+  const checks = [], chk = (level, title, text) => checks.push({ level, title, text });
+  if (Tw < CO2.Tc) chk('bad', 'Not Supercritical', `Chamber Temp.가 임계온도 ${f(CO2.Tc - K0)}°C보다 낮아 CO₂가 액체입니다.`);
+  else if (O.xup.T < CO2.Tc) chk('bad', 'Liquid above Wafer', `Wafer 위의 평균 온도가 ${(O.xup.T - K0).toFixed(1)}°C로 임계온도 ${f(CO2.Tc - K0)}°C보다 낮습니다. Inlet Fluid Temp.를 올리거나 유량을 줄이세요.`);
+  else if (Tin < CO2.Tc) chk('warn', 'Liquid Inlet', 'CO₂가 액체로 들어와 Chamber 안에서 데워집니다. 중심부는 초임계가 아닐 수 있습니다.');
+  if (P < 1.15 * CO2.Pc && Tw < 1.06 * CO2.Tc) chk('warn', 'Near Critical Point', '임계점에 가까워 작은 온도와 압력 변화에도 밀도가 크게 바뀝니다. 결과가 입력값에 민감합니다.');
+  if (dPall > 0.01 * P) chk('warn', 'Large Pressure Drop', `전체 압력 손실이 ${f(dPall / 1e6)} MPa입니다. 물성을 공정 압력에서만 구하므로 오차가 커집니다.`);
+  if (Math.max(bu.Ri, bl.Ri) > 1) chk('warn', 'Buoyancy', `Ri = ${f(Math.max(bu.Ri, bl.Ri))}. 1보다 커서 온도차로 생기는 흐름이 공급 흐름만큼 강합니다. 실제 속도와 온도 분포는 CFD로 확인하세요.`);
+  const tur = st.filter(s => s.flow !== 'Laminar'); if (tur.length) chk('info', 'Turbulent Flow', `층류가 아닌 구간: ${tur.map(s => s.name).join(', ')}. Gap은 가장 빠른 반경에서의 판정입니다.`);
+  if (wet) chk('warn', 'Condensation during Fast Vent', `열을 받지 못할 만큼 빨리 비우면 ${f(wet.P / 1e6)} MPa에서 액체가 생기기 시작합니다.${Qv === null ? '' : ` Chamber Temp.를 유지하려면 평균 ${f(vent.W / 1e3)} kW의 열이 필요합니다.`}`);
+  return { errors: [], chamber: 'scp', stations: st, up, lo, inn, out, vent, checks, mdot: m, V, mass, fill, dPall, buoy: { up: bu, lo: bl }, trace: { P, Tin, Tw, Rw, Rc, Hu, Hl, di, dOut, c, full, air, pin: inn.p, pe }, kpi: { rho: O.xup.rho, exchange: mass / m, fillTime: fill / m, q: up.q + lo.q } };
+}
+if (typeof module !== 'undefined') module.exports = { solveScp, co2Expand, co2Tsat };
 
 // 계산 결과(solve의 반환값)에서 유동 특성을 뽑는다. 화면과 무관한 순수 함수
 if (typeof require !== 'undefined' && typeof solve === 'undefined') Object.assign(globalThis, (({ TORR, rhoOf, plateName }) => ({ TORR, rhoOf, plateName }))(require('./physics.js')));
@@ -855,7 +1105,7 @@ function analyze(r, inp) {
   // 압력 손실: 합 = Inlet 입구 압력 - Chamber 압력
   const dp = [{ name: 'Inlet', v: st.inIn.P - r.spaces[0].P }, ...r.plates.map(q => ({ name: name(q), v: q.dP })), { name: 'Spacing', v: t.Pg - t.Pch }], dpAll = sumOf(dp.map(q => q.v));
   dp.forEach(q => { q.share = q.v / dpAll * 100; });
-  const tau = seen.filter(s => s.tau !== undefined && s.id !== 'exhaust').map(s => ({ name: s.id === 'inOut' ? 'Inlet' : s.id === 'shOut' ? `${r.endName} Holes` : s.name, v: s.tau })), tauAll = sumOf(tau.map(q => q.v));
+  const tau = seen.filter(s => s.tau !== undefined && s.id !== 'exhaust' && s.id !== 'front').map(s => ({ name: s.id === 'inOut' ? 'Inlet' : s.id === 'shOut' ? `${r.endName} Holes` : s.name, v: s.tau })), tauAll = sumOf(tau.map(q => q.v));
   // 판별 홀 유량: 홀 1개당, 그 판 평균 대비 %
   const holes = r.plates.map((q, k) => {
     if (!q.N) return null;
@@ -894,9 +1144,15 @@ function findings(r, a, f) {
   add('Rarefaction', `${knRegime(k.Kn)}, Kn ${f(k.Kn)}`, `Kn이 가장 큰 곳은 ${k.name}입니다. ${k.Kn < 0.01 ? '모든 구간을 연속체로 볼 수 있습니다.' : k.Kn < 0.1 ? '벽면 미끄럼이 생기는 범위입니다. CFD에서는 이 구간에 Slip 경계 조건을 검토하세요.' : '연속체 가정이 맞지 않는 구간입니다. 일반 CFD 결과도 이 구간에서는 믿기 어렵습니다.'}`);
   const by = r.plates.filter(q => q.by);
   if (by.length) { const e = q => Math.max(0, q.mBy / r.mdot * 100), nm = q => a.holes.find(h => h.key === q.key)?.name || 'Baffle', b = by.reduce((x, y) => e(y) > e(x) ? y : x); add('Edge Bypass', `${nm(b)} ${f(e(b))}%`, `${by.map(q => `${nm(q)}는 유량의 ${f(e(q))}%`).join(', ')}가 홀이 아닌 판 둘레 틈으로 지나갑니다(둘레 틈 유량 ÷ 전체 유량).`); }
-  add('Showerhead Distribution', `±${f(a.holes[a.holes.length - 1].spread)}%`, `판 전체의 홀 유량 편차는 ${a.holes.map(h => `${h.name} ±${f(h.spread)}%`).join(' → ')}입니다. ${r.endName} 홀 차압은 바로 위 공간의 반경 방향 압력차의 ${f(a.ratio)}배이며, 이 배수가 클수록 홀 유량이 고르게 됩니다.`);
+  add('Showerhead Distribution', `±${f(a.holes[a.holes.length - 1].spread)}%`, `판 전체의 홀 유량 편차는 ${a.holes.map(h => `${h.name} ±${f(h.spread)}%`).join(' → ')}입니다. ${r.endName} 홀 차압은 바로 앞 공간의 반경 방향 압력차의 ${f(a.ratio)}배이며, 이 배수가 클수록 홀 유량이 고르게 됩니다.`);
   const g = a.gap; add('Spacing Flow', `관성 ${f(g.inertia)}%`, `가스를 바깥으로 미는 압력 중 ${f(100 - g.inertia)}%는 벽면 마찰, ${f(g.inertia)}%는 관성에 쓰입니다. Wafer 중심이 끝보다 ${mt(g.dPwafer)} mTorr 높고(Chamber 압력의 ${f(g.dPwafer / r.trace.Pch * 100)}%), Wafer 끝의 벽면 전단응력은 ${f(g.shear * 1e3)} mPa입니다.`);
   if (Math.abs(r.trace.Tw - r.trace.Tlid) > 1) add('Spacing Heat Transfer', `Pe ${f(g.Pe)}`, g.Pe < 1 ? '열이 흐름보다 전도로 더 빨리 퍼집니다. 온도 분포가 직선에 가깝고 Heat Flux는 유량보다 Spacing에 민감합니다.' : g.Pe < 10 ? '전도와 흐름이 함께 온도 분포를 정합니다. 유량과 Spacing이 모두 Heat Flux에 영향을 줍니다.' : 'Showerhead 온도의 가스가 Wafer 가까이까지 내려옵니다. Wafer 위의 얇은 층에서 온도가 급하게 변하고 Heat Flux는 유량에 민감합니다.');
+  const w = r.front;
+  if (w) {
+    const mm = v => v >= r.trace.Rw ? '중심까지' : `${f(v * 1e3)} mm`;
+    add('Front Side Protection', !w.m ? 'Purge 없음' : !w.gases.length ? '해당 없음' : mm(w.gases[0].d1), !w.m ? 'Purge 가스가 없어 공정 가스가 확산으로 Wafer 앞면 전체에 퍼질 수 있습니다.' : !w.gases.length ? '공정 가스가 Purge 가스와 같아 구분되지 않습니다.' : `공정 가스 농도가 Wafer 끝의 1%로 줄어드는 거리입니다: ${w.gases.map(q => `${q.name} ${mm(q.d1)}`).join(', ')}. Purge 유량에 반비례하고, 낮은 압력에서는 확산이 빨라지는 만큼 Purge 속도도 빨라져 거의 바뀌지 않습니다.`);
+    add('Wafer Lift', `무게의 ${f(w.lift * 100)}%`, `뒷면 평균 압력이 앞면보다 ${f(Math.abs(w.back - w.P))} Pa ${w.back > w.P ? '높아 Wafer를 들어 올리는' : '낮아 Wafer를 아래로 누르는'} 쪽입니다. 100%를 넘으면 Wafer가 뜹니다.`);
+  }
   const m = a.tau.reduce((x, y) => y.v > x.v ? y : x); add('Residence Time', `${f(a.tauAll * 1e3)} ms`, `Inlet 입구부터 Spacing까지의 평균 체류 시간입니다. 가장 오래 머무는 곳은 ${m.name}(${f(m.v / a.tauAll * 100)}%)입니다. 소용돌이에 갇히는 가스는 반영되지 않습니다.`);
   return out;
 }
@@ -977,15 +1233,16 @@ function regimeChart(el, title, rows) {
   el.innerHTML = h + `</svg><p class="note">${rows.map((q, i) => `${i + 1} ${q.name}`).join(' · ')}</p>`;
 }
 // Spacing 단면: 색 = 속도 크기, 선 = 유선(두 선 사이마다 같은 유량)
-function fieldChart(el, title, r) {
-  const { speed, line } = gapField(r), W = chartW(el), l = 12, rr = 12, t = 26, ph = Math.min(230, Math.max(150, W * .24)), H = t + ph + 62, nx = 60, ny = 30, R0 = r.rEdge, h0 = r.trace.H, X = v => l + v / R0 * (W - l - rr), Y = z => t + z / h0 * ph;
+function fieldChart(el, title, r) { // BSD는 Showerhead가 아래에 있으므로 위아래를 뒤집는다
+  const up = r.chamber === 'bsd';
+  const { speed, line } = gapField(r), W = chartW(el), l = 12, rr = 12, t = 26, ph = Math.min(230, Math.max(150, W * .24)), H = t + ph + 62, nx = 60, ny = 30, R0 = r.rEdge, h0 = r.trace.H, X = v => l + v / R0 * (W - l - rr), Y = z => t + (up ? 1 - z / h0 : z / h0) * ph;
   let top = 0; const c = []; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const u = speed((i + .5) / nx * R0, (j + .5) / ny * h0).u; c.push(u); top = Math.max(top, u); }
   const cw = (W - l - rr) / nx, ch = ph / ny, mix = f => `color-mix(in oklab, var(--hi) ${(f * 100).toFixed(0)}%, var(--lo))`;
   let h = `<h3>${title}</h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}"><g shape-rendering="crispEdges">`;
-  c.forEach((u, k) => { const i = Math.floor(k / ny), j = k % ny; h += `<rect x="${(l + i * cw).toFixed(1)}" y="${(t + j * ch).toFixed(1)}" width="${(cw + .6).toFixed(1)}" height="${(ch + .6).toFixed(1)}" style="fill:${mix(u / top)}"/>`; });
+  c.forEach((u, k) => { const i = Math.floor(k / ny), j = k % ny; h += `<rect x="${(l + i * cw).toFixed(1)}" y="${(t + (up ? ny - 1 - j : j) * ch).toFixed(1)}" width="${(cw + .6).toFixed(1)}" height="${(ch + .6).toFixed(1)}" style="fill:${mix(u / top)}"/>`; });
   h += '</g>';
   for (let k = 1; k <= 9; k++) { const p = line(r.trace.Rs * Math.sqrt(k / 10)).filter(q => q[0] <= R0); if (p.length < 2) continue; const d = `M${p.map(q => `${X(q[0]).toFixed(1)} ${Y(q[1]).toFixed(1)}`).join('L')}`; h += `<path d="${d}" fill="none" stroke="var(--surface)" stroke-width="3.5" stroke-opacity=".7"/><path d="${d}" fill="none" stroke="var(--text)" stroke-width="1.3"/>`; }
-  h += `<rect x="${l}" y="${t - 5}" width="${W - l - rr}" height="5" fill="var(--plate)"/><rect x="${l}" y="${t + ph}" width="${W - l - rr}" height="6" fill="var(--text)"/><text x="${l}" y="${t - 10}" font-size="12" font-weight="600">Showerhead</text><text x="${l}" y="${t + ph + 20}" font-size="12" font-weight="600">Wafer</text><text class="s" x="${W - rr}" y="${t - 10}" text-anchor="end" font-size="11">높이 ${fmt(h0 * 1e3)} mm</text>`;
+  h += `<rect x="${l}" y="${t - 5}" width="${W - l - rr}" height="5" fill="var(--${up ? 'text' : 'plate'})"/><rect x="${l}" y="${t + ph}" width="${W - l - rr}" height="6" fill="var(--${up ? 'plate' : 'text'})"/><text x="${l}" y="${t - 10}" font-size="12" font-weight="600">${up ? 'Wafer (Back Side)' : 'Showerhead'}</text><text x="${l}" y="${t + ph + 20}" font-size="12" font-weight="600">${up ? 'Showerhead' : 'Wafer'}</text><text class="s" x="${W - rr}" y="${t - 10}" text-anchor="end" font-size="11">높이 ${fmt(h0 * 1e3)} mm</text>`;
   ticks(0, R0 * 1e3).forEach(v => { const x = X(v / 1e3); if (v) h += `<text class="s" x="${x}" y="${t + ph + 20}" text-anchor="${x > W - 30 ? 'end' : 'middle'}" font-size="11">${v}</text>`; });
   h += `<text class="s" x="${W / 2}" y="${H - 24}" text-anchor="middle" font-size="11">Radius from Center (mm)</text>`;
   const gx = l, gw = Math.min(220, W * .4); for (let i = 0; i < 24; i++) h += `<rect x="${gx + i * gw / 24}" y="${H - 14}" width="${gw / 24 + .6}" height="9" style="fill:${mix(i / 23)}"/>`;
@@ -993,11 +1250,197 @@ function fieldChart(el, title, r) {
   el.innerHTML = h + '</svg><div class="tip"></div>';
   const svg = el.querySelector('svg'), tip = el.querySelector('.tip');
   svg.onpointermove = e => {
-    const q = svg.getBoundingClientRect(), x = (e.clientX - q.left) / q.width * W, y = (e.clientY - q.top) / q.width * W, a = (x - l) / (W - l - rr), z = (y - t) / ph;
+    const q = svg.getBoundingClientRect(), x = (e.clientX - q.left) / q.width * W, y = (e.clientY - q.top) / q.width * W, a = (x - l) / (W - l - rr), z = up ? 1 - (y - t) / ph : (y - t) / ph;
     if (a < 0 || a > 1 || z < 0 || z > 1) { tip.style.display = 'none'; return; }
     const v = speed(a * R0, z * h0); tip.innerHTML = `<span>r ${fmt(a * R0 * 1e3)} mm, Showerhead에서 ${fmt(z * h0 * 1e3)} mm</span><div><b>${fmt(v.u)}</b> m/s</div><div>Radial <b>${fmt(v.ur)}</b>, Axial <b>${fmt(v.uz)}</b> m/s</div><div><b>${fT(v.T)}</b> °C</div>`; placeTip(el, tip, svg, x, y, W);
   };
   svg.onpointerleave = () => { tip.style.display = 'none'; };
+}
+
+// 단면 그림(가운데)과 설명(오른쪽). 번호 = 결과표 구간, 기호 = 입력칸의 기호. 결과값은 넣지 않는다
+const WHERE = { inIn: '배관 입구', inOut: '배관 출구', sp: '판 위쪽 공간', ho: '판을 통과하는 홀', by: '판 둘레와 벽 사이 틈', shIn: '홀 입구', shMid: '홀 지름이 바뀌는 곳', shOut: '홀 출구', front: 'Wafer 앞면과 Purge Plate 사이', gap: 'Showerhead와 Wafer 사이', exhaust: 'Heater와 벽 사이 통로' };
+// 그리기 도구. flip에 전체 높이를 주면 위아래를 뒤집어 그린다(글자는 바로 선다). 좌표는 늘 가스가 위에서 아래로 흐르는 것으로 쓴다
+function pen(W, cx, xDim, flip) {
+  const g = { h: '', over: '', bands: [], pos: {} }, fy = y => flip ? flip - y : y;
+  g.box = (x, y, w, ht, fill) => { g.h += `<rect x="${x}" y="${flip ? flip - y - ht : y}" width="${w}" height="${ht}" fill="${fill}"/>`; };
+  g.cv = (x, y, w, ht) => { g.h += `<rect x="${x}" y="${flip ? flip - y - ht : y}" width="${w}" height="${ht}" fill="none" stroke="var(--cv)" stroke-dasharray="5 3"/>`; };
+  g.poly = (pts, fill) => { g.h += `<polygon points="${pts.map(([x, y]) => `${x},${fy(y)}`).join(' ')}" fill="${fill}"/>`; };
+  g.flow = (x, y1, y2, s = 1) => { const a = fy(y1), b = fy(y2), k = Math.sign(b - a); g.h += `<line x1="${x}" y1="${a}" x2="${x}" y2="${b - 3 * k}" stroke="var(--series)" stroke-width="${1.8 * s}"/><polygon points="${x},${b} ${x - 3 * s},${b - 6.3 * s * k} ${x + 3 * s},${b - 6.3 * s * k}" fill="var(--series)"/>`; };
+  g.dot = (x, y, r = 2, fill = 'var(--text)') => { g.over += `<circle cx="${x}" cy="${fy(y)}" r="${r}" fill="${fill}"/>`; };
+  // 도면 기호: 치수선(양쪽 화살표), 치수 보조선, 지시선
+  const sym = t => t.replace(/_(\w+)/g, '<tspan dy="3" font-size="8">$1</tspan><tspan dy="-3">\u200b</tspan>');
+  const wide = t => t.split(' ').reduce((s, q) => { const [a, b = ''] = q.split('_'); return s + a.length * 3.6 + b.length * 2.8 + 1.7; }, 0); // 글자 폭의 절반
+  g.label = (x, y, t, bg, anchor = 'middle') => { g.over += `<text x="${x}" y="${flip ? flip - y + 8 : y}" text-anchor="${anchor}" font-size="11.5" font-weight="600" stroke="${bg}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${sym(t)}</text>`; };
+  g.line = (...p) => { g.over += `<polyline points="${p.map(([x, y]) => `${x},${fy(y)}`).join(' ')}" fill="none" stroke="var(--text)" stroke-width=".9"/>`; };
+  g.tip = (x, y0, dx, dy0) => { const y = fy(y0), dy = flip ? -dy0 : dy0; g.over += `<polygon points="${x},${y} ${x - 6 * dx - 2.2 * dy},${y - 6 * dy - 2.2 * dx} ${x - 6 * dx + 2.2 * dy},${y - 6 * dy + 2.2 * dx}" fill="var(--text)"/>`; };
+  g.vdim = (y1, y2, t) => { g.line([xDim, y1], [xDim, y2]); g.tip(xDim, y1, 0, -1); g.tip(xDim, y2, 0, 1); g.label(xDim - 6, (y1 + y2) / 2 + 4, t, 'var(--surface)', 'end'); };
+  g.ext = (y, x) => g.line([xDim - 5, y], [x, y]);
+  g.hdim = (half, y, yFrom, t, bg, at = cx) => { for (const s of [-1, 1]) { g.line([cx + s * half, yFrom], [cx + s * half, y - 4]); g.tip(cx + s * half, y, s, 0); } const q = wide(t) + 4; g.line([cx - half, y], [at - q, y]); g.line([at + q, y], [cx + half, y]); g.label(at, y + 4, t, bg); }; // at: 글자 위치
+  g.band = (name, ab, y, ht, ids, note) => { g.bands.push({ name, ab, y: flip ? flip - y - ht : y, ht, note, ids: flip ? [...ids].reverse() : ids }); };
+  // 지시선: 측정 위치의 점 → 오른쪽 번호. 번호는 설명과 같은 높이
+  g.finish = (r, H, xOut, where, label) => {
+    const xNo = W - 18, no = {}, at = {}; if (flip) g.bands.reverse();
+    g.bands.forEach(b => { const step = (b.ht - 28) / Math.max(1, b.ids.length); b.ids.forEach((id, i) => { at[id] = b.y + 25 + step * (i + .5); }); });
+    r.stations.forEach((q, i) => {
+      const [x, y0] = g.pos[q.id], y = fy(y0), yN = at[q.id], pts = `${x},${y} ${xOut},${y} ${xNo - 14},${yN} ${xNo - 9},${yN}`; no[q.id] = { n: i + 1, name: q.name };
+      g.over += `<polyline points="${pts}" fill="none" stroke="var(--surface)" stroke-width="2.6" stroke-opacity=".75"/><polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="1.1"/><circle cx="${x}" cy="${y}" r="3.2" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.2"/><circle cx="${xNo}" cy="${yN}" r="9.5" fill="var(--accent)"/><text x="${xNo}" y="${yN + 4}" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--surface)">${i + 1}</text>`;
+    });
+    const rules = g.bands.slice(1).map(b => `<line x1="0" x2="${W}" y1="${b.y + .5}" y2="${b.y + .5}" stroke="var(--rule)"/>`).join('');
+    return {
+      svg: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${rules}${g.h}${g.over}</svg>`,
+      zones: g.bands.map(b => `<div class="band" style="height:${b.ht}px"><h3>${b.name} <small class="ab">${b.ab}</small></h3>${b.ids.filter(id => no[id]).map(id => `<p class="zone" style="top:${at[id] - b.y}px"><i>${no[id].n}</i><b>${no[id].name}</b> <small>${where[id.split('_')[0]]}</small></p>`).join('')}${b.note ? `<p class="zone" style="top:48px;white-space:normal"><small style="margin:0">${b.note}</small></p>` : ''}</div>`).join(''),
+    };
+  };
+  return g;
+}
+function diagram(r, c = state) { // c: 그림의 비율을 정하는 조건
+  const bsd = chamberOf(c) === 'bsd', W = Math.max(440, Math.round($('#diagram').clientWidth)), CH = (W - 181) / 2, cx = 129 + CH, xDim = 38, xOut = cx + CH + 8; // 칸 너비에 맞춰 그린다. CH: Chamber 반폭. 왼쪽부터 치수선, 홀 기호, Chamber, 구간 번호
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  // BO: 판을 둘러싼 금속(FSP: Chamber 전체, BSD: Body)의 반폭, HE: Heater 반폭, WA: Wafer 반폭
+  const BD = clamp(CH * c.bdD / c.chamberD, 92, CH - 34), BO = bsd ? BD : CH + 6, BI = bsd ? BD - 7 : CH;
+  const shw = D => clamp(bsd ? BD * D / c.bdD : CH * D / c.chamberD, 78, BI), HE = clamp(CH * c.heaterD / c.chamberD, CH * .67, CH - 20);
+  let F1 = shw(c.s1D), F2 = c.s2On ? shw(c.s2D) : F1; // Showerhead 1(= 그 위 내부 공간), 2의 반폭. 지름이 다르면 차이가 보이게 그린다
+  if (c.s2On && c.s2D < c.s1D) F2 = Math.min(F2, F1 - 12); else if (c.s2On && c.s2D > c.s1D) F1 = Math.min(F1, F2 - 12);
+  const WA = bsd ? clamp(F2 * WAFER_D / c[c.s2On ? 's2D' : 's1D'], CH * .45, BD - 8) : Math.max(CH * .55, Math.min(HE - 16, HE * WAFER_D / c.heaterD));
+  const hw = D => D >= c.s1D ? F1 : clamp(F1 * D / c.s1D, 62, F1 - 12);
+  const plateSum = r.plates.reduce((y, p) => y + LAY.gap + plateH(p.key), 0), total = bsd ? LAY.inletB + LAY.body + plateSum + LAY.wafer + LAY.purge + LAY.outlet : 0;
+  const g_ = pen(W, cx, xDim, total), { pos, box, cv, poly, flow, dot, label, line, tip, vdim, ext, hdim, band } = g_;
+
+  // Inlet
+  const lid = bsd ? LAY.inletB + LAY.body : LAY.inlet; let top = lid;
+  if (bsd) { // Chamber 벽과 안쪽 공간, 바닥의 배기구
+    const y0 = 56; box(cx - CH - 6, y0, CH * 2 + 12, total - 8 - y0, 'var(--metal)'); box(cx - CH, y0 + 7, CH * 2, total - 15 - y0 - 6, 'var(--gas)');
+    for (const s of [-1, 1]) { box(cx + s * CH * .62 - 18, y0 - 1, 36, 9, 'var(--gas)'); flow(cx + s * CH * .62, y0 + 28, y0 - 9); }
+  }
+  box(cx - 15, 4, 30, lid - 4, 'var(--metal)'); box(cx - BO, lid - (bsd ? LAY.body : 28), BO * 2, bsd ? LAY.body : 28, 'var(--metal)'); box(cx - 10, 4, 20, lid - 4, 'var(--gas)');
+  cv(cx - 9, 5, 18, lid - 7); flow(cx, 24, lid - 16);
+  ext(4, cx - 16); ext(lid, cx - F1); vdim(4, lid, symOf('inL'));
+  line([cx - 34, 22], [cx - 5, 22]); dot(cx - 5, 22); label(cx - 38, 26, symOf('Tin'), 'var(--surface)', 'end');
+  line([cx - 34, 46], [cx - 10, 46]); line([cx + 10, 46], [cx + 34, 46]); tip(cx - 10, 46, 1, 0); tip(cx + 10, 46, -1, 0); label(cx - 38, 50, symOf('inD'), 'var(--surface)', 'end');
+  if (bsd) {
+    const yb = LAY.inletB; label(cx - BD * .55, yb + 20, 'Body', 'var(--metal)'); label(cx - CH - 14, yb + 20, symOf('Tlid'), 'var(--surface)', 'end'); line([cx - CH - 11, yb + 16], [cx - BD + 8, yb + 16]); dot(cx - BD + 8, yb + 16);
+    hdim(BD, yb + 44, yb + 30, symOf('bdD'), 'var(--metal)', cx - BD * .5);
+  } else { label(cx - CH / 2, lid - 10, 'Lid', 'var(--metal)'); label(cx - CH - 14, lid - 10, symOf('Tlid'), 'var(--surface)', 'end'); line([cx - CH - 11, lid - 14], [cx - CH + 6, lid - 14]); dot(cx - CH + 6, lid - 14); }
+  pos.inIn = [cx, 11]; pos.inOut = [cx, lid - 6];
+  if (bsd) { band('Inlet', 'IN', 0, LAY.inletB, ['inIn', 'inOut']); band('Body', 'BD', LAY.inletB, LAY.body, ['exhaust']); } else band('Inlet', 'IN', 0, lid, ['inIn', 'inOut']);
+
+  // Baffle, Blocker Plate, Showerhead
+  const GAP = LAY.gap, end = r.plates[r.plates.length - 1].key, yEnd = r.plates.reduce((y, p) => y + GAP + plateH(p.key), lid);
+  box(cx - BO, lid, BO * 2, yEnd - lid, 'var(--metal)');
+  const room = k => k === 's2' ? Math.max(F1, F2) : F1; // 그 부품 위 공간의 반폭
+  r.plates.forEach(p => {
+    const k = p.key, plate = k[0] === 'b', HB = GAP + plateH(k), type = holeType(state, k), FS = room(k), D = plate ? hw(c[k + 'D']) : k === 's2' ? F2 : F1, ids = ['sp_' + k], nm = plateName(state, k), v = f => c[k + f];
+    // 두께: 홀 길이(Step은 두 길이의 합, Hourglass는 판 두께)가 길수록 두껍게. 영역 높이는 그대로 두고 그 안에서 바꾼다
+    const mm = type === 'step' ? v('L') + v('M') : type === 'glass' ? v('P') : v('L'), [t0, t1] = plateH(k) > LAY.plate ? [56, 118] : [34, 76], HT = t0 + (t1 - t0) * mm / (mm + 12), GH = HB - HT, Y = top + GH;
+    // 홀: 지름 방향으로 늘어선 개수로 간격을, 홀 지름과 간격의 비율로 폭을 정한다. 홀이 많으면 겹치지 않게 줄여서 그린다
+    const across = Math.sqrt(4 * Math.max(1, v('N')) / Math.PI), glass = type === 'glass', step = Math.hypot(2 * D / across, glass ? 13 : 5.5);
+    const wOf = d => Math.min(step - 1.2, step * (.15 + .7 * Math.sqrt(d * across / v('D'))), Math.max(2 + 5 * Math.sqrt(d), d * 2 * D / v('D')));
+    let w = wOf(v('H')), w2 = w; const cone = type === 'top' || type === 'bottom';
+    if (type === 'step') { w2 = wOf(v('E')); if (v('E') > v('H')) w = Math.min(w, w2 * .7); else if (v('E') < v('H')) w2 = Math.min(w2, w * .7); }
+    else if (glass) { w = Math.min(Math.max(1.6, step * (.06 + .6 * v('H') * across / v('D'))), Math.max(2 + 2 * Math.sqrt(v('H')), v('H') * 2 * D / v('D')), step * .6); w2 = Math.min(step * .78, w * 3 + 10); }
+    else if (cone) { w2 = Math.min(step - .8, Math.max(w * 1.5, wOf(v('C')))); w = Math.min(w, w2 * .7); }
+    const xs = [0]; for (let x = step; x + Math.max(w, w2) / 2 <= D - 3; x += step) xs.push(x); // 중심 홀부터 같은 간격
+    box(cx - FS, top, FS * 2, plate ? HB : GH, 'var(--gas)');
+    // 홀의 옆모양 [높이 비율, 폭]. f: 원뿔, 위쪽 홀, 가장 좁은 구간이 두께에서 차지하는 비율
+    const f = cone ? clamp(v('F') / v('L'), .25, .6) : type === 'step' ? clamp(v('L') / mm, .32, .68)  : clamp(v('L') / mm, .08, .7), a = (1 - f) / 2, b = a + f;
+    const shape = { straight: [[0, w], [1, w]], top: [[0, w2], [f, w], [1, w]], bottom: [[0, w], [1 - f, w], [1, w2]], glass: [[0, w2], [a, w], [b, w], [1, w2]], step: [[0, w], [f, w], [f, w2], [1, w2]] }[type];
+    const [zIn, zOut] = { top: [f, 1], bottom: [0, 1 - f], glass: [a, b] }[type] || [0, 1]; // 계산하는 홀의 입구와 출구 위치
+    const halfW = z => { const i = Math.max(1, shape.findIndex(q => q[0] >= z)), [q0, q1] = [shape[i - 1], shape[i]]; return (q1[0] === q0[0] ? q1[1] : q0[1] + (q1[1] - q0[1]) * (z - q0[0]) / (q1[0] - q0[0])) / 2; };
+    cv(cx - FS + 2, top + 2, FS * 2 - 4, GH - 4); pos['sp_' + k] = [cx + 40, top + 9];
+    box(cx - D, Y, D * 2, HT, 'var(--plate)');
+    const notes = []; // 왼쪽에 쓰는 기호와 가리키는 높이 비율
+    if (p.N) {
+      const hole = x => { poly([...shape.map(([z, q]) => [x + q / 2, Y + z * HT]), ...[...shape].reverse().map(([z, q]) => [x - q / 2, Y + z * HT])], 'var(--gas)'); };
+      xs.forEach(x => { hole(cx + x); if (x) hole(cx - x); });
+      const xc = [...xs].reverse().find(x => x <= D - 10) ?? 0; // 구간 번호를 다는 홀
+      const NH = `${symOf(k + 'N')} × ${symOf(k + 'H')}`, CF = `${symOf(k + 'C')} × ${symOf(k + 'F')}`;
+      notes.push(...{ top: [[CF, f * .5], [NH, (1 + f) / 2]], bottom: [[NH, (1 - f) * .6], [CF, 1 - f * .4]], step: [[NH, f * .6], [symOf(k + 'E'), (1 + f) / 2]], glass: [[NH, a], [symOf(k + 'L'), b]], straight: [[NH, plate ? .5 : .7]] }[type]);
+      if (k === end) { const e = glass ? 0 : 4; pos.shIn = [cx + xc, Y + zIn * HT + e]; pos.shOut = [cx + xc, Y + zOut * HT - e]; pos.shMid = [cx + xc, Y + f * HT - 4]; }
+      else { pos['ho_' + k] = [cx + xc, Y + HT * (glass ? .5 : .4)]; xs.filter((_, j) => j % Math.ceil(26 / step) === 0).forEach(x => [-1, 1].forEach(g => flow(cx + g * x, Y + HT - 3, Y + HT + 9, .6))); }
+    }
+    if (p.by) { const x = (D + FS) / 2; for (const g of [-1, 1]) flow(cx + g * x, Y - 5, Y + HT + 8, .8); pos['by_' + k] = [cx + x, Y + HT * .6]; }
+    hdim(D, top + 19, D < FS ? Y : top + 27, symOf(k + 'D'), 'var(--gas)'); label(cx, Y - 6, nm, 'var(--gas)');
+    // 홀을 가리지 않게 기호는 Chamber 왼쪽에 쓰고, 지시선으로 맨 왼쪽 홀을 가리킨다
+    const at = notes.map((_, n) => HT * (n + .5) / notes.length); // 글자 높이. Step은 두 구간의 경계선을 피한다
+    if (type === 'step' && p.N) { const m = at.length; at[m - 1] = HT * f + 11; at[m - 2] = HT * f - 10; }
+    notes.forEach(([t, z], n) => {
+      const y = Y + at[n], x0 = cx - CH - 11, x = cx - xs.at(-1) - halfW(z), yz = Y + z * HT;
+      label(x0 - 3, y + 4, t, 'var(--surface)', 'end'); line([x0, y], [cx - CH - 2, y], [x, yz]); tip(x, yz, 1, 0);
+    });
+    ext(Y, cx - D); ext(Y + HT, cx - D); vdim(top, Y, symOf('g' + k));
+    if (type === 'step') { ext(Y + HT * f, cx - D); vdim(Y, Y + HT * f, symOf(k + 'L')); vdim(Y + HT * f, Y + HT, symOf(k + 'M')); }
+    else vdim(Y, Y + HT, symOf(k + (type === 'glass' ? 'P' : 'L')));
+    if (k === end) ids.push('shIn', ...(type === 'step' ? ['shMid'] : []), 'shOut'); else { if (p.N) ids.push('ho_' + k); if (p.by) ids.push('by_' + k); }
+    band(nm, abbr(k), top, HB, ids);
+    top = Y + HT;
+  });
+
+  const g0 = top, yH = g0 + LAY.wafer; // g0: Showerhead 면, yH: Wafer가 가스를 만나는 면
+  if (bsd) { // Wafer(Support Ring이 가장자리를 받침), Front Gap, Purge Plate, Chamber 위쪽
+    const yW = yH + 9, yP = yH + LAY.strip + LAY.front, yO = yH + LAY.purge, PW = Math.min(WA + 10, CH - 24), xx = cx + (BD + CH) / 2;
+    cv(cx - WA, g0 + 2, WA * 2, yH - g0 - 4);
+    for (const s of [-1, 1]) { for (const x of [.16, .48, .8]) flow(cx + s * x * WA, g0 + 12, g0 + 28, .8); box(s < 0 ? cx - WA - 14 : cx + WA - 5, yH - 4, 19, 13, 'var(--plate)'); cv(s < 0 ? cx - CH + 2 : cx + BD + 2, LAY.inletB, CH - BD - 4, g0 - LAY.inletB); }
+    flow(xx, g0 - 6, LAY.inletB + 6); box(cx - WA, yH, WA * 2, 9, 'var(--text)');
+    pos.gap = [cx + WA * .64, g0 + 24]; pos.exhaust = [xx, LAY.inletB + 26]; hdim(WA, g0 + 44, yH - 1, 'Wafer ØD_W', 'var(--gas)');
+    const xr = cx + WA + 7; line([xr, yH + 4], [xr + 8, yW + 16]); dot(xr, yH + 4); label(Math.min(xr + 6, cx + CH - 42), yW + 28, 'Support Ring', 'var(--gas)');
+    box(cx - PW, yP, PW * 2, yO - yP, 'var(--plate)'); box(cx - 14, yO, 28, total - yO, 'var(--metal)'); box(cx - 5, yO, 10, total - yO, 'var(--gas)');
+    for (let x = 0; x < WA - 4; x += 13) for (const s of x ? [-1, 1] : [1]) box(cx + s * x - 1.5, yP, 3, 16, 'var(--gas)');
+    box(cx - WA, yP + 16, WA * 2, 9, 'var(--gas)'); box(cx - 5, yP + 24, 10, yO - yP - 23, 'var(--gas)'); flow(cx, total - 6, yP + 30);
+    cv(cx - WA, yW + 2, WA * 2, yP - yW - 4); for (const s of [-1, 1]) for (const x of [.24, .62]) flow(cx + s * x * WA, yP - 4, yP - 20, .8);
+    pos.front = [cx + WA * .42, yW + 12];
+    label(cx - PW * .5, yP + 45, 'Purge Plate', 'var(--plate)'); label(cx + PW * .5, yP + 45, symOf('Tpp'), 'var(--plate)');
+    ext(yH, cx - WA); vdim(g0, yH, 'S'); ext(yW, cx - WA); ext(yP, cx - PW); vdim(yW, yP, symOf('gpp'));
+    const xl = cx - (BD + CH) / 2; line([xl, LAY.inletB], [xl, g0]); tip(xl, LAY.inletB, 0, -1); tip(xl, g0, 0, 1); label(xl, lid + 28, symOf('bdL'), 'var(--gas)');
+    hdim(CH, yO + 24, yO + 28, symOf('chamberD'), 'var(--gas)', cx - CH * .5);
+    dot(cx - 88, yO + 56, 2.6); label(cx - 82, yO + 60, symOf('Pch'), 'var(--gas)', 'start');
+    line([cx + CH + 3, yO + 56], [cx + CH - 14, yO + 56]); dot(cx + CH + 3, yO + 56, 2.6); label(cx + CH - 18, yO + 60, symOf('Tch'), 'var(--gas)', 'end');
+    band('Wafer', 'W', g0, LAY.wafer, ['gap']); band('Purge Plate', 'PP', yH, LAY.purge, ['front']); band('Chamber', 'CH', yO, LAY.outlet, [], 'Purge 가스와 공정 가스는 Body 옆 통로로 함께 내려가 바닥으로 배기됩니다.');
+    return g_.finish(r, total, xOut, { ...WHERE, sp: '판 아래쪽 공간', by: '판 둘레와 Body 사이 틈', gap: 'Showerhead와 Wafer 뒷면 사이', exhaust: 'Body와 벽 사이 통로' }, 'Back side deposition chamber cross-section with numbered zones and dimension symbols');
+  }
+  const yO = yH + LAY.heater, H = yO + LAY.outlet, bot = H - 8;
+  box(cx - CH - 6, g0, CH * 2 + 12, bot - g0, 'var(--metal)'); box(cx - CH, g0, CH * 2, bot - g0 - 6, 'var(--gas)');
+  for (const g of [-1, 1]) box(cx + g * CH * .6 - 22, bot - 7, 44, 8, 'var(--gas)');
+  box(cx - HE, yH, HE * 2, yO - yH, 'var(--hot)'); box(cx - 40, yO, 80, bot - yO, 'var(--hot)');
+  box(cx - WA - 5, yH, WA * 2 + 10, 9, 'var(--gas)'); box(cx - WA, yH, WA * 2, 9, 'var(--text)'); // Heater Edge가 Wafer를 둘러싸고 윗면 높이가 같다. 양쪽에 작은 틈
+  cv(cx - WA, g0 + 2, WA * 2, yH - g0 - 4);
+  for (const g of [-1, 1]) {
+    cv(g < 0 ? cx - CH + 2 : cx + HE + 2, yH, CH - HE - 4, yO - yH);
+    for (const x of [.16, .48, .8]) flow(cx + g * x * WA, g0 + 12, g0 + 28, .8);
+    flow(cx + g * (HE + CH) / 2, yH + 6, yO - 6); flow(cx + g * CH * .6, bot - 28, bot + 7);
+  }
+  pos.gap = [cx + WA * .64, g0 + 24]; pos.exhaust = [cx + (HE + CH) / 2, yH + 30];
+  hdim(WA, g0 + 44, yH - 1, 'Wafer ØD_W', 'var(--gas)'); hdim(HE, yH + 36, yH + 30, 'Heater ' + symOf('heaterD'), 'var(--hot)'); label(cx, yH + 72, symOf('Theater'), 'var(--hot)');
+  ext(yO, cx - HE); vdim(yH, yO, symOf('heaterL')); const xw = cx - WA * .8; line([xw + 8, yH + 5], [xw + 16, yH + 18]); dot(xw + 8, yH + 5, 2, 'var(--surface)'); label(xw + 19, yH + 23, symOf('waferL'), 'var(--hot)', 'start');
+  hdim(CH, yO + 20, yO + 28, symOf('chamberD'), 'var(--hot)');
+  ext(yH, cx - HE); vdim(g0, yH, 'S');
+  dot(cx - 88, yO + 46, 2.6); label(cx - 82, yO + 50, symOf('Pch'), 'var(--gas)', 'start');
+  line([cx + CH + 3, yO + 46], [cx + CH - 14, yO + 46]); dot(cx + CH + 3, yO + 46, 2.6); label(cx + CH - 18, yO + 50, symOf('Tch'), 'var(--gas)', 'end');
+  band('Wafer', 'W', g0, LAY.wafer, ['gap']); band('Heater', 'HTR', yH, LAY.heater, ['exhaust']); band('Outlet', 'CH', yO, LAY.outlet, [], '배기 방향. 이 아래는 계산하지 않습니다.');
+
+  return g_.finish(r, H, xOut, WHERE, 'Chamber cross-section with numbered zones and dimension symbols');
+}
+// Supercritical Process: 위 중심 Inlet, Wafer 위아래 Gap, 아래 중심 Outlet
+const WHERE_SCP = { xin: 'CO₂ 공급 배관', xup: 'Wafer 위, 바깥으로 흐름', xed: 'Wafer 둘레와 벽 사이 틈', xlo: 'Wafer 아래, 안쪽으로 흐름', xout: '배출 배관' };
+function diagramScp(r, c = state) {
+  const W = Math.max(440, Math.round($('#diagram').clientWidth)), CH = (W - 181) / 2, cx = 129 + CH, g = pen(W, cx, 38), { pos, box, cv, flow, dot, label, line, tip, vdim, ext, hdim, band } = g;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), R = CH - 26, WA = clamp(R * WAFER_D / c.xD, R * .5, R - 10), pw = d => clamp(3 + 1.6 * Math.sqrt(d), 5, 22), a = pw(c.xInD), b = pw(c.xOutD);
+  const y1 = LAY.sin, y2 = y1 + LAY.sgap, y3 = y2 + LAY.sw, y4 = y3 + LAY.sgap, y5 = y4 + LAY.sbody, H = y5 + LAY.sout;
+  // Gap이 클수록 높게 그린다. 영역 높이는 그대로 둔다
+  const gh = v => 24 + (LAY.sgap - 26) * v / (v + 8), hu = gh(c.xGu), hl = gh(c.xGl), yW = y2 + (LAY.sw - 9) / 2, top = yW - hu, bot = yW + 9 + hl;
+  box(cx - a - 5, 4, 2 * a + 10, y1, 'var(--metal)'); box(cx - b - 5, y5 - 2, 2 * b + 10, H - y5 - 4, 'var(--metal)'); box(cx - CH - 6, y1 - 30, CH * 2 + 12, y5 - y1 + 30, 'var(--metal)');
+  box(cx - R, top, R * 2, bot - top, 'var(--gas)'); box(cx - a, 4, 2 * a, top - 3, 'var(--gas)'); box(cx - b, bot - 1, 2 * b, H - bot - 5, 'var(--gas)');
+  for (const s of [-1, 1]) { box(cx + s * WA * .72 - 4, yW + 8, 8, hl + 2, 'var(--plate)'); cv(s < 0 ? cx - R + 2 : cx + WA + 2, yW - 1, R - WA - 4, 11); }
+  box(cx - WA, yW, WA * 2, 9, 'var(--text)'); cv(cx - R + 2, top + 2, R * 2 - 4, hu - 4); cv(cx - R + 2, yW + 11, R * 2 - 4, hl - 4); cv(cx - a + 1, 5, 2 * a - 2, top - 6); cv(cx - b + 1, bot + 1, 2 * b - 2, H - bot - 9);
+  flow(cx, 34, top - 6); flow(cx, bot + 10, H - 10); for (const s of [-1, 1]) flow(cx + s * (R + WA) / 2, yW - 9, yW + 20, .8);
+  const T = 'var(--surface)'; ext(4, cx - a - 5); ext(top, cx - R); vdim(4, top, symOf('xInL')); ext(yW, cx - WA); vdim(top, yW, symOf('xGu')); ext(yW + 9, cx - WA); ext(bot, cx - R); vdim(yW + 9, bot, symOf('xGl')); ext(H - 6, cx - b - 5); vdim(bot, H - 6, symOf('xOutL'));
+  line([cx - a - 26, 18], [cx - 4, 18]); dot(cx - 4, 18); label(cx - a - 30, 22, symOf('xTin'), T, 'end');
+  for (const [w, y, k] of [[a, 40, 'xInD'], [b, H - 26, 'xOutD']]) { line([cx - w - 26, y], [cx - w, y]); line([cx + w, y], [cx + w + 22, y]); tip(cx - w, y, 1, 0); tip(cx + w, y, -1, 0); label(cx - w - 30, y + 4, symOf(k), T, 'end'); }
+  hdim(R, y4 + 22, bot, symOf('xD'), 'var(--metal)', cx - R * .5); label(cx + WA * .3, top + hu / 2 + 4, 'Wafer ØD_W', 'var(--gas)', 'end');
+  line([cx + CH - 40, y5 - 18], [cx + CH - 14, y5 - 18]); dot(cx + CH - 14, y5 - 18); label(cx + CH - 44, y5 - 14, symOf('xTw'), 'var(--metal)', 'end'); dot(cx - R + 14, top + hu / 2, 2.6); label(cx - R + 20, top + hu / 2 + 4, symOf('xP'), 'var(--gas)', 'start');
+  label(cx + WA * .5, bot - hl / 2 + 4, 'Support', 'var(--gas)', 'end');
+  pos.xin = [cx, 12]; pos.xup = [cx + WA * .5, top + hu * .42]; pos.xed = [cx + (R + WA) / 2, yW + 4]; pos.xlo = [cx + WA * .86, bot - hl * .4]; pos.xout = [cx, H - 14];
+  band('Inlet', 'IN', 0, y1, ['xin']); band('Upper Gap', 'U', y1, LAY.sgap, ['xup']); band('Wafer', 'W', y2, LAY.sw, ['xed']); band('Lower Gap', 'L', y3, LAY.sgap, ['xlo']); band('Chamber', 'CH', y4, LAY.sbody, [], '안쪽 공간을 둘러싼 고압 용기입니다. 두께는 계산하지 않습니다.'); band('Outlet', 'OUT', y5, LAY.sout, ['xout']);
+  return g.finish(r, H, cx + CH + 8, WHERE_SCP, 'Supercritical chamber cross-section with numbered zones and dimension symbols');
 }
 
 // Analysis, Calculation Process, Reference 페이지
@@ -1006,6 +1449,7 @@ const grid = (head, rows, cls = '') => `<div class="scroll"><table class="${cls}
 
 // ---------- Analysis ----------
 function renderAnalysis(r) {
+  if (r.chamber === 'scp') { renderAnalysisScp(r); renderCompare(); return; }
   const a = analyze(r, state), g = a.gap, el = id => $('#an-' + id), mt = P => fmt(P / TORR * 1e3);
   el('find').innerHTML = findings(r, a, fmt).map(q => `<div><div class="l">${q.title}</div><div class="v">${esc(q.value)}</div><p>${esc(q.text)}</p></div>`).join('');
   barChart(el('dp'), 'Pressure Drop by Part', a.dp.map(q => ({ ...q, text: `${mt(q.v)} mTorr <small>${fmt(q.share)}%</small>` })));
@@ -1022,6 +1466,15 @@ function renderAnalysis(r) {
   const p = profile(r), xz = 'Distance from Showerhead to Wafer (mm)', xs = p.map(q => q.z);
   lineChart(el('T'), { title: 'Spacing: Gas Temp. (°C)', unit: '°C', xlabel: xz, series: [{ xs, ys: p.map(q => q.T) }] });
   lineChart(el('u'), { title: `Spacing: Radial Velocity (m/s) at r = ${fmt(r.rEdge * 1e3)} mm`, unit: 'm/s', xlabel: xz, zero: true, series: [{ xs, ys: p.map(q => q.u) }] });
+  if (r.front) {
+    const w = r.front, top = w.gases.slice(0, 4), R = r.trace.Rw * 1e3, mm = v => v >= r.trace.Rw ? '중심까지' : `${fmt(v * 1e3)} mm`;
+    if (top.length) {
+      const far = Math.min(R, Math.max(2, 1.2 * top[0].d01 * 1e3)), x = [...Array(61)].map((_, i) => far * i / 60);
+      lineChart(el('front'), { title: 'Process Gas on Front Side (% of wafer edge)', unit: '%', xlabel: 'Distance from Wafer Edge (mm)', zero: true, series: top.map(q => ({ name: q.name, xs: x, ys: x.map(v => q.ratio(v / 1e3) * 100) })) });
+    } else el('front').innerHTML = `<h3>Process Gas on Front Side</h3><p>${w.m ? '공정 가스가 Purge 가스와 같아 계산할 것이 없습니다.' : 'Purge Flow가 0이라 앞면이 보호되지 않습니다.'}</p>`;
+    el('ftable').innerHTML = '<h3>Purge</h3>' + grid(['Name', 'Value'], [['Purge Gas', w.name], ['Velocity at Wafer Edge', w.gap ? `${fmt(w.ue)} m/s` : '–'], ['Front Gap Pressure', `${mt(w.P)} mTorr`], ['Back Side Pressure', `${mt(w.back)} mTorr`], ['Wafer Lift (ΔP ÷ Weight)', `${fmt(w.lift * 100)}%`]], 'words')
+      + (w.gases.length ? grid(['Process Gas', 'Diffusivity<br>cm²/s', 'Distance to 1%', 'Distance to 0.1%'], w.gases.map(q => [q.name, fmt(q.D * 1e4), mm(q.d1), mm(q.d01)])) : '');
+  }
   el('dim').innerHTML = '<h3>Spacing Numbers</h3>' + grid(['Name', 'Value', 'Meaning'], [
     ['Re (H)', fmt(g.Re), '들어오는 속도와 유로 높이 기준. 1보다 작으면 점성이 우세'],
     ['Pe (H)', fmt(g.Pe), '흐름이 나르는 열 / 전도로 퍼지는 열'],
@@ -1037,11 +1490,12 @@ function renderAnalysis(r) {
   el('rtable').innerHTML = grid(['Radius (mm)', ...a.holes.map(h => `${h.name}<br>Hole Flow (%)`), ...a.radial.map(q => `${q.name}<br>Velocity (m/s)`)], r.net.r.filter((_, i) => i % 6 === 2).map(x => [fmt(x * 1e3), ...a.holes.map(h => near(h, x * 1e3)), ...a.radial.map(q => near(q, x * 1e3))]));
   renderCompare();
 }
-function renderCompare() {
-  $('#an-cmp').hidden = cases.length < 2; if (cases.length < 2) return;
-  const list = cases.map(c => { const r = calc(c); return r.errors.length ? null : { r, a: analyze(r, c) }; }), by = (q, k) => { const x = q.r.plates.find(v => v.key === k); return x ? fmt(Math.max(0, x.mBy / q.r.mdot * 100)) : '–'; };
-  const rows = [['Total Flow (sccm)', q => fmt(q.r.sccm)], ['Mass Flow (kg/s)', q => fmt(q.r.mdot)], ['Inlet Pressure (mTorr)', q => fmt(mT(q.a.seen[0].P))], ['Showerhead Hole ΔP (mTorr)', q => fmt(mT(q.r.kpi.dPhole))], ['Hole Flow Non-uniformity (%)', q => fmt(q.r.kpi.nu)], ['Baffle Edge Bypass (%)', q => by(q, 'ba')], ['Blocker Edge Bypass (%)', q => by(q, 'bk')], ['Highest Velocity (m/s)', q => `${fmt(q.a.umax.umax)}<small>${q.a.umax.name}</small>`], ['Highest Mach', q => { const m = Math.max(...q.a.seen.map(s => s.MaMax)); return m >= SONIC ? `<b class="overtext">${fmt(m)}</b>` : fmt(m); }], ['Highest Re', q => `${fmt(q.a.remax.Re)}<small>${q.a.remax.flow}</small>`], ['Highest Kn', q => `${fmt(q.a.knmax.Kn)}<small>${knRegime(q.a.knmax.Kn)}</small>`], ['Residence Time, Total (ms)', q => fmt(q.a.tauAll * 1e3)], ['Residence Time, Spacing (ms)', q => fmt(q.r.kpi.tauGap * 1e3)], ['Spacing Gas Temp. (°C)', q => fT(q.r.gap.Tbulk)], ['Wafer ΔP (mTorr)', q => fmt(mT(q.a.gap.dPwafer))], ['Wall Shear at Wafer Edge (mPa)', q => fmt(q.a.gap.shear * 1e3)], ['Heat Flux (W/m²)', q => fmt(q.r.kpi.qWafer)]];
-  $('#an-cmp > div').innerHTML = grid(['', ...cases.map((c, i) => esc(caseName(c, i)))], rows.map(([n, f]) => [n, ...list.map(q => q ? f(q) : 'Check Inputs')]), 'cmp');
+function renderCompare() { // 같은 챔버 유형의 Case끼리만 비교한다
+  const ch = chamberOf(state), same = cases.map((c, i) => ({ c, i })).filter(q => chamberOf(q.c) === ch), scp = ch === 'scp';
+  $('#an-cmp').hidden = same.length < 2; if (same.length < 2) return;
+  const list = same.map(({ c }) => { const r = calc(c); return r.errors.length ? null : { r, a: scp ? null : analyze(r, c) }; }), by = (q, k) => { const x = q.r.plates.find(v => v.key === k); return x ? fmt(Math.max(0, x.mBy / q.r.mdot * 100)) : '–'; };
+  const rows = scp ? compareScp : [['Total Flow (sccm)', q => fmt(q.r.sccm)], ['Mass Flow (kg/s)', q => fmt(q.r.mdot)], ['Inlet Pressure (mTorr)', q => fmt(mT(q.a.seen[0].P))], ['Showerhead Hole ΔP (mTorr)', q => fmt(mT(q.r.kpi.dPhole))], ['Hole Flow Non-uniformity (%)', q => fmt(q.r.kpi.nu)], ['Baffle Edge Bypass (%)', q => by(q, 'ba')], ['Blocker Edge Bypass (%)', q => by(q, 'bk')], ['Highest Velocity (m/s)', q => `${fmt(q.a.umax.umax)}<small>${q.a.umax.name}</small>`], ['Highest Mach', q => { const m = Math.max(...q.a.seen.map(s => s.MaMax)); return m >= SONIC ? `<b class="overtext">${fmt(m)}</b>` : fmt(m); }], ['Highest Re', q => `${fmt(q.a.remax.Re)}<small>${q.a.remax.flow}</small>`], ['Highest Kn', q => `${fmt(q.a.knmax.Kn)}<small>${knRegime(q.a.knmax.Kn)}</small>`], ['Residence Time, Total (ms)', q => fmt(q.a.tauAll * 1e3)], ['Residence Time, Spacing (ms)', q => fmt(q.r.kpi.tauGap * 1e3)], ['Spacing Gas Temp. (°C)', q => fT(q.r.gap.Tbulk)], ['Wafer ΔP (mTorr)', q => fmt(mT(q.a.gap.dPwafer))], ['Wall Shear at Wafer Edge (mPa)', q => fmt(q.a.gap.shear * 1e3)], ['Heat Flux (W/m²)', q => fmt(q.r.kpi.qWafer)], ...(ch === 'bsd' ? [['Process Gas on Front Side, 1% (mm)', q => intrusion(q.r)[0]], ['Wafer Lift (%)', q => fmt(q.r.front.lift * 100)]] : [])];
+  $('#an-cmp > div').innerHTML = grid(['', ...same.map(({ c, i }) => esc(caseName(c, i)))], rows.map(([n, f]) => [n, ...list.map(q => q ? f(q) : 'Check Inputs')]), 'cmp');
 }
 
 // ---------- Calculation Process ----------
@@ -1056,7 +1510,7 @@ function shapeNotes(r) {
   return { formula, values: shown ? r.plates.flatMap(q => [[`${plateName(state, q.key)} Hole Type`, HOLES[holeType(state, q.key)]], ...(q.el.next ? [[`${plateName(state, q.key)} P<sub>m</sub>`, `${fmt(q.Pstep / TORR * 1e3)} mTorr`]] : [])]) : [] };
 }
 function processSteps(r) {
-  const t = r.trace, m = t.props(t.Tlid), g = r.gap, a = analyze(r, state), O = Object.fromEntries(r.stations.map(s => [s.id, s])), e = O.shOut, mt = P => `${fmt(P / TORR * 1e3)} mTorr`, end = r.endName;
+  const t = r.trace, m = t.props(t.Tlid), g = r.gap, a = analyze(r, state), O = Object.fromEntries(r.stations.map(s => [s.id, s])), e = O.shOut, mt = P => `${fmt(P / TORR * 1e3)} mTorr`, end = r.endName, kD = r.front ? 'ØD_{BD}' : 'ØD_{HTR}', kT = r.front ? 'T_{BD}' : 'T_{HTR}';
   return [
     ['Mass Flow and Fractions', '가스별 sccm을 질량 유량으로 바꾸고 비율을 구합니다. 1 sccm은 0°C, 1기압에서 1분에 1 cm³입니다.', [
       `ṁ_{i} = Q_{i} · ${F('P_{std} · 10^{−6}', '60 · R · T_{std}')} · M_{i}`, `Mole Fraction x_{i} = ${F('Q_{i}', 'Σ Q_{j}')}`, `Mass Fraction w_{i} = ${F('ṁ_{i}', 'Σ ṁ_{j}')}`, 'M = Σ x_{i} M_{i}'],
@@ -1067,11 +1521,11 @@ function processSteps(r) {
       `k_{i} = (1.32 + 1.77 ${F('R', 'C_{v}')}) ${F('μ_{i} C_{v}', 'M_{i}')}`,
       `μ = Σ ${F('x_{i} μ_{i}', 'Σ x_{j} φ_{ij}')}`, `φ_{ij} = ${F('[1 + (μ_{i}/μ_{j})^{1/2} (M_{j}/M_{i})^{1/4}]^{2}', '[8 (1 + M_{i}/M_{j})]^{1/2}')}`],
       [['기준 온도', `${hsym(symOf('Tlid'))} ${fT(t.Tlid)} °C`], ['Viscosity μ', `${fmt(m.mu * 1e6)} μPa·s`], ['Conductivity k', `${fmt(m.k * 1e3)} mW/m·K`], ['Cp', `${fmt(m.cp)} J/kg·K`], ['γ', fmt(m.gamma)], ['Pr', fmt(m.mu * m.cp / m.k)]], [1, 2, 8, 11, 12, 13]],
-    ['Gas Temperature before Wafer', `Inlet으로 들어온 가스가 내부 공간과 홀을 지나며 벽 온도에 가까워지는 정도를 구합니다. 벽, Baffle, Blocker Plate, Showerhead는 모두 Lid 온도(${hsym(symOf('Tlid'))})로 봅니다.`, [
+    ['Gas Temperature before Wafer', `Inlet으로 들어온 가스가 내부 공간과 홀을 지나며 벽 온도에 가까워지는 정도를 구합니다. 벽, Baffle, Blocker Plate, Showerhead는 모두 ${isBsd() ? 'Body' : 'Lid'} 온도(${hsym(symOf('Tlid'))})로 봅니다.`, [
       `T_{out} = T_{wall} − (T_{wall} − T_{in}) exp(−${F('h A', 'ṁ C_{p}')})`, `Gap: h = 7.54 ${F('k', '2G')}`,
       `Hole: Nu = 3.66 + ${F('0.0668 Gz', '1 + 0.04 Gz^{2/3}')}`, `Gz = ${F('Ød', 'L')} Re Pr`],
       [['Inlet', `${fT(t.Tin)} °C`], ...r.spaces.flatMap(s => [...(s.below === 's2' ? [['Showerhead 1 (out)', `${fT(t.T1o)} °C`]] : []), [s.name, `${fT(s.T)} °C`]]), [`${end} (out)`, `${fT(t.Tho)} °C`]], [6, 7]],
-    ['Spacing', 'Showerhead에서 고르게 내려온 가스가 Wafer 위에서 바깥으로 퍼지는 축대칭 흐름입니다. 높이 방향으로 160칸을 나누어 풉니다.', [
+    ['Spacing', `Showerhead에서 고르게 ${isBsd() ? '올라온 가스가 Wafer 뒷면에서' : '내려온 가스가 Wafer 위에서'} 바깥으로 퍼지는 축대칭 흐름입니다. 높이 방향으로 160칸을 나누어 풉니다.`, [
       'u_{r} = r · V(z)', `${F('d(ρw)', 'dz')} + 2ρV = 0`, `ρw ${F('dV', 'dz')} + ρV^{2} = Λ + ${F('d', 'dz')}(μ ${F('dV', 'dz')})`, `ρw C_{p} ${F('dT', 'dz')} = ${F('d', 'dz')}(k ${F('dT', 'dz')})`, `P(r) = P_{edge} + ${F('Λ', '2')}(R^{2} − r^{2})`],
       [['유로 높이 (= Spacing)', `${fmt(t.H * 1e3)} mm`], ['들어오는 질량유속', `${fmt(t.m0 * 1e3)} g/m²·s`], ['Λ', `${fmt(g.Lam)} Pa/m²`], ['평균 압력', mt(t.Pg)], ['평균 가스 온도', `${fT(g.Tbulk)} °C`], ['반복 횟수', g.iterations]], [5]],
     ['Pressure Network', `Inlet 아래부터 ${end}까지 반경 방향으로 66개 고리로 나누고, 고리마다 홀, 둘레 틈, 옆으로 퍼지는 흐름의 질량 보존을 동시에 풉니다. Edge Bypass는 여기서 나온 둘레 틈 유량을 전체 유량으로 나눈 값입니다.`, [
@@ -1084,10 +1538,11 @@ function processSteps(r) {
     ['Inlet', '배관 출구 압력에서 거슬러 올라가 입구 압력을 구합니다. 속도가 음속에 도달하면 그 값에서 멈춥니다.', [
       `P_{in}^{2} − P_{out}^{2} = ${F('R T', 'M')} (ṁ/A)^{2} (f ${F('L_{IN}', 'ØD_{IN}')} + 2 ln ${F('P_{in}', 'P_{out}')})`, 'Laminar: f = 64/Re', 'Turbulent: f = 0.316/Re^{0.25}'],
       [['Inlet (in)', mt(O.inIn.P)], ['Inlet (out)', mt(O.inOut.P)], ['Re', `${fmt(O.inOut.Re)}, ${O.inOut.flow}`], ['음속 도달', t.choked ? '예' : '아니오']], []],
-    ['Exhaust', 'Heater 옆면과 Chamber 벽 사이 통로를 내려가며 바뀌는 가스 온도입니다. 통로 길이는 Heater 두께(Edge 면부터 하부면까지)이고, 벽 온도는 양쪽 온도의 면적 평균입니다.', [
-      `T_{out} = T_{m} − (T_{m} − T_{gap}) exp(−${F('h A', 'ṁ C_{p}')})`, `T_{m} = ${F('ØD_{HTR} T_{HTR} + ØD_{CH} T_{CH}', 'ØD_{HTR} + ØD_{CH}')}`,
-      `Nu = 7.54 + ${F('0.03 Gz', '1 + 0.016 Gz^{2/3}')}`, `Gz = ${F('D_{h}', 't_{HTR}')} Re Pr,&ensp;D_{h} = ØD_{CH} − ØD_{HTR}`],
-      [['들어오는 가스 (Spacing)', `${fT(g.Tbulk)} °C`], ['벽 온도 평균', `${fT(t.Twx)} °C`], ['Exhaust', `${fT(t.Tex)} °C`], ['Avg Velocity', `${fmt(O.exhaust.u)} m/s`]], [7, 14]],
+    ...(r.front ? frontSteps(r, mt) : []),
+    ['Exhaust', r.front ? 'Body 옆면과 Chamber 벽 사이 통로를 내려가며 바뀌는 가스 온도입니다. 공정 가스와 Purge 가스를 섞은 값에서 시작하고, 통로 길이는 Body Height입니다.' : 'Heater 옆면과 Chamber 벽 사이 통로를 내려가며 바뀌는 가스 온도입니다. 통로 길이는 Heater 두께(Edge 면부터 하부면까지)이고, 벽 온도는 양쪽 온도의 면적 평균입니다.', [
+      `T_{out} = T_{m} − (T_{m} − T_{1}) exp(−${F('h A', 'ṁ C_{p}')})`, `T_{m} = ${F(`${kD} ${kT} + ØD_{CH} T_{CH}`, `${kD} + ØD_{CH}`)}`,
+      `Nu = 7.54 + ${F('0.03 Gz', '1 + 0.016 Gz^{2/3}')}`, `Gz = ${F('D_{h}', r.front ? 'L_{BD}' : 't_{HTR}')} Re Pr,&ensp;D_{h} = ØD_{CH} − ${kD}`],
+      [['들어오는 가스 T<sub>1</sub>', `${fT(t.Tx0)} °C`], ['벽 온도 평균', `${fT(t.Twx)} °C`], ['Exhaust', `${fT(t.Tex)} °C`], ['Avg Velocity', `${fmt(O.exhaust.u)} m/s`]], [7, 14]],
     ['Velocity, Mach, Re, Kn', `구간마다 평균속도를 구하고 속도 분포 배율을 곱해 최고속도를 구합니다. 오른쪽 값은 ${end} (out)의 예입니다.`, [
       `u_{avg} = ${F('ṁ', 'ρ A')}`, `ρ = ${F('P M', 'R T')}`, 'u_{max} = u_{avg} × 배율', `Mach = ${F('u', '√(γ R T / M)')}`, `Re = ${F('ρ u D_{h}', 'μ')}`, `λ = ${F('μ', 'P')} √(π R T / 2M)`, `Kn = ${F('λ', 'D_{h}')}`],
       [['ρ', `${fmt(e.rho)} kg/m³`], ['Avg Velocity', `${fmt(e.u)} m/s`], ['배율', fmt(e.umax / e.u)], ['Max Velocity', `${fmt(e.umax)} m/s`], ['Mach (Max)', fmt(e.MaMax)], ['Re', fmt(e.Re)], ['Kn', fmt(e.Kn)]], [4]],
@@ -1096,8 +1551,21 @@ function processSteps(r) {
       [['Non-uniformity', `${fmt(r.kpi.nu)}%`], ['Residence Time (Spacing)', `${fmt(r.kpi.tauGap * 1e3)} ms`], ['Heat Flux', `${fmt(r.kpi.qWafer)} W/m²`], ['관성의 몫', `${fmt(a.gap.inertia)}%`]], []],
   ];
 }
+// Back Side Deposition에만 있는 단계
+function frontSteps(r, mt) {
+  const w = r.front, g = w.gases[0], t = r.trace;
+  return [
+    ['Front Gap (Purge)', 'Purge Plate에서 고르게 나온 가스가 Wafer 앞면 위에서 바깥으로 퍼집니다. Spacing과 같은 식을 풉니다. 공정 가스는 Wafer 끝에서 이 흐름을 거슬러 안쪽으로 확산합니다.', [
+      `u_{edge} = ${F('ṁ_{purge}', 'ρ 2π R G_{PP}')}`, `${F('C(r)', 'C_{edge}')} = exp(−${F('u_{edge}', '2 R D')} (R^{2} − r^{2}))`,
+      `D = 0.00266 ${F('T^{3/2}', 'P √(M_{AB}) σ_{AB}^{2} Ω_{D}')} (cm²/s, bar, Å),&ensp;M_{AB} = ${F('2', '1/M_{A} + 1/M_{B}')}`, 'Ω_{D} = 1.06036 T*^{−0.1561} + 0.193 e^{−0.47635 T*} + 1.03587 e^{−1.52996 T*} + 1.76474 e^{−3.89411 T*}'],
+      [['Purge Gas', w.name], ['Mass Flow', `${fmt(w.m)} kg/s`], ...(w.gap ? [['u<sub>edge</sub>', `${fmt(w.ue)} m/s`], ['가스 온도', `${fT(w.gap.Tbulk)} °C`]] : []), ...(g ? [[`D (${g.name}–${w.name})`, `${fmt(g.D * 1e4)} cm²/s`], [`${g.name} 1% 거리`, g.d1 >= t.Rw ? '중심까지' : `${fmt(g.d1 * 1e3)} mm`]] : [])], [1, 11]],
+    ['Wafer Lift', '뒷면과 앞면의 평균 압력 차이를 Wafer 무게와 비교합니다. 100%를 넘으면 Wafer가 뜹니다.', [
+      `Lift = ${F('P_{back} − P_{front}', 'ρ_{Si} t_{W} g')}`, `P_{front} = P_{CH} + ${F('Λ_{PP} R^{2}', '4')}`],
+      [['P<sub>back</sub>', mt(w.back)], ['P<sub>front</sub>', mt(w.P)], ['Wafer 무게 / 면적', `${fmt(WAFER_W)} Pa`], ['Lift', `${fmt(w.lift * 100)}%`]], []],
+  ];
+}
 function renderProcess(r) {
-  $('#proc').innerHTML = processSteps(r).map(([title, why, eqs, vals, refs], i) => `<section class="step"><div><h2>${i + 1}. ${title} ${cite(...refs)}</h2><p>${why}</p>${eqs.map(q => `<div class="eq">${tx(q)}</div>`).join('')}</div><div><h3>This Case</h3><dl>${vals.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div></section>`).join('');
+  $('#proc').innerHTML = (r.chamber === 'scp' ? processScp : processSteps)(r).map(([title, why, eqs, vals, refs], i) => `<section class="step"><div><h2>${i + 1}. ${title} ${cite(...refs)}</h2><p>${why}</p>${eqs.map(q => `<div class="eq">${tx(q)}</div>`).join('')}</div><div><h3>This Case</h3><dl>${vals.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div></section>`).join('');
 }
 
 // ---------- Reference ----------
@@ -1133,7 +1601,13 @@ const REFS = [
   ['Lamar University. Process Feasibility Study in Support of Silicon Material, Task I. DOE/JPL 보고서 (OSTI 6678641, 6114010)', '', 'SiH₄, SiF₄의 열전도도와 SiF₄ 점도의 측정값', '원문의 표(IB-6, IB-10, IB-11)를 읽어 사용'],
   ['Gelest SIT7110.0 (TEOS) 제품 자료', '', 'TEOS의 60°C 증기 점도 60 μP', '값 확인. 측정 방법은 나와 있지 않음'],
   ['Air Liquide Gas Encyclopedia, Silane', '', 'SiH₄의 15°C 점도', '검색 결과에 인용된 값을 확인. 페이지는 열지 못함'],
+  ['Span, Wagner. A New Equation of State for Carbon Dioxide Covering the Fluid Region from the Triple-Point Temperature to 1100 K at Pressures up to 800 MPa. J. Phys. Chem. Ref. Data 25, 1509 (1996)', '10.1063/1.555991', '초임계 CO₂의 밀도, Cp, 엔탈피, 엔트로피', 'CoolProp에 실린 계수를 사용하고 CoolProp 값과 비교. 원문은 보지 못함'],
+  ['Fenghour, Wakeham, Vesovic. The Viscosity of Carbon Dioxide. J. Phys. Chem. Ref. Data 27, 31 (1998)', '10.1063/1.556013', '초임계 CO₂의 점도', '서지와 계수 확인(계수는 인용 자료). 더 새로운 2017년 식(Laesecke, Muzny)과 3% 이내로 일치'],
+  ['Huber et al. Reference Correlation of the Thermal Conductivity of Carbon Dioxide from the Triple Point to 1100 K and up to 200 MPa. J. Phys. Chem. Ref. Data 45, 013102 (2016)', '10.1063/1.4940892', '초임계 CO₂의 열전도도', 'CoolProp에 실린 계수를 사용하고 CoolProp 값과 비교. 원문은 보지 못함'],
+  ['Gnielinski. New Equations for Heat and Mass Transfer in Turbulent Pipe and Channel Flow. Int. Chem. Eng. 16, 359 (1976)', '', '초임계 Gap의 난류 열전달', '식만 확인. 임계점 부근에서는 오차가 커질 수 있음'],
+  ['Backside deposition 특허: US 9881788, US 10851457, US 11725283', '', 'Back Side Deposition의 구조(아래쪽 Showerhead, 가장자리 지지, 위쪽 Purge)', '검색 결과의 요약으로 구조만 확인. 특허의 치수는 쓰지 않음'],
 ];
+const N_CO2 = REFS.findIndex(q => q[0].startsWith('Span')) + 1;
 const THEORY = [
   ['Chapman-Enskog 점도', '가스 분자의 충돌로 점도를 구함', '희박~상압 기체. 압력에 따라 점도가 변하지 않는 범위', [1, 11]],
   ['수정 Eucken 열전도도', '점도와 Cv로 열전도도를 구함', '식만 쓰면 비극성 가스는 약 10%, 극성 가스는 최대 35% 높게 나오므로 기준값이 있는 가스는 온도별 계수로 보정함', [11]],
@@ -1147,6 +1621,11 @@ const THEORY = [
   ['정체 유동 상사해', 'Spacing의 속도와 온도 분포', 'Showerhead 유량이 고르고 간격이 반경보다 좁은 경우. Wafer 가장자리 밖은 제외', [5]],
   ['Hausen 식, 완전 발달 Nu', '내부 공간, 홀, Exhaust에서 가스 온도가 벽 온도에 가까워지는 정도', '층류, 벽 온도 일정', [6, 7, 14]],
   ['Blasius 마찰계수', '난류 배관의 압력 손실', '매끈한 관, Re 4000~10⁵', []],
+  ['Chapman-Enskog 확산계수', 'BSD에서 공정 가스가 Purge 가스를 거슬러 확산하는 정도', '압력이 낮은 두 가스의 혼합. 오차 약 10%', [1, 11]],
+  ['확산과 흐름의 균형', 'BSD에서 Wafer 앞면의 공정 가스 농도', '정상상태, 높이 방향으로 농도가 고른 경우(Front Gap보다 먼 거리)', []],
+  ['Span-Wagner 상태식', '초임계 CO₂의 밀도와 열물성', '순수 CO₂. 임계점 바로 옆에서는 값이 매우 민감함', [N_CO2]],
+  ['Fenghour 점도, Huber 열전도도', '초임계 CO₂의 점도와 열전도도', '순수 CO₂', [N_CO2 + 1, N_CO2 + 2]],
+  ['Gnielinski 식', '초임계 Gap의 난류 열전달', 'Re 3000 이상, 물성 변화가 작은 경우', [N_CO2 + 3]],
   ['속도 분포 배율', '평균속도에서 최고속도를 구함', '완전 발달 흐름. 층류 원형 2배, 틈 1.5배, 난류 약 1.2배', [4]],
 ];
 const LIMITS = [
@@ -1154,6 +1633,8 @@ const LIMITS = [
   ['Kn', '0.01 / 0.1 / 10', 'Continuum / Slip / Transition / Free Molecular. 기준 길이는 Re와 같은 D<sub>h</sub>'],
   ['Mach', '0.3 / 1', '0.3을 넘으면 밀도 변화가 커지고, 1 이상은 빨간색으로 표시'],
   ['Ra', '1708', 'Spacing 아래쪽이 뜨거울 때 자연대류가 시작되는 값'],
+  ['Ri', '1', '초임계. 1보다 크면 온도차로 생기는 흐름이 공급 흐름보다 강함'],
+  ['CO₂ 임계점', '30.98°C, 7.377 MPa', '둘 다 넘으면 초임계'],
   ['Pe', '1', '1보다 작으면 전도, 크면 흐름이 온도 분포를 정함'],
 ];
 const CONSTS = [
@@ -1180,6 +1661,7 @@ function renderGasTable() {
 }
 function renderReference() {
   ref.P ??= state.Pch > 0 ? +(state.Pch * 1000).toPrecision(6) : 1000;
+  renderCo2Table();
   $('#ref-T').value = ref.T; $('#ref-P').value = ref.P; $('#ref-prop').value = ref.prop; renderGasTable();
   const F = [(g, T) => viscosity(g, T) * 1e6, (g, T) => conductivity(g, T) * 1e3, cpMolar], col = [2, 3, 1]; // PROP_SRC 순서: 점도, 열전도도, Cp
   const dev = v => Math.abs(v) < 0.05 ? '0.0%' : `${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%`, d = (a, b) => b === null ? '–' : `${fmt(a)} / ${fmt(b)} <small>${dev((a / b - 1) * 100)}</small>`;
@@ -1196,23 +1678,88 @@ function renderReference() {
   $('#ref-list').innerHTML = REFS.map(([t, doi, use, ok], i) => `<li id="ref-${i + 1}" tabindex="-1"><span>${t}${doi ? `. ${WEB ? `<a href="https://doi.org/${doi}" target="_blank" rel="noopener noreferrer">doi:${doi}</a>` : `doi:${doi}`}` : ''}</span><small><b>Use</b> ${use}</small><small><b>Checked</b> ${ok}</small></li>`).join('');
 }
 
-const VERSION = 'v0.26 Draft', UPDATED = '2026-12-30';
+// Supercritical Process의 Analysis, Calculation Process와 Reference의 CO₂ 표
+const kP = v => `${fmt(v / 1e3)} kPa`, mP = v => fmt(v / 1e6);
+const compareScp = [['CO₂ Flow (kg/s)', q => fmt(q.r.mdot)], ['Density above Wafer (kg/m³)', q => fmt(q.r.kpi.rho)], ['Temp. above Wafer (°C)', q => fT(q.r.stations[1].T)], ['Max Velocity above Wafer (m/s)', q => fmt(q.r.stations[1].umax)], ['Volume Exchange Time (s)', q => fmt(q.r.kpi.exchange)], ['CO₂ in Chamber (g)', q => fmt(q.r.mass * 1e3)], ['Fill Time (s)', q => fmt(q.r.kpi.fillTime)], ['Total Pressure Drop (kPa)', q => fmt(q.r.dPall / 1e3)], ['Ri', q => fmt(Math.max(q.r.buoy.up.Ri, q.r.buoy.lo.Ri))], ['Heat Needed during Vent (kW)', q => q.r.vent.W === null ? '–' : fmt(q.r.vent.W / 1e3)]];
+function findingsScp(r) {
+  const S = Object.fromEntries(r.stations.map(s => [s.id, s])), v = r.vent, Ri = Math.max(r.buoy.up.Ri, r.buoy.lo.Ri), top = r.stations.reduce((a, b) => b.umax > a.umax ? b : a), t = r.trace, lam = r.stations.filter(s => s.flow !== 'Laminar');
+  return [
+    ['Fluid State', S.xup.state, `Wafer 위의 평균은 ${fT(S.xup.T)}°C, ${mP(t.P)} MPa로 임계점보다 ${(S.xup.T - CO2.Tc).toFixed(1)}°C, ${fmt((t.P - CO2.Pc) / 1e6)} MPa 차이가 납니다. 밀도는 ${fmt(S.xup.rho)} kg/m³입니다.`],
+    ['Highest Velocity', `${fmt(top.umax)} m/s`, `${top.name}에서 가장 빠릅니다. Wafer 위에서는 Inlet 가장자리가 가장 빠르고(최고 ${fmt(S.xup.umax)} m/s) 바깥으로 갈수록 반경에 반비례해 느려집니다.`],
+    ['Flow State', lam.length ? `${lam.length}개 구간이 층류 아님` : 'Laminar', lam.length ? `${lam.map(s => `${s.name}(Re ${fmt(s.Re)}, ${s.flow})`).join(', ')}. Gap은 가장 빠른 반경에서의 Re입니다.` : '모든 구간이 Laminar입니다.'],
+    ['Buoyancy', `Ri ${fmt(Ri)}`, Ri > 1 ? '온도차로 생기는 흐름이 공급 흐름보다 강한 조건입니다. 이 계산의 속도 분포는 참고만 하고 CFD로 확인하세요.' : Ri > .1 ? '부력의 영향이 조금 있는 조건입니다.' : '부력의 영향이 작은 조건입니다.'],
+    ['Heating', `${fT(t.Tin)} → ${fT(r.lo.T)} °C`, `들어온 CO₂가 나갈 때까지 온도가 이만큼 바뀌고, Chamber가 ${fmt(Math.abs(r.kpi.q))} W의 열을 ${r.kpi.q >= 0 ? '줍니다' : '빼앗습니다'}. Chamber Temp.는 ${fT(t.Tw)}°C입니다.`],
+    ['Fluid Exchange', `${fmt(r.kpi.exchange)} s`, `Chamber 안에 CO₂ ${fmt(r.mass * 1e3)} g이 있고, 이만큼 새로 공급하는 데 걸리는 시간입니다. 완전히 섞인다고 보면 95%를 바꾸는 데 약 ${fmt(r.kpi.exchange * 3)} s가 걸립니다.`],
+    ['Vent', v.wet ? `${mP(v.wet.P)} MPa에서 액체` : '액체 없음', `${v.wet ? `열을 받지 못하면 ${mP(v.wet.P)} MPa, ${fT(v.wet.T)}°C에서 액체가 생기기 시작합니다.` : '열을 받지 못해도 계산 범위에서는 액체가 생기지 않습니다.'}${v.W === null ? '' : ` ${fmt(v.time)} s 동안 비우면서 온도를 유지하려면 모두 ${fmt(v.Q / 1e3)} kJ, 평균 ${fmt(v.W / 1e3)} kW가 필요합니다.`}`],
+  ];
+}
+function renderAnalysisScp(r) {
+  const el = id => $('#sc-' + id), t = r.trace, total = r.stations.reduce((a, s) => a + s.tau, 0), v = r.vent;
+  $('#an-find').innerHTML = findingsScp(r).map(([a, b, c]) => `<div><div class="l">${a}</div><div class="v">${b}</div><p>${c}</p></div>`).join('');
+  barChart(el('dp'), 'Pressure Drop by Part', [['Inlet', r.inn.dP], ['Upper Gap', r.up.dP], ['Lower Gap', r.lo.dP], ['Outlet', r.out.dP]].map(([name, v]) => ({ name, v, text: `${fmt(v)} Pa <small>${fmt(v / r.dPall * 100)}%</small>` })));
+  barChart(el('tau'), 'Residence Time by Zone', r.stations.map(s => ({ name: s.name, v: s.tau, text: `${fmt(s.tau)} s <small>${fmt(s.tau / total * 100)}%</small>` })));
+  velocityChart(el('vel'), 'Velocity by Zone', r.stations);
+  const side = (q, f, rev) => { const p = q.xs.map((x, i) => [x * 1e3, f(q, i)]).filter(a => a[0] <= t.Rw * 1e3); if (rev) p.reverse(); return { xs: p.map(a => a[0]), ys: p.map(a => a[1]) }; }, xlabel = 'Radius from Center (mm)';
+  const two = f => [{ name: 'Upper Gap', ...side(r.up, f) }, { name: 'Lower Gap', ...side(r.lo, f, true) }];
+  lineChart(el('u'), { title: 'Radial Velocity (m/s)', unit: 'm/s', xlabel, zero: true, series: two((q, i) => q.us[i]) });
+  lineChart(el('T'), { title: 'Fluid Temp. (°C)', unit: '°C', xlabel, minSpan: 1, series: two((q, i) => q.Ts[i] - 273.15) });
+  lineChart(el('rho'), { title: 'Density (kg/m³)', unit: 'kg/m³', xlabel, minSpan: 1, series: two((q, i) => co2Rho(t.P, q.Ts[i])) });
+  const sat = [...Array(41)].map((_, i) => TRIPLE + (CO2.Tc - TRIPLE) * i / 40), path = [...v.path].reverse();
+  lineChart(el('vent'), { title: 'Temp. during Vent (°C)', unit: '°C', xunit: 'MPa', xlabel: 'Pressure (MPa)', H: 300, series: [
+    { name: 'Constant Temp. (slowest)', xs: [.1, t.P / 1e6], ys: [t.Tw - 273.15, t.Tw - 273.15] }, { name: 'Saturation', xs: sat.map(q => co2Psat(q) / 1e6), ys: sat.map(q => q - 273.15) },
+    { name: 'No Heat (fastest)', xs: path.map(q => q.P / 1e6), ys: path.map(q => q.T - 273.15) }] });
+  el('vtable').innerHTML = '<h3>Fill and Vent</h3>' + grid(['Name', 'Value'], [['Chamber Volume', `${fmt(r.V * 1e3)} L`], ['CO₂ to Fill', `${fmt(r.fill * 1e3)} g`], ['Fill Time', `${fmt(r.kpi.fillTime)} s`], ['Vent Time', `${fmt(v.time)} s`], ['Average Vent Flow', `${fmt(v.m * 60)} kg/min`], ['Average Pressure Rate', `${fmt(v.rate / 1e6 * 60)} MPa/min`], ['Liquid Starts (No Heat)', v.wet ? `${mP(v.wet.P)} MPa, ${fT(v.wet.T)} °C` : '없음'], ['Heat to Keep Temp.', v.Q === null ? '–' : `${fmt(v.Q / 1e3)} kJ, 평균 ${fmt(v.W / 1e3)} kW`]], 'words');
+}
+function processScp(r) {
+  const S = Object.fromEntries(r.stations.map(s => [s.id, s])), t = r.trace, u = S.xup, v = r.vent;
+  return [
+    ['CO₂ Properties', '초임계 CO₂는 이상기체가 아니므로 Span-Wagner 상태식으로 압력과 온도에서 밀도, Cp, 엔탈피를 구합니다. 점도와 열전도도는 밀도와 온도의 식입니다.', [
+      'P = ρ R T (1 + δ φ_{δ}(δ, τ))', `δ = ${F('ρ', 'ρ_{c}')},&ensp;τ = ${F('T_{c}', 'T')}`, 'T_{c} = 304.13 K, P_{c} = 7.377 MPa, ρ_{c} = 467.6 kg/m³'],
+      [['Wafer 위 온도', `${fT(u.T)} °C`], ['ρ', `${fmt(u.rho)} kg/m³`], ['Viscosity μ', `${fmt(u.mu * 1e6)} μPa·s`], ['Cp', `${fmt(u.cp / 1e3)} kJ/kg·K`], ['Conductivity k', `${fmt(u.k * 1e3)} mW/m·K`]], [N_CO2, N_CO2 + 1, N_CO2 + 2]],
+    ['Velocity and Re', 'Upper Gap은 중심에서 바깥으로, Lower Gap은 바깥에서 중심으로 흐릅니다. 속도는 반경에 반비례하므로 Inlet과 Outlet 가장자리에서 가장 빠릅니다.', [
+      `u(r) = ${F('ṁ', 'ρ 2πr G')}`, `Re = ${F('ρ u 2G', 'μ')} = ${F('ṁ', 'π r μ')}`, `Inlet, Outlet: u = ${F('4 ṁ', 'ρ π Ød^{2}')}`],
+      [['Mass Flow', `${fmt(r.mdot)} kg/s`], ...r.stations.map(s => [s.name, `${fmt(s.umax)} m/s (Max), Re ${fmt(s.Re)}`])], [4]],
+    ['Fluid Temp.', `Chamber 벽과 Wafer가 ${hsym('T_CH')}라고 보고, 반경 방향 80칸마다 열수지를 풉니다. 임계점 부근에서는 Cp가 급하게 변하므로 엔탈피 차이로 맞춥니다.`, [
+      'ṁ (h_{2} − h_{1}) = h_{c} · 2ΔA · (T_{CH} − T)', `h_{c} = Nu ${F('k', '2G')},&ensp;Laminar Nu = 7.54`, `Turbulent Nu = ${F('(f/8)(Re − 1000) Pr', '1 + 12.7 √(f/8) (Pr^{2/3} − 1)')}`, 'f = (0.79 ln Re − 1.64)^{−2}'],
+      [['Inlet', `${fT(t.Tin)} °C`], ['Upper Gap 끝', `${fT(r.up.T)} °C`], ['Lower Gap 끝', `${fT(r.lo.T)} °C`], ['가열량', `${fmt(r.kpi.q)} W`]], [7, N_CO2 + 3]],
+    ['Pressure Drop', '밀도가 커서 배관과 Gap의 마찰, Outlet의 가속 손실을 더합니다. 공정 압력보다 매우 작은지 확인합니다.', [
+      `Gap: ΔP = ∫ ${F('f', '2G')} ${F('ρ u^{2}', '2')} dr,&ensp;Laminar f = 96/Re`, `Inlet, Outlet: ΔP = (f ${F('L', 'Ød')} + K) ${F('ρ u^{2}', '2')},&ensp;Laminar f = 64/Re`, 'Turbulent f = 0.316/Re^{0.25},&ensp;K: Inlet 0, Outlet 1.5'],
+      [['Inlet', `${fmt(r.inn.dP)} Pa`], ['Upper Gap', `${fmt(r.up.dP)} Pa`], ['Lower Gap', `${fmt(r.lo.dP)} Pa`], ['Outlet', `${fmt(r.out.dP)} Pa`], ['합계', kP(r.dPall)]], []],
+    ['Buoyancy', '온도차 때문에 생기는 흐름이 공급 흐름보다 센지 봅니다. 반경 75 mm에서의 값입니다.', [`Ri = ${F('g β ΔT G', 'u^{2}')}`, `β = −${F('1', 'ρ')} ${F('∂ρ', '∂T')}`],
+      [['Upper Gap ΔT', `${fmt(r.buoy.up.dT)} °C`], ['Upper Gap Ri', fmt(r.buoy.up.Ri)], ['Lower Gap Ri', fmt(r.buoy.lo.Ri)]], []],
+    ['Exchange and Fill', 'Chamber 안의 CO₂ 양을 유량으로 나눕니다. Fill Time은 대기압에서 시작합니다.', [`t_{exchange} = ${F('ρ V', 'ṁ')}`, `t_{fill} = ${F('[ρ(P_{CH}, T_{CH}) − ρ(1 atm, T_{CH})] V', 'ṁ')}`],
+      [['Volume V', `${fmt(r.V * 1e3)} L`], ['CO₂ 양', `${fmt(r.mass * 1e3)} g`], ['Exchange Time', `${fmt(r.kpi.exchange)} s`], ['Fill Time', `${fmt(r.kpi.fillTime)} s`]], []],
+    ['Vent', '열을 전혀 받지 못하는 경우(엔트로피 일정)의 온도를 따라가며 액체가 생기는지 확인합니다. 온도를 일정하게 유지할 때 필요한 열도 구합니다.', ['s(P, T) = s(P_{CH}, T_{CH})', 'Q = V [ρ_{2} e_{2} − ρ_{1} e_{1} + ∫ h dρ]&ensp;(적분은 ρ_{2}에서 ρ_{1}까지)', `평균 열 = ${F('Q', 't_{V}')}`],
+      [['액체가 생기는 압력', v.wet ? `${mP(v.wet.P)} MPa` : '없음'], ['그때의 온도', v.wet ? `${fT(v.wet.T)} °C` : '–'], ['Q', v.Q === null ? '–' : `${fmt(v.Q / 1e3)} kJ`], ['평균 열', v.W === null ? '–' : `${fmt(v.W / 1e3)} kW`]], [N_CO2]],
+  ];
+}
+function renderCo2Table() {
+  ref.xP ??= state.xP >= .1 && state.xP <= 40 ? state.xP : 15; $('#ref-xP').value = ref.xP;
+  const P = ref.xP * 1e6;
+  $('#ref-co2').innerHTML = grid(['Temp.<br>°C', 'State', 'Density<br>kg/m³', 'Viscosity<br>μPa·s', 'Conductivity<br>mW/m·K', 'Cp<br>kJ/kg·K', 'Pr<br>–'], [20, 30, 35, 40, 50, 60, 80, 100, 150].map(c => { const q = co2At(P, c + 273.15); return [c, co2State(P, c + 273.15), fmt(q.rho), fmt(q.mu * 1e6), fmt(q.k * 1e3), fmt(q.cp / 1e3), fmt(q.cp * q.mu / q.k)]; }));
+  const xs = [...Array(71)].map((_, i) => 10 + i * 2);
+  lineChart($('#ref-co2c'), { title: `Density at ${fmt(ref.xP)} MPa (kg/m³)`, unit: 'kg/m³', xunit: '°C', xlabel: 'Temperature (°C)', zero: true, H: 300, series: [{ xs, ys: xs.map(c => co2Rho(P, c + 273.15)) }] });
+}
+
+const VERSION = 'v0.27 Draft', UPDATED = '2026-12-30';
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 // 가상 예시값. Fill Example과, 입력이 끝나기 전 그림의 비율에만 쓴다
 const EXAMPLE = {
-  v: 9, title: 'Example', gases: [{ id: 'N2', sccm: 5000 }, { id: 'Ar', sccm: 1000 }],
+  v: 10, chamber: 'fsp', title: 'Example', gases: [{ id: 'N2', sccm: 5000 }, { id: 'Ar', sccm: 1000 }],
   Pch: 5, Theater: 400, spacing: 500, Tin: 25, inD: 12, inL: 200, Tlid: 180,
   gba: 6, baOn: true, baD: 120, baH: 3, baL: 3, baN: 60, gbk: 8, bkOn: true, bkD: 328, bkH: 1.5, bkL: 5, bkN: 1500,
   gs1: 8, s1D: 330, s1H: 0.5, s1L: 1, s1N: 5000, gs2: 5, s2On: false, s2D: 330, s2H: 0.5, s2L: 1, s2N: 5000,
   heaterD: 340, heaterL: 20, chamberD: 400, Tch: 80,
+  bdD: 350, bdL: 120, Twf: 400, gpp: 1, Tpp: 400, Qpp: 1000, pgId: 'N2', // Back Side Deposition
+  xM: 1, xP: 15, xV: 60, xTin: 50, xInD: 10, xInL: 200, xGu: 5, xGl: 5, xD: 320, xTw: 60, xOutD: 10, xOutL: 200, // Supercritical Process
   // 홀 모양(Y)과 모양에 따라 쓰는 치수. 고르지 않은 모양의 값은 계산에 쓰지 않는다
   baY: 'straight', baC: 5, baF: 1, baE: 5, baM: 2, baP: 5, bkY: 'straight', bkC: 2.5, bkF: 1, bkE: 2.5, bkM: 2, bkP: 8,
   s1Y: 'glass', s1C: 1, s1F: .3, s1E: 1, s1M: 3, s1P: 20, s2Y: 'glass', s2C: 1, s2F: .3, s2E: 1, s2M: 3, s2P: 20,
 };
-const KEY = 'gas-flow-calculator-v10', OLD_KEYS = ['gas-flow-calculator-v9', 'gas-flow-calculator-v8', 'gas-flow-calculator-v7', 'gas-flow-calculator-v6', 'gas-flow-calculator-v5', 'gas-flow-calculator-v4'], MAX_CASES = 12;
+const KEY = 'gas-flow-calculator-v11', OLD_KEYS = ['gas-flow-calculator-v10', 'gas-flow-calculator-v9', 'gas-flow-calculator-v8', 'gas-flow-calculator-v7', 'gas-flow-calculator-v6', 'gas-flow-calculator-v5', 'gas-flow-calculator-v4'], MAX_CASES = 12;
 const copy = o => JSON.parse(JSON.stringify(o));
 // 처음 상태: 판 사용 여부와 홀 모양만 정해져 있고 입력칸은 모두 비어 있다(null)
-const BLANK = { ...Object.fromEntries(Object.entries(EXAMPLE).map(([k, v]) => [k, typeof v === 'number' ? null : v])), v: EXAMPLE.v, title: '', gases: [{ id: '', sccm: null }] };
+const BLANK = { ...Object.fromEntries(Object.entries(EXAMPLE).map(([k, v]) => [k, typeof v === 'number' ? null : v])), v: EXAMPLE.v, title: '', pgId: '', gases: [{ id: '', sccm: null }] };
 // 계산 페이지(Case) 목록. state는 지금 보는 Case이고 항상 cases[cur]와 같은 객체다
 let cases = [copy(BLANK)], cur = 0, state = cases[0], page = 'calc', result = null;
 let lidAsk = false; // 두 Showerhead의 온도가 달라 Lid 온도를 비워 둔 Case가 있는지
@@ -1239,7 +1786,9 @@ function clean(o) {
   if (o.v === 6) o = { ...o, v: 7 }; // 홀 모양이 없던 조건은 Straight
   if (o.v === 7) o = { ...o, v: 8 }; // Showerhead Hourglass의 판 두께가 없던 조건은 빈 칸
   if (o.v === 8) { const same = !o.s2On || o.s1T === o.s2T; o = { ...o, v: 9, Tlid: same ? o.s1T : null }; if (!same) lidAsk = true; } // Showerhead 온도를 Lid 온도로. 두 온도가 달랐으면 다시 입력받는다
-  if (o.v !== 9) throw new Error('이전 버전에서 저장한 조건은 입력 항목이 달라 열 수 없습니다.');
+  if (o.v === 9) { o = { ...o, v: 10, chamber: 'fsp', pgId: '' }; for (const k in FIELDS) if (ONLY[k] === 'bsd' || k[0] === 'x') s[k] = null; } // 챔버 유형이 없던 조건은 모두 Front Side Process
+  if (o.v !== 10) throw new Error('이전 버전에서 저장한 조건은 입력 항목이 달라 열 수 없습니다.');
+  s.chamber = chamberOf(o); s.pgId = Object.hasOwn(GASES, o.pgId ?? '') ? o.pgId : '';
   s.title = String(o.title ?? '').slice(0, 60);
   for (const k of ['baOn', 'bkOn', 's2On']) if (typeof o[k] === 'boolean') s[k] = o[k];
   for (const k in FIELDS) if (typeof o[k] === 'number') s[k] = o[k]; else if (k === 'Tlid') s[k] = null;
@@ -1253,7 +1802,8 @@ function clean(o) {
 // 기호: 입력칸과 단면 그림이 함께 쓴다. 앞 글자 = 종류(G 간격, ØD 지름, Ød 홀 지름, L 길이, t 두께, N 개수, T 온도, P 압력, ØC와 c 챔퍼 지름과 깊이, ′ 아래쪽 홀), 아래첨자 = 부품 약자
 const ABBR = { in: 'IN', ba: 'BF', bk: 'BP', s1: 'SH', s2: 'SH2' };
 const abbr = k => k === 's1' && state.s2On ? 'SH1' : ABBR[k];
-const symOf = k => ({ Tlid: 'T_LID', inD: 'ØD_IN', inL: 'L_IN', Tin: 'T_IN', spacing: 'S', waferD: 'ØD_W', waferL: 't_W', heaterD: 'ØD_HTR', heaterL: 't_HTR', Theater: 'T_HTR', chamberD: 'ØD_CH', Tch: 'T_CH', Pch: 'P_CH' })[k]
+const isBsd = () => chamberOf(state) === 'bsd', isScp = () => chamberOf(state) === 'scp';
+const symOf = k => (k === 'Tlid' && isBsd() ? 'T_BD' : 0) || ({ bdD: 'ØD_BD', bdL: 'L_BD', Twf: 'T_W', gpp: 'G_PP', Tpp: 'T_PP', Qpp: 'Q_PP', xM: 'Q', xP: 'P_CH', xV: 't_V', xTin: 'T_IN', xInD: 'ØD_IN', xInL: 'L_IN', xGu: 'G_U', xGl: 'G_L', xD: 'ØD_CH', xTw: 'T_CH', xOutD: 'ØD_OUT', xOutL: 'L_OUT', Tlid: 'T_LID', inD: 'ØD_IN', inL: 'L_IN', Tin: 'T_IN', spacing: 'S', waferD: 'ØD_W', waferL: 't_W', heaterD: 'ØD_HTR', heaterL: 't_HTR', Theater: 'T_HTR', chamberD: 'ØD_CH', Tch: 'T_CH', Pch: 'P_CH' })[k]
   || (k[0] === 'g' ? 'G_' + abbr(k.slice(1)) : { D: 'ØD', H: 'Ød', L: 'L', N: 'N', C: 'ØC', F: 'c', E: 'Ød′', M: 'L′', P: 't' }[k[2]] + '_' + abbr(k.slice(0, 2)));
 const hsym = t => `<b class="sym">${t.replace(/_(\w+)/g, '<sub>$1</sub>')}</b>`;
 const num = k => `<input type="number" step="any" id="f-${k}" data-k="${k}" value="${state[k] ?? ''}" aria-label="${FIELDS[k][0]}">`;
@@ -1265,7 +1815,11 @@ const line1 = (k, name, more = '') => `<label class="gap"><span>${hsym(symOf(k))
 const head = (n, ab, t, more = '') => `<div class="pn"><b>${n}</b> <small class="ab">${ab}</small>${t ? `<label class="tsh">${hsym(symOf(t))}${num(t)}<span>°C</span></label>` : ''}${more}</div>`;
 // 영역별 높이[px]. 입력칸, 그림, 설명이 같은 값을 써서 가로로 맞는다
 // plate: 치수가 4개인 판, plate2: 치수가 두 줄인 판
-const LAY = { inlet: 116, gap: 46, plate: 76, plate2: 118, wafer: 66, heater: 98, outlet: 110 };
+const LAY = { inlet: 116, gap: 46, plate: 76, plate2: 118, wafer: 66, heater: 98, outlet: 110,
+  // BSD. inletB: Inlet, body: Body, purge: Wafer(strip) + Front Gap(front) + Purge Plate
+  inletB: 90, body: 62, purge: 146, strip: 30, front: 44,
+  // SCP. sin: Inlet, sgap: 위아래 Gap, sw: Wafer, sbody: Chamber, sout: Outlet
+  sin: 92, sgap: 74, sw: 44, sbody: 84, sout: 84 };
 // 판마다 보여 줄 치수와 이름. 홀 모양에 따라 달라진다
 function plateCells(k) {
   const y = holeType(state, k), n = { step: 'Upper ', glass: 'Min. ' }[y] || '';
@@ -1273,151 +1827,47 @@ function plateCells(k) {
   return [...'DNHLCFEMP'].filter(f => FIELDS[k + f] && usesField(state, k + f)).map(f => [k + f, c[f]]);
 }
 const plateH = k => plateCells(k).length > 4 ? LAY.plate2 : LAY.plate;
+const gasOptions = id => (id ? '' : '<option value="" selected disabled>Select</option>') + Object.entries(GASES).map(([k, x]) => `<option value="${k}"${k === id ? ' selected' : ''}>${x.name}</option>`).join('');
+const waferTag = (more = '') => `<div class="wf"><b>Wafer</b><span>${hsym(symOf('waferD'))} ${WAFER_D} mm</span><span>${hsym(symOf('waferL'))} ${WAFER_T} mm</span>${more}</div>`;
 function drawStack() {
-  const row = (ht, body, h) => `<div class="irow${body ? ' body' : ''}" style="height:${ht}px">${h}</div>`;
+  const bsd = isBsd(), flip = a => bsd ? a.reverse() : a; // BSD는 가스가 아래에서 위로 흐르므로 줄과 줄 안의 순서를 뒤집는다
+  const row = (ht, body, ...h) => `<div class="irow${body ? ' body' : ''}" style="height:${ht}px">${flip(h).join('')}</div>`;
   const type = k => `<select class="ht" id="f-${k}Y" data-y="${k}" aria-label="${plateName(state, k)} Hole Type">${Object.entries(HOLES).map(([v, n]) => `<option value="${v}"${v === holeType(state, k) ? ' selected' : ''}>${n}</option>`).join('')}</select>`;
-  const plate = k => row(LAY.gap + plateH(k), true, gapRow('g' + k, 'Gap') + `<div class="part ${k[0] === 'b' ? 'plate' : ''}">${head(plateName(state, k), abbr(k), null, type(k))}<div class="cells">${plateCells(k).map(c => cell(...c)).join('')}</div></div>`);
-  $('#stack').innerHTML = row(LAY.inlet, false, `<div class="part inlet">${head('Inlet', 'IN', 'Tin')}<div class="cells">${cell('inD', 'Inlet Ø')}${cell('inL', 'Length')}</div></div><label class="part lid"><b>Lid</b> <small class="ab">LID</small>${hsym(symOf('Tlid'))}${num('Tlid')}<span>°C</span><small>Baffle, Blocker Plate, Showerhead 공통</small></label>`)
-    + PLATES.filter(k => isOn(state, k)).map(plate).join('') + row(LAY.wafer, true, `<label class="gap">${V_DIM}<span>${hsym('S')} Spacing</span>${num('spacing')}<span>mils <span id="mm"></span></span></label>`)
-    + row(LAY.heater, true, `<div class="heater"><div class="wf"><b>Wafer</b><span>${hsym(symOf('waferD'))} ${WAFER_D} mm</span><span>${hsym(symOf('waferL'))} ${WAFER_T} mm</span></div><div class="part">${head('Heater', 'HTR', 'Theater')}<div class="cells">${cell('heaterD', 'Heater Ø')}${cell('heaterL', 'Thickness')}</div></div></div>`)
-    + row(LAY.outlet, true, line1('Pch', 'Chamber Pressure', '<span id="mtorr"></span>') + line1('chamberD', 'Chamber Inner Diameter') + line1('Tch', 'Chamber Wall Temp.'));
+  const plate = k => row(LAY.gap + plateH(k), true, gapRow('g' + k, 'Gap'), `<div class="part ${k[0] === 'b' ? 'plate' : ''}">${head(plateName(state, k), abbr(k), null, type(k))}<div class="cells">${plateCells(k).map(c => cell(...c)).join('')}</div></div>`);
+  const inlet = (t, d, l) => `<div class="part inlet">${head('Inlet', 'IN', t)}<div class="cells">${cell(d, 'Inlet Ø')}${cell(l, 'Length')}</div></div>`;
+  const spacing = `<label class="gap">${V_DIM}<span>${hsym('S')} Spacing</span>${num('spacing')}<span>mils <span id="mm"></span></span></label>`;
+  let rows;
+  if (isScp()) rows = [row(LAY.sin, false, inlet('xTin', 'xInD', 'xInL')), row(LAY.sgap, true, gapRow('xGu', 'Upper Gap')), row(LAY.sw, true, waferTag()), row(LAY.sgap, true, gapRow('xGl', 'Lower Gap')),
+    row(LAY.sbody, true, line1('xD', 'Chamber Inner Diameter'), line1('xTw', 'Chamber Temp.')), row(LAY.sout, false, `<div class="part inlet outl">${head('Outlet', 'OUT')}<div class="cells">${cell('xOutD', 'Outlet Ø')}${cell('xOutL', 'Length')}</div></div>`)];
+  else {
+    const mid = PLATES.filter(k => isOn(state, k)).map(plate), out = row(LAY.outlet, true, ...flip([line1('Pch', 'Chamber Pressure', '<span id="mtorr"></span>'), line1('chamberD', 'Chamber Inner Diameter'), line1('Tch', 'Chamber Wall Temp.')]));
+    rows = bsd ? [row(LAY.inletB, false, inlet('Tin', 'inD', 'inL')), row(LAY.body, true, `<div class="part plate bodyp">${head('Body', 'BD', 'Tlid')}<div class="cells">${cell('bdD', 'Body Ø')}${cell('bdL', 'Height')}</div></div>`), ...mid, row(LAY.wafer, true, spacing),
+      row(LAY.purge, true, waferTag(`<label>${hsym(symOf('Twf'))} ${num('Twf')} °C</label>`), gapRow('gpp', 'Front Gap'), `<div class="part plate purge">${head('Purge Plate', 'PP', 'Tpp')}<div class="cells"><label class="cell"><span><b class="sym">Gas</b>Purge Gas</span><select id="f-pgId" aria-label="Purge Gas">${gasOptions(state.pgId)}</select></label>${cell('Qpp', 'Flow (sccm)')}</div></div>`), out]
+      : [row(LAY.inlet, false, inlet('Tin', 'inD', 'inL') + `<label class="part lid"><b>Lid</b> <small class="ab">LID</small>${hsym(symOf('Tlid'))}${num('Tlid')}<span>°C</span><small>Baffle, Blocker Plate, Showerhead 공통</small></label>`), ...mid, row(LAY.wafer, true, spacing),
+        row(LAY.heater, true, `<div class="heater">${waferTag()}<div class="part">${head('Heater', 'HTR', 'Theater')}<div class="cells">${cell('heaterD', 'Heater Ø')}${cell('heaterL', 'Thickness')}</div></div></div>`), out];
+  }
+  $('#stack').innerHTML = flip(rows).join(''); $('#stack').className = chamberOf(state);
   document.querySelectorAll('[data-on]').forEach(e => { e.checked = state[e.dataset.on]; });
 }
+function drawTypes() { $('#types').innerHTML = Object.entries(CHAMBERS).map(([k, [n, ab, t]]) => `<button type="button" data-type="${k}" aria-pressed="${k === chamberOf(state)}"><b>${n}</b> <small class="ab">${ab}</small><span>${t}</span></button>`).join(''); }
 function drawForm() {
   $('#title').value = state.title;
-  drawStack(); drawGases();
+  drawTypes(); drawStack(); drawGases();
 }
 // 가스 1개를 한 줄에 쓴다. 환산값은 drawRecipe가 채운다
 const GCOL = [['M', 'Molar Mass', 'g/mol'], ['m', 'Mass Flow', 'kg/s'], ['x', 'Mole Fraction', '–'], ['w', 'Mass Fraction', '–']];
 function drawGases() {
+  $('#gases').classList.toggle('co2', isScp()); $('#recipe').textContent = isScp() ? 'CO₂ Recipe' : 'Gas Recipe'; $('#recipe + small').textContent = isScp() ? '순수 CO₂, 44.01 g/mol' : 'Flow: sccm'; $('#addGas').hidden = isScp();
+  if (isScp()) { const f = (k, id) => `<label><span>${hsym(symOf(k))} ${FIELDS[k][0]}</span>${num(k)}<span>${FIELDS[k][1]} <small id="${id}"></small></span></label>`; $('#gases').innerHTML = f('xM', 'xm1') + f('xP', 'xp1') + f('xV', 'xv1'); return; }
   const outs = n => GCOL.map(([k, l, u]) => `<output data-g="${n}" data-c="${k}" data-l="${l}${u === '–' ? '' : ` (${u})`}"></output>`).join('');
   $('#gases').innerHTML = `<div class="gas gh"><span>Gas</span><span>Flow<br>sccm</span>${GCOL.map(([, l, u]) => `<span>${l}<br>${u}</span>`).join('')}<span></span></div>`
-    + state.gases.map((g, i) => `<div class="gas"><select data-i="${i}" aria-label="Gas">${g.id ? '' : '<option value="" selected disabled>Select</option>'}${Object.entries(GASES).map(([id, x]) => `<option value="${id}"${id === g.id ? ' selected' : ''}>${x.name}</option>`).join('')}</select><input type="number" step="any" min="0" data-i="${i}" value="${g.sccm ?? ''}" aria-label="Flow sccm">${outs(i)}<button type="button" data-i="${i}" aria-label="Remove gas">×</button></div>`).join('')
+    + state.gases.map((g, i) => `<div class="gas"><select data-i="${i}" aria-label="Gas">${gasOptions(g.id)}</select><input type="number" step="any" min="0" data-i="${i}" value="${g.sccm ?? ''}" aria-label="Flow sccm">${outs(i)}<button type="button" data-i="${i}" aria-label="Remove gas">×</button></div>`).join('')
     + `<div class="gas gt"><b>Total</b><output data-g="t" data-c="sccm"></output>${outs('t')}<span></span></div>`;
 }
 function drawRecipe() {
+  if (isScp()) { $('#xm1').textContent = state.xM > 0 ? `(${fmt(state.xM / 60)} kg/s)` : ''; $('#xp1').textContent = state.xP > 0 ? `(${+(state.xP * 10).toPrecision(6)} bar)` : ''; $('#xv1').textContent = '공정 압력에서 대기압까지'; return; }
   const q = recipe(state.gases, GASES), on = q.sccm > 0, total = { sccm: q.sccm, M: q.rows.reduce((a, v, i) => a + (v.x && v.x * GASES[state.gases[i].id].M), 0), m: q.mdot, x: 1, w: 1 }; // Total의 M은 혼합가스 평균
   document.querySelectorAll('#gases output').forEach(e => { const { g, c } = e.dataset, v = (g === 't' ? total : q.rows[g])[c]; if (c === 'M' && g !== 't') { e.textContent = GASES[state.gases[g].id]?.M.toFixed(2) ?? '–'; return; } e.textContent = !on || g !== 't' && !(state.gases[g].id && state.gases[g].sccm !== null) ? '–' : c === 'M' ? v.toFixed(2) : c === 'x' || c === 'w' ? v.toFixed(4) : fmt(v); });
-}
-
-// 단면 그림(가운데)과 설명(오른쪽). 번호 = 결과표 구간, 기호 = 입력칸의 기호. 결과값은 넣지 않는다
-const WHERE = { inIn: '배관 입구', inOut: '배관 출구', sp: '판 위쪽 공간', ho: '판을 통과하는 홀', by: '판 둘레와 벽 사이 틈', shIn: '홀 입구', shMid: '홀 지름이 바뀌는 곳', shOut: '홀 출구', gap: 'Showerhead와 Wafer 사이', exhaust: 'Heater와 벽 사이 통로' };
-function diagram(r, c = state) { // c: 그림의 비율을 정하는 조건
-  const W = Math.max(440, Math.round($('#diagram').clientWidth)), CH = (W - 181) / 2, cx = 129 + CH, xDim = 38, xOut = cx + CH + 8, xNo = W - 18; // 칸 너비에 맞춰 그린다. CH: Chamber 반폭. 왼쪽부터 치수선, 홀 기호, Chamber, 구간 번호
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const shw = D => clamp(CH * D / c.chamberD, 78, CH), HE = clamp(CH * c.heaterD / c.chamberD, CH * .67, CH - 20), WA = Math.max(CH * .55, Math.min(HE - 16, HE * WAFER_D / c.heaterD)); // Heater, Wafer 반폭
-  let F1 = shw(c.s1D), F2 = c.s2On ? shw(c.s2D) : F1; // Showerhead 1(= 그 위 내부 공간), 2의 반폭. 지름이 다르면 차이가 보이게 그린다
-  if (c.s2On && c.s2D < c.s1D) F2 = Math.min(F2, F1 - 12); else if (c.s2On && c.s2D > c.s1D) F1 = Math.min(F1, F2 - 12);
-  const hw = D => D >= c.s1D ? F1 : clamp(F1 * D / c.s1D, 62, F1 - 12);
-  let h = '', over = ''; const bands = [], pos = {};
-  const box = (x, y, w, ht, fill) => { h += `<rect x="${x}" y="${y}" width="${w}" height="${ht}" fill="${fill}"/>`; };
-  const cv = (x, y, w, ht) => { h += `<rect x="${x}" y="${y}" width="${w}" height="${ht}" fill="none" stroke="var(--cv)" stroke-dasharray="5 3"/>`; };
-  const flow = (x, y1, y2, s = 1) => { h += `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2 - 3}" stroke="var(--series)" stroke-width="${1.8 * s}"/><polygon points="${x},${y2} ${x - 3 * s},${y2 - 6.3 * s} ${x + 3 * s},${y2 - 6.3 * s}" fill="var(--series)"/>`; };
-  // 도면 기호: 치수선(양쪽 화살표), 치수 보조선, 지시선
-  const sym = t => t.replace(/_(\w+)/g, '<tspan dy="3" font-size="8">$1</tspan><tspan dy="-3">\u200b</tspan>');
-  const wide = t => t.split(' ').reduce((s, q) => { const [a, b = ''] = q.split('_'); return s + a.length * 3.6 + b.length * 2.8 + 1.7; }, 0); // 글자 폭의 절반
-  const label = (x, y, t, bg, anchor = 'middle') => { over += `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="11.5" font-weight="600" stroke="${bg}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${sym(t)}</text>`; };
-  const line = (...p) => { over += `<polyline points="${p.join(' ')}" fill="none" stroke="var(--text)" stroke-width=".9"/>`; };
-  const tip = (x, y, dx, dy) => { over += `<polygon points="${x},${y} ${x - 6 * dx - 2.2 * dy},${y - 6 * dy - 2.2 * dx} ${x - 6 * dx + 2.2 * dy},${y - 6 * dy + 2.2 * dx}" fill="var(--text)"/>`; };
-  const vdim = (y1, y2, t) => { line([xDim, y1], [xDim, y2]); tip(xDim, y1, 0, -1); tip(xDim, y2, 0, 1); label(xDim - 6, (y1 + y2) / 2 + 4, t, 'var(--surface)', 'end'); };
-  const ext = (y, x) => line([xDim - 5, y], [x, y]);
-  const hdim = (half, y, yFrom, t, bg) => { for (const g of [-1, 1]) { line([cx + g * half, yFrom], [cx + g * half, y - 4]); tip(cx + g * half, y, g, 0); } const q = wide(t) + 4; line([cx - half, y], [cx - q, y]); line([cx + q, y], [cx + half, y]); label(cx, y + 4, t, bg); };
-  const band = (name, ab, y, ht, ids, note) => { const step = (ht - 28) / Math.max(1, ids.length); bands.push({ name, ab, y, ht, note, items: ids.map((id, i) => ({ id, y: y + 25 + step * (i + .5) })) }); };
-
-  // Inlet
-  const lid = LAY.inlet; let top = lid;
-  box(cx - 15, 4, 30, lid - 4, 'var(--metal)'); box(cx - CH - 6, lid - 28, CH * 2 + 12, 28, 'var(--metal)'); box(cx - 10, 4, 20, lid - 4, 'var(--gas)');
-  cv(cx - 9, 5, 18, lid - 7); flow(cx, 24, lid - 16);
-  ext(4, cx - 16); ext(lid, cx - F1); vdim(4, lid, symOf('inL'));
-  line([cx - 34, 22], [cx - 5, 22]); over += `<circle cx="${cx - 5}" cy="22" r="2" fill="var(--text)"/>`; label(cx - 38, 26, symOf('Tin'), 'var(--surface)', 'end');
-  line([cx - 34, 46], [cx - 10, 46]); line([cx + 10, 46], [cx + 34, 46]); tip(cx - 10, 46, 1, 0); tip(cx + 10, 46, -1, 0); label(cx - 38, 50, symOf('inD'), 'var(--surface)', 'end');
-  label(cx - CH / 2, lid - 10, 'Lid', 'var(--metal)'); label(cx - CH - 14, lid - 10, symOf('Tlid'), 'var(--surface)', 'end'); line([cx - CH - 11, lid - 14], [cx - CH + 6, lid - 14]); over += `<circle cx="${cx - CH + 6}" cy="${lid - 14}" r="2" fill="var(--text)"/>`;
-  pos.inIn = [cx, 11]; pos.inOut = [cx, lid - 6];
-  band('Inlet', 'IN', 0, lid, ['inIn', 'inOut']);
-
-  // Baffle, Blocker Plate, Showerhead
-  const GAP = LAY.gap, end = r.plates[r.plates.length - 1].key, yEnd = r.plates.reduce((y, p) => y + GAP + plateH(p.key), lid);
-  box(cx - CH - 6, lid, CH * 2 + 12, yEnd - lid, 'var(--metal)');
-  const room = k => k === 's2' ? Math.max(F1, F2) : F1; // 그 부품 위 공간의 반폭
-  r.plates.forEach(p => {
-    const k = p.key, plate = k[0] === 'b', HB = GAP + plateH(k), type = holeType(state, k), FS = room(k), D = plate ? hw(c[k + 'D']) : k === 's2' ? F2 : F1, ids = ['sp_' + k], nm = plateName(state, k), v = f => c[k + f];
-    // 두께: 홀 길이(Step은 두 길이의 합, Hourglass는 판 두께)가 길수록 두껍게. 영역 높이는 그대로 두고 그 안에서 바꾼다
-    const mm = type === 'step' ? v('L') + v('M') : type === 'glass' ? v('P') : v('L'), [t0, t1] = plateH(k) > LAY.plate ? [56, 118] : [34, 76], HT = t0 + (t1 - t0) * mm / (mm + 12), GH = HB - HT, Y = top + GH;
-    // 홀: 지름 방향으로 늘어선 개수로 간격을, 홀 지름과 간격의 비율로 폭을 정한다. 홀이 많으면 겹치지 않게 줄여서 그린다
-    const across = Math.sqrt(4 * Math.max(1, v('N')) / Math.PI), glass = type === 'glass', step = Math.hypot(2 * D / across, glass ? 13 : 5.5);
-    const wOf = d => Math.min(step - 1.2, step * (.15 + .7 * Math.sqrt(d * across / v('D'))), Math.max(2 + 5 * Math.sqrt(d), d * 2 * D / v('D')));
-    let w = wOf(v('H')), w2 = w; const cone = type === 'top' || type === 'bottom';
-    if (type === 'step') { w2 = wOf(v('E')); if (v('E') > v('H')) w = Math.min(w, w2 * .7); else if (v('E') < v('H')) w2 = Math.min(w2, w * .7); }
-    else if (glass) { w = Math.min(Math.max(1.6, step * (.06 + .6 * v('H') * across / v('D'))), Math.max(2 + 2 * Math.sqrt(v('H')), v('H') * 2 * D / v('D')), step * .6); w2 = Math.min(step * .78, w * 3 + 10); }
-    else if (cone) { w2 = Math.min(step - .8, Math.max(w * 1.5, wOf(v('C')))); w = Math.min(w, w2 * .7); }
-    const xs = [0]; for (let x = step; x + Math.max(w, w2) / 2 <= D - 3; x += step) xs.push(x); // 중심 홀부터 같은 간격
-    box(cx - FS, top, FS * 2, plate ? HB : GH, 'var(--gas)');
-    // 홀의 옆모양 [높이 비율, 폭]. f: 원뿔, 위쪽 홀, 가장 좁은 구간이 두께에서 차지하는 비율
-    const f = cone ? clamp(v('F') / v('L'), .25, .6) : type === 'step' ? clamp(v('L') / mm, .32, .68)  : clamp(v('L') / mm, .08, .7), a = (1 - f) / 2, b = a + f;
-    const shape = { straight: [[0, w], [1, w]], top: [[0, w2], [f, w], [1, w]], bottom: [[0, w], [1 - f, w], [1, w2]], glass: [[0, w2], [a, w], [b, w], [1, w2]], step: [[0, w], [f, w], [f, w2], [1, w2]] }[type];
-    const [zIn, zOut] = { top: [f, 1], bottom: [0, 1 - f], glass: [a, b] }[type] || [0, 1]; // 계산하는 홀의 입구와 출구 위치
-    const halfW = z => { const i = Math.max(1, shape.findIndex(q => q[0] >= z)), [q0, q1] = [shape[i - 1], shape[i]]; return (q1[0] === q0[0] ? q1[1] : q0[1] + (q1[1] - q0[1]) * (z - q0[0]) / (q1[0] - q0[0])) / 2; };
-    cv(cx - FS + 2, top + 2, FS * 2 - 4, GH - 4); pos['sp_' + k] = [cx + 40, top + 9];
-    box(cx - D, Y, D * 2, HT, 'var(--plate)');
-    const notes = []; // 왼쪽에 쓰는 기호와 가리키는 높이 비율
-    if (p.N) {
-      const hole = x => { h += `<polygon points="${[...shape.map(([z, q]) => `${x + q / 2},${Y + z * HT}`), ...[...shape].reverse().map(([z, q]) => `${x - q / 2},${Y + z * HT}`)].join(' ')}" fill="var(--gas)"/>`; };
-      xs.forEach(x => { hole(cx + x); if (x) hole(cx - x); });
-      const xc = [...xs].reverse().find(x => x <= D - 10) ?? 0; // 구간 번호를 다는 홀
-      const NH = `${symOf(k + 'N')} × ${symOf(k + 'H')}`, CF = `${symOf(k + 'C')} × ${symOf(k + 'F')}`;
-      notes.push(...{ top: [[CF, f * .5], [NH, (1 + f) / 2]], bottom: [[NH, (1 - f) * .6], [CF, 1 - f * .4]], step: [[NH, f * .6], [symOf(k + 'E'), (1 + f) / 2]], glass: [[NH, a], [symOf(k + 'L'), b]], straight: [[NH, plate ? .5 : .7]] }[type]);
-      if (k === end) { const e = glass ? 0 : 4; pos.shIn = [cx + xc, Y + zIn * HT + e]; pos.shOut = [cx + xc, Y + zOut * HT - e]; pos.shMid = [cx + xc, Y + f * HT - 4]; }
-      else { pos['ho_' + k] = [cx + xc, Y + HT * (glass ? .5 : .4)]; xs.filter((_, j) => j % Math.ceil(26 / step) === 0).forEach(x => [-1, 1].forEach(g => flow(cx + g * x, Y + HT - 3, Y + HT + 9, .6))); }
-    }
-    if (p.by) { const x = (D + FS) / 2; for (const g of [-1, 1]) flow(cx + g * x, Y - 5, Y + HT + 8, .8); pos['by_' + k] = [cx + x, Y + HT * .6]; }
-    hdim(D, top + 19, D < FS ? Y : top + 27, symOf(k + 'D'), 'var(--gas)'); label(cx, Y - 6, nm, 'var(--gas)');
-    // 홀을 가리지 않게 기호는 Chamber 왼쪽에 쓰고, 지시선으로 맨 왼쪽 홀을 가리킨다
-    const at = notes.map((_, n) => HT * (n + .5) / notes.length); // 글자 높이. Step은 두 구간의 경계선을 피한다
-    if (type === 'step' && p.N) { const m = at.length; at[m - 1] = HT * f + 11; at[m - 2] = HT * f - 10; }
-    notes.forEach(([t, z], n) => {
-      const y = Y + at[n], x0 = cx - CH - 11, x = cx - xs.at(-1) - halfW(z), yz = Y + z * HT;
-      label(x0 - 3, y + 4, t, 'var(--surface)', 'end'); line([x0, y], [cx - CH - 2, y], [x, yz]); tip(x, yz, 1, 0);
-    });
-    ext(Y, cx - D); ext(Y + HT, cx - D); vdim(top, Y, symOf('g' + k));
-    if (type === 'step') { ext(Y + HT * f, cx - D); vdim(Y, Y + HT * f, symOf(k + 'L')); vdim(Y + HT * f, Y + HT, symOf(k + 'M')); }
-    else vdim(Y, Y + HT, symOf(k + (type === 'glass' ? 'P' : 'L')));
-    if (k === end) ids.push('shIn', ...(type === 'step' ? ['shMid'] : []), 'shOut'); else { if (p.N) ids.push('ho_' + k); if (p.by) ids.push('by_' + k); }
-    band(nm, abbr(k), top, HB, ids);
-    top = Y + HT;
-  });
-
-  // Wafer, Heater, Outlet
-  const g0 = top, yH = g0 + LAY.wafer, yO = yH + LAY.heater, H = yO + LAY.outlet, bot = H - 8;
-  box(cx - CH - 6, g0, CH * 2 + 12, bot - g0, 'var(--metal)'); box(cx - CH, g0, CH * 2, bot - g0 - 6, 'var(--gas)');
-  for (const g of [-1, 1]) box(cx + g * CH * .6 - 22, bot - 7, 44, 8, 'var(--gas)');
-  box(cx - HE, yH, HE * 2, yO - yH, 'var(--hot)'); box(cx - 40, yO, 80, bot - yO, 'var(--hot)');
-  box(cx - WA - 5, yH, WA * 2 + 10, 9, 'var(--gas)'); box(cx - WA, yH, WA * 2, 9, 'var(--text)'); // Heater Edge가 Wafer를 둘러싸고 윗면 높이가 같다. 양쪽에 작은 틈
-  cv(cx - WA, g0 + 2, WA * 2, yH - g0 - 4);
-  for (const g of [-1, 1]) {
-    cv(g < 0 ? cx - CH + 2 : cx + HE + 2, yH, CH - HE - 4, yO - yH);
-    for (const x of [.16, .48, .8]) flow(cx + g * x * WA, g0 + 12, g0 + 28, .8);
-    flow(cx + g * (HE + CH) / 2, yH + 6, yO - 6); flow(cx + g * CH * .6, bot - 28, bot + 7);
-  }
-  pos.gap = [cx + WA * .64, g0 + 24]; pos.exhaust = [cx + (HE + CH) / 2, yH + 30];
-  hdim(WA, g0 + 44, yH - 1, 'Wafer ØD_W', 'var(--gas)'); hdim(HE, yH + 36, yH + 30, 'Heater ' + symOf('heaterD'), 'var(--hot)'); label(cx, yH + 72, symOf('Theater'), 'var(--hot)');
-  ext(yO, cx - HE); vdim(yH, yO, symOf('heaterL')); const xw = cx - WA * .8; line([xw + 8, yH + 5], [xw + 16, yH + 18]); over += `<circle cx="${xw + 8}" cy="${yH + 5}" r="2" fill="var(--surface)"/>`; label(xw + 19, yH + 23, symOf('waferL'), 'var(--hot)', 'start');
-  hdim(CH, yO + 20, yO + 28, symOf('chamberD'), 'var(--hot)');
-  ext(yH, cx - HE); vdim(g0, yH, 'S');
-  over += `<circle cx="${cx - 88}" cy="${yO + 46}" r="2.6" fill="var(--text)"/>`; label(cx - 82, yO + 50, symOf('Pch'), 'var(--gas)', 'start');
-  line([cx + CH + 3, yO + 46], [cx + CH - 14, yO + 46]); over += `<circle cx="${cx + CH + 3}" cy="${yO + 46}" r="2.6" fill="var(--text)"/>`; label(cx + CH - 18, yO + 50, symOf('Tch'), 'var(--gas)', 'end');
-  band('Wafer', 'W', g0, LAY.wafer, ['gap']); band('Heater', 'HTR', yH, LAY.heater, ['exhaust']); band('Outlet', 'CH', yO, LAY.outlet, [], '배기 방향. 이 아래는 계산하지 않습니다.');
-
-  // 지시선: 측정 위치의 점 → 오른쪽 번호. 번호는 설명과 같은 높이
-  const at = Object.fromEntries(bands.flatMap(b => b.items.map(q => [q.id, q.y]))), no = {};
-  r.stations.forEach((q, i) => {
-    const [x, y] = pos[q.id], yN = at[q.id], pts = `${x},${y} ${xOut},${y} ${xNo - 14},${yN} ${xNo - 9},${yN}`; no[q.id] = { n: i + 1, name: q.name };
-    over += `<polyline points="${pts}" fill="none" stroke="var(--surface)" stroke-width="2.6" stroke-opacity=".75"/><polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="1.1"/><circle cx="${x}" cy="${y}" r="3.2" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.2"/><circle cx="${xNo}" cy="${yN}" r="9.5" fill="var(--accent)"/><text x="${xNo}" y="${yN + 4}" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--surface)">${i + 1}</text>`;
-  });
-  const rules = bands.slice(1).map(b => `<line x1="0" x2="${W}" y1="${b.y + .5}" y2="${b.y + .5}" stroke="var(--rule)"/>`).join('');
-  return {
-    svg: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chamber cross-section with numbered zones and dimension symbols">${rules}${h}${over}</svg>`,
-    zones: bands.map(b => `<div class="band" style="height:${b.ht}px"><h3>${b.name} <small class="ab">${b.ab}</small></h3>${b.items.map(q => `<p class="zone" style="top:${q.y - b.y}px"><i>${no[q.id].n}</i><b>${no[q.id].name}</b> <small>${WHERE[q.id.split('_')[0]]}</small></p>`).join('')}${b.note ? `<p class="zone" style="top:48px;white-space:normal"><small style="margin:0">${b.note}</small></p>` : ''}</div>`).join(''),
-  };
 }
 
 // 결과표: [제목, 단위, 표시, 빨간색 조건], CSV: [제목, 값]
@@ -1425,13 +1875,15 @@ const mT = P => P / TORR * 1e3, SONIC = 0.9995; // 음속에 도달한 구간은
 const mach = v => v >= SONIC;
 const TABLE = [['Pressure', 'mTorr (Pa)', s => `${fmt(mT(s.P))} <span class="pa">(${fmt(s.P)})</span>`], ['Temp.', '°C', s => fT(s.T)], ['Max Velocity', 'm/s', s => fmt(s.umax), s => mach(s.MaMax)], ['Avg Velocity', 'm/s', s => fmt(s.u), s => mach(s.Ma)], ['Mach (Max)', '–', s => fmt(s.MaMax), s => mach(s.MaMax)], ['Mach (Avg)', '–', s => fmt(s.Ma), s => mach(s.Ma)], ['Re', 'Flow', s => `${fmt(s.Re)}<span class="flow ${s.flow}">${s.flow}</span>`], ['Density', 'kg/m³', s => fmt(s.rho)], ['Viscosity', 'μPa·s', s => fmt(s.mu * 1e6)], ['Kn', '–', s => fmt(s.Kn)], ['Mean Free Path', 'μm', s => fmt(s.mfp * 1e6)], ['Residence Time', 'ms', s => s.tau === undefined ? '–' : fmt(s.tau * 1e3)]];
 const CSV = [['Pressure (mTorr)', s => mT(s.P)], ['Pressure (Pa)', s => s.P], ['Temp. (°C)', s => s.T - 273.15], ['Max Velocity (m/s)', s => s.umax], ['Avg Velocity (m/s)', s => s.u], ['Mach (Max)', s => s.MaMax], ['Mach (Avg)', s => s.Ma], ['Re', s => s.Re], ['Flow', s => s.flow], ['Density (kg/m3)', s => s.rho], ['Viscosity (uPa.s)', s => s.mu * 1e6], ['Kn', s => s.Kn], ['Mean Free Path (um)', s => s.mfp * 1e6], ['Residence Time (ms)', s => s.tau === undefined ? undefined : s.tau * 1e3]];
+const TABLE_SCP = [['Pressure', 'MPa (bar)', s => `${(s.P / 1e6).toFixed(4)} <span class="pa">(${(s.P / 1e5).toFixed(2)})</span>`], ['Temp.', '°C', s => fT(s.T)], ['State', '–', s => s.state, s => s.state !== 'Supercritical'], ['Max Velocity', 'm/s', s => fmt(s.umax)], ['Avg Velocity', 'm/s', s => fmt(s.u)], ['Re', 'Flow', s => `${fmt(s.Re)}<span class="flow ${s.flow}">${s.flow}</span>`], ['Density', 'kg/m³', s => fmt(s.rho)], ['Viscosity', 'μPa·s', s => fmt(s.mu * 1e6)], ['Cp', 'kJ/kg·K', s => fmt(s.cp / 1e3)], ['Conductivity', 'mW/m·K', s => fmt(s.k * 1e3)], ['Residence Time', 's', s => fmt(s.tau)]];
+const CSV_SCP = [['Pressure (MPa)', s => s.P / 1e6], ['Temp. (°C)', s => s.T - 273.15], ['State', s => s.state], ['Max Velocity (m/s)', s => s.umax], ['Avg Velocity (m/s)', s => s.u], ['Re', s => s.Re], ['Flow', s => s.flow], ['Density (kg/m3)', s => s.rho], ['Viscosity (uPa.s)', s => s.mu * 1e6], ['Cp (J/kg.K)', s => s.cp], ['Conductivity (mW/m.K)', s => s.k * 1e3], ['Residence Time (s)', s => s.tau]];
 const profile = r => r.gap.z.map((z, i) => ({ z: z * 1e3, T: r.gap.T[i] - 273.15, u: r.gap.V[i] * r.rEdge, w: r.gap.m[i] / r.gap.rho[i] }));
 
 // 계산 결과. 입력이 같으면 다시 계산하지 않는다
 const memo = new WeakMap();
 function calc(c) {
   const key = JSON.stringify(c), m = memo.get(c); if (m?.key === key) return m.r;
-  const r = solve(c, GASES);
+  const r = chamberOf(c) === 'scp' ? solveScp(c) : solve(c, GASES);
   if (r.stations) r.stations = r.stations.filter(q => q.id !== 'wafer'); // Wafer Edge는 화면과 CSV에 넣지 않는다
   memo.set(c, { key, r }); return r;
 }
@@ -1439,13 +1891,14 @@ function run() {
   drawRecipe();
   keep(); drawCases();
   result = calc(state);
-  $('#mtorr').textContent = state.Pch > 0 ? `(${+(state.Pch * 1000).toPrecision(6)} mTorr)` : '';
-  $('#mm').textContent = state.spacing > 0 ? `(${+(state.spacing * MIL).toFixed(3)} mm)` : '';
+  if (!isScp()) $('#mtorr').textContent = state.Pch > 0 ? `(${+(state.Pch * 1000).toPrecision(6)} mTorr)` : '';
+  if (!isScp()) $('#mm').textContent = state.spacing > 0 ? `(${+(state.spacing * MIL).toFixed(3)} mm)` : '';
   const bad = result.errors.length > 0, left = blanks(state), wrong = result.errors.slice(left.length);
   $('#out').hidden = $('#csv').disabled = bad; $('#wait').hidden = !left.length; $('#errors').hidden = !wrong.length;
   const mark = (e, v, lo, hi) => { const empty = v === null || v === ''; e.classList.toggle('todo', empty); e.classList.toggle('err', !empty && (v < lo || v > hi)); };
   document.querySelectorAll('[data-k]').forEach(e => mark(e, state[e.dataset.k], ...FIELDS[e.dataset.k].slice(2)));
-  document.querySelectorAll('#gases select, #gases input').forEach(e => { const g = state.gases[e.dataset.i]; mark(e, e.tagName === 'SELECT' ? g.id : g.sccm, 0); });
+  if ($('#f-pgId')) mark($('#f-pgId'), state.pgId, 0);
+  if (!isScp()) document.querySelectorAll('#gases select, #gases input').forEach(e => { const g = state.gases[e.dataset.i]; mark(e, e.tagName === 'SELECT' ? g.id : g.sccm, 0); });
   $('#todo span').textContent = left.length ? `노란색 칸을 입력하세요. 남은 칸 ${left.length}개` : wrong.length ? '맞지 않는 값이 있습니다. 아래 Check Inputs를 확인하세요.' : '입력을 마쳤습니다. 결과는 아래에 있습니다.';
   $('#fill').hidden = !left.length;
   $('#wait span').textContent = left.join(', '); $('#errors ul').innerHTML = wrong.map(e => `<li>${esc(e)}</li>`).join('');
@@ -1455,9 +1908,12 @@ function run() {
 // 입력이 끝나기 전에도 그림을 보여 준다. 넣은 값은 그대로 쓰고, 빈 칸은 넣은 값과 어긋나지 않는 예시값으로 정한다
 function guess(from) {
   const c = { ...EXAMPLE }, has = k => from[k] !== null; for (const k in c) if (has(k) && k !== 'gases') c[k] = from[k];
+  c.gases = EXAMPLE.gases; c.pgId = 'N2';
+  if (chamberOf(c) === 'scp') return c;
   const D = Math.max(c.s1D, c.s2On ? c.s2D : 0);
+  if (chamberOf(c) === 'bsd') { if (!has('bdD')) c.bdD = Math.max(D + 6, Math.min(D * 1.06, has('chamberD') ? c.chamberD * .9 : Infinity)); if (!has('chamberD')) c.chamberD = Math.max(c.chamberD, c.bdD * 1.18); }
   if (!has('heaterD')) c.heaterD = Math.max(WAFER_D + 1, Math.min(c.heaterD, has('chamberD') ? c.chamberD * .85 : Infinity));
-  if (!has('chamberD')) c.chamberD = Math.max(c.chamberD, D * 1.2, c.heaterD * 1.18);
+  if (!has('chamberD') && chamberOf(c) === 'fsp') c.chamberD = Math.max(c.chamberD, D * 1.2, c.heaterD * 1.18);
   if (!has('inD')) c.inD = Math.min(c.inD, c.s1D / 5);
   for (const k of PLATES) {
     const v = f => c[k + f], set = (f, x) => { if (!has(k + f)) c[k + f] = x; }, y = holeType(c, k);
@@ -1469,30 +1925,38 @@ function guess(from) {
 }
 let sketch = {}; // 마지막으로 그린 조건. 값이 서로 맞지 않으면 이 모양을 유지한다
 function drawing() {
-  const kind = JSON.stringify(Object.entries(state).filter(([k]) => /(On|Y)$/.test(k)));
+  const kind = JSON.stringify(Object.entries(state).filter(([k]) => /(On|Y)$|^chamber$/.test(k)));
   if (result.stations) sketch = { kind, c: copy(state), r: result };
   else {
     const c = guess(state), r = calc(c);
     if (r.stations) sketch = { kind, c, r };
-    else if (sketch.kind !== kind) { const b = { ...BLANK }; for (const k in b) if (/(On|Y)$/.test(k)) b[k] = state[k]; const e = guess(b); sketch = { kind, c: e, r: calc(e) }; }
+    else if (sketch.kind !== kind) { const b = { ...BLANK }; for (const k in b) if (/(On|Y)$|^chamber$/.test(k)) b[k] = state[k]; const e = guess(b); sketch = { kind, c: e, r: calc(e) }; }
   }
-  return diagram(sketch.r, sketch.c);
+  return (isScp() ? diagramScp : diagram)(sketch.r, sketch.c);
 }
 function drawCV() { const dg = drawing(); $('#diagram').innerHTML = dg.svg; $('#zones').innerHTML = dg.zones; }
+// 앞면으로 들어온 공정 가스가 끝 농도의 1%로 줄어드는 거리(가장 깊은 가스)
+const intrusion = r => !r.front.m ? ['전체', 'Purge 없음'] : !r.front.gases.length ? ['없음', 'Purge와 같은 가스'] : r.front.gases[0].d1 >= WAFER_D / 2000 ? ['전체', '중심까지 1% 초과'] : [fmt(r.front.gases[0].d1 * 1e3), 'mm (끝에서, 1% 기준)'];
 function drawResult() {
   const r = result, k = r.kpi;
   const by = p => { const q = r.plates.find(x => x.key === p); return q ? [fmt(Math.max(0, q.mBy / r.mdot * 100)), '%'] : ['–', 'Not used']; };
-  $('#kpis').innerHTML = [[r.endName + ' Hole ΔP', fmt(mT(k.dPhole)), `mTorr (${fmt(k.dPhole)} Pa)`], ['Hole Flow Non-uniformity (on Wafer)', fmt(k.nu), '%'], ['Baffle Edge Bypass', ...by('ba')], ['Blocker Edge Bypass', ...by('bk')], ['Residence Time (Spacing)', fmt(k.tauGap * 1e3), 'ms'], ['Heat Flux (Wafer → Gas)', fmt(k.qWafer), 'W/m²']].map(([l, v, u]) => `<div><div class="l">${l}</div><div class="v">${v} <small>${u}</small></div></div>`).join('');
+  const list6 = r.chamber === 'scp' ? [['CO₂ Density above Wafer', fmt(k.rho), 'kg/m³'], ['Max Velocity above Wafer', fmt(r.stations.find(q => q.id === 'xup').umax), 'm/s'], ['Volume Exchange Time', fmt(k.exchange), 's'], ['CO₂ in Chamber', fmt(r.mass * 1e3), 'g'], ['Fill Time (at CO₂ Flow)', fmt(k.fillTime), 's'], ['Heat Needed during Vent', r.vent.W === null ? '–' : fmt(r.vent.W / 1e3), 'kW']]
+    : [[r.endName + ' Hole ΔP', fmt(mT(k.dPhole)), `mTorr (${fmt(k.dPhole)} Pa)`], ['Hole Flow Non-uniformity (on Wafer)', fmt(k.nu), '%'],
+      ...(r.front ? [['Process Gas on Front Side', ...intrusion(r)], ['Wafer Lift (ΔP ÷ Weight)', fmt(r.front.lift * 100), `% (${r.front.lift > 0 ? '위로 뜨는 쪽' : '아래로 눌리는 쪽'})`]] : [['Baffle Edge Bypass', ...by('ba')], ['Blocker Edge Bypass', ...by('bk')]]),
+      ['Residence Time (Spacing)', fmt(k.tauGap * 1e3), 'ms'], ['Heat Flux (Wafer → Gas)', fmt(k.qWafer), 'W/m²']];
+  $('#kpis').innerHTML = list6.map(([l, v, u]) => `<div><div class="l">${l}</div><div class="v">${v} <small>${u}</small></div></div>`).join('');
   const tag = { bad: ['Critical', 'var(--bad)'], warn: ['Warning', 'var(--warn)'], info: ['Info', 'var(--accent)'], good: ['OK', 'var(--good)'] };
   const list = r.checks.some(c => c.level !== 'info') ? r.checks : [{ level: 'good', title: 'No Warnings', text: '계산 가정을 벗어난 항목이 없습니다.' }, ...r.checks];
   $('#checks').innerHTML = list.map(c => `<div class="chk"><span class="tag"><i style="background:${tag[c.level][1]}"></i>${tag[c.level][0]}</span><span><b>${esc(c.title)}</b><br>${esc(c.text)}</span></div>`).join('');
-  $('#table').innerHTML = `<table><thead><tr><th>Zone</th>${TABLE.map(c => `<th>${c[0]}<br>${c[1]}</th>`).join('')}</tr></thead><tbody>${r.stations.map((s, i) => `<tr><td>${i + 1}. ${s.name}<small>${s.desc}</small></td>${TABLE.map(c => `<td${c[3]?.(s) ? ' class="over"' : ''}>${c[2](s)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const cols = r.chamber === 'scp' ? TABLE_SCP : TABLE;
+  $('#table').innerHTML = `<table><thead><tr><th>Zone</th>${cols.map(c => `<th>${c[0]}<br>${c[1]}</th>`).join('')}</tr></thead><tbody>${r.stations.map((s, i) => `<tr><td>${i + 1}. ${s.name}<small>${s.desc}</small></td>${cols.map(c => `<td${c[3]?.(s) ? ' class="over"' : ''}>${c[2](s)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 // ---------- 페이지와 Case ----------
 function keep() { try { localStorage.setItem(KEY, JSON.stringify({ cases, cur, page, blank: true })); } catch { /* 저장이 막힌 PC에서도 계산은 된다 */ } }
 function drawPage() { // 보이는 페이지만 그린다
   const bad = result.errors.length > 0, dep = page === 'analysis' || page === 'process';
   document.querySelectorAll('[data-page]').forEach(b => { if (b.dataset.page === page) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  document.querySelectorAll('[data-ch]').forEach(e => { e.hidden = !e.dataset.ch.split(' ').includes(chamberOf(state)); });
   for (const p of ['calc', 'analysis', 'process', 'ref']) $('#pg-' + p).hidden = p !== page || (dep && bad);
   $('#casebar').hidden = $('.actions').hidden = page === 'ref'; $('#pg-bad').hidden = !(dep && bad);
   if (page === 'ref') renderReference(); else if (!bad && page === 'analysis') renderAnalysis(result); else if (!bad && page === 'process') renderProcess(result);
@@ -1502,7 +1966,7 @@ function go(p, id) {
   if (id) { const e = document.getElementById(id); e.scrollIntoView({ block: 'center' }); e.focus({ preventScroll: true }); } else scrollTo(0, 0);
 }
 function drawCases() {
-  $('#cases').innerHTML = cases.map((c, i) => `<button type="button" data-case="${i}"${i === cur ? ' aria-current="true"' : ''}>${esc(caseName(c, i))}</button>`).join('');
+  $('#cases').innerHTML = cases.map((c, i) => `<button type="button" data-case="${i}"${i === cur ? ' aria-current="true"' : ''}>${esc(caseName(c, i))} <small>${CHAMBERS[chamberOf(c)][1]}</small></button>`).join('');
   $('#delCase').disabled = cases.length < 2; $('#newCase').disabled = $('#copyCase').disabled = cases.length >= MAX_CASES;
   $('#saveAll').hidden = cases.length < 2;
 }
@@ -1537,15 +2001,17 @@ const fileName = ext => `${(state.title || 'gas-flow').replace(/[\\/:*?"<>|]/g, 
 function csv(sep = ',') {
   // 엑셀이 이름을 수식으로 실행하지 않도록 =,+,-,@로 시작하면 앞에 '를 붙인다
   const q = v => typeof v === 'number' ? String(+v.toPrecision(8)) : `"${String(v ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`, L = [], add = (...v) => L.push(v.map(q).join(sep));
-  add('Case', state.title); add('Version', VERSION); add();
+  add('Case', state.title); add('Chamber Type', CHAMBERS[chamberOf(state)][0]); add('Version', VERSION); add();
   add('Input', 'Value', 'Unit'); 
   for (const k in FIELDS) if (usesField(state, k)) { add(fieldName(state, k), state[k], FIELDS[k][1]); if (/^(ba|bk|s1|s2)D$/.test(k)) add(plateName(state, partOf(k)) + ' Hole Type', HOLES[holeType(state, partOf(k))], ''); }
-  add('Spacing (converted)', state.spacing * MIL, 'mm');   add('Wafer Ø (fixed)', WAFER_D, 'mm'); add('Wafer Thickness (fixed)', WAFER_T, 'mm'); add();
-  add('Gas', 'Molar Mass (g/mol)', 'Flow (sccm)', 'Mass Flow (kg/s)', 'Mole Fraction', 'Mass Fraction'); state.gases.forEach((g, i) => { const q = result.recipe[i]; add(GASES[g.id].name, GASES[g.id].M, q.sccm, q.m, q.x, q.w); }); add('Total', result.recipe.reduce((a, q, i) => a + q.x * GASES[state.gases[i].id].M, 0), result.sccm, result.mdot, 1, 1); add();
-  add('Zone', ...CSV.map(c => c[0])); result.stations.forEach(s => add(s.name, ...CSV.map(c => c[1](s)))); add();
+  if (isBsd()) add('Purge Gas', GASES[state.pgId].name, ''); if (!isScp()) add('Spacing (converted)', state.spacing * MIL, 'mm'); add('Wafer Ø (fixed)', WAFER_D, 'mm'); add('Wafer Thickness (fixed)', WAFER_T, 'mm'); add();
+  if (!isScp()) { add('Gas', 'Molar Mass (g/mol)', 'Flow (sccm)', 'Mass Flow (kg/s)', 'Mole Fraction', 'Mass Fraction'); state.gases.forEach((g, i) => { const q = result.recipe[i]; add(GASES[g.id].name, GASES[g.id].M, q.sccm, q.m, q.x, q.w); }); add('Total', result.recipe.reduce((a, q, i) => a + q.x * GASES[state.gases[i].id].M, 0), result.sccm, result.mdot, 1, 1); add(); }
+  const cols = isScp() ? CSV_SCP : CSV; add('Zone', ...cols.map(c => c[0])); result.stations.forEach(s => add(s.name, ...cols.map(c => c[1](s)))); add();
   add('Level', 'Check', 'Detail'); result.checks.forEach(c => add({ bad: 'Critical', warn: 'Warning', info: 'Info' }[c.level], c.title, c.text)); add();
-  add('Distance from Showerhead (mm)', 'Temp. (°C)', 'Radial Velocity (m/s)', 'Axial Velocity (m/s)'); profile(result).forEach(p => add(p.z, p.T, p.u, p.w)); add();
-  add('Radius (mm)', 'Hole Flow (% from mean)'); result.dist.forEach(p => add(p.r * 1e3, p.dev));
+  if (isScp()) { add('Vent Pressure (MPa)', 'Temp. without Heat (°C)', 'Two-Phase'); result.vent.path.forEach(p => add(p.P / 1e6, p.T - 273.15, p.wet ? 'Yes' : 'No')); }
+  else { add('Distance from Showerhead (mm)', 'Temp. (°C)', 'Radial Velocity (m/s)', 'Axial Velocity (m/s)'); profile(result).forEach(p => add(p.z, p.T, p.u, p.w)); add();
+  add('Radius (mm)', 'Hole Flow (% from mean)'); result.dist.forEach(p => add(p.r * 1e3, p.dev)); }
+  if (result.front?.gases.length) { const g = result.front.gases; add(); add('Distance from Wafer Edge, Front Side (mm)', ...g.map(q => `${q.name} (% of edge)`)); for (let i = 0; i <= 40; i++) { const x = WAFER_D / 2000 * (i / 40) ** 2; add(x * 1e3, ...g.map(q => q.ratio(x) * 100)); } }
   return (sep === ',' ? '\ufeff' : '') + L.join('\r\n');
 }
 
@@ -1553,20 +2019,23 @@ $('#ver').textContent = VERSION; $('#upd').textContent = UPDATED;
 $('#form').onsubmit = e => e.preventDefault();
 $('#title').oninput = e => { state.title = e.target.value; run(); };
 document.addEventListener('click', e => { const b = e.target.closest('[data-page], [data-ref], [data-case]'); if (!b) return; if (b.dataset.page) go(b.dataset.page); else if (b.dataset.ref) go('ref', 'ref-' + b.dataset.ref); else show(+b.dataset.case); });
-$('#newCase').onclick = () => addCase({ ...copy(BLANK), title: freeName('Case') });
+$('#newCase').onclick = () => addCase({ ...copy(BLANK), chamber: chamberOf(state), title: freeName('Case') });
 $('#copyCase').onclick = () => addCase({ ...copy(state), title: freeName(caseName(state, cur).replace(/ \d+$/, '')).slice(0, 60) });
 $('#delCase').onclick = () => { const old = state, at = cur; cases.splice(cur, 1); show(cur); toast(`${caseName(old, at)}을(를) 삭제했습니다.`, () => { cases.splice(at, 0, old); show(at); }); };
 $('#ref-T').oninput = e => { const v = e.target.valueAsNumber; e.target.classList.toggle('err', !(v >= 0 && v <= 1000)); if (v >= 0 && v <= 1000) { ref.T = v; renderGasTable(); } };
 $('#ref-P').oninput = e => { const v = e.target.valueAsNumber, ok = v >= 0.1 && v <= 8e5; e.target.classList.toggle('err', !ok); if (ok) { ref.P = v; renderGasTable(); } };
+$('#ref-xP').oninput = e => { const v = e.target.valueAsNumber, ok = v >= .1 && v <= 40; e.target.classList.toggle('err', !ok); if (ok) { ref.xP = v; renderCo2Table(); } };
 $('#ref-prop').onchange = e => { ref.prop = e.target.value; renderGasTable(); };
 $('#ref-gas').onchange = e => { const id = e.target.dataset.gas, i = ref.slots.indexOf(id); if (i >= 0) ref.slots[i] = null; else ref.slots[ref.slots.indexOf(null)] = id; renderGasTable(); document.querySelector(`[data-gas="${CSS.escape(id)}"]`).focus(); };
 const numOf = e => isFinite(e.valueAsNumber) ? e.valueAsNumber : null; // 빈 칸은 null
 $('#cvbox').oninput = e => {
   const { k, on, y } = e.target.dataset;
-  if (y) { state[y + 'Y'] = e.target.value; drawStack(); $('#' + e.target.id).focus(); } else if (on) { state[on] = e.target.checked; drawStack(); $('#' + e.target.id).focus(); } else if (k) state[k] = numOf(e.target);
+  if (e.target.id === 'f-pgId') state.pgId = e.target.value;
+  else if (y) { state[y + 'Y'] = e.target.value; drawStack(); $('#' + e.target.id).focus(); } else if (on) { state[on] = e.target.checked; drawStack(); $('#' + e.target.id).focus(); } else if (k) state[k] = numOf(e.target);
   run();
 };
-$('#gases').oninput = e => { const g = state.gases[e.target.dataset.i]; if (e.target.tagName === 'SELECT') g.id = e.target.value; else g.sccm = numOf(e.target); run(); };
+$('#types').onclick = e => { const b = e.target.closest('[data-type]'); if (!b || b.dataset.type === chamberOf(state)) return; state.chamber = b.dataset.type; drawForm(); run(); $(`[data-type="${state.chamber}"]`).focus(); };
+$('#gases').oninput = e => { if (e.target.dataset.k) { state[e.target.dataset.k] = numOf(e.target); run(); return; } const g = state.gases[e.target.dataset.i]; if (e.target.tagName === 'SELECT') g.id = e.target.value; else g.sccm = numOf(e.target); run(); };
 $('#gases').onclick = e => { if (e.target.tagName === 'BUTTON') { state.gases.splice(+e.target.dataset.i, 1); drawGases(); run(); } };
 $('#addGas').onclick = () => { state.gases.push({ id: '', sccm: null }); drawGases(); run(); };
 $('#save').onclick = () => download(fileName('json'), JSON.stringify(state, null, 2), 'application/json');
@@ -1577,13 +2046,13 @@ const LID_ASK = '두 Showerhead의 온도가 달랐던 조건은 Lid Temp.를 �
 const FILLED = '예전 조건이라 Heater Ø와 두께, Chamber Wall Temp.는 예시값으로 채웠습니다. 확인하세요.';
 $('#file').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; filled = lidAsk = false; try { const list = load(JSON.parse(await f.text())); if (cases.length + list.length > MAX_CASES) throw new Error(`Case는 ${MAX_CASES}개까지 만들 수 있습니다.`); const at = cases.length; cases.push(...list); show(at); toast(`Case ${list.length}개를 추가했습니다.${filled ? ' ' + FILLED : ''}${lidAsk ? ' ' + LID_ASK : ''}`); } catch (x) { toast(`파일을 열 수 없습니다. ${x instanceof SyntaxError ? '조건 파일 형식이 아닙니다.' : x.message}`); } };
 function replace(now, text) { const old = state; cases[cur] = now; show(cur); toast(text, () => { const i = cases.indexOf(now); if (i >= 0) { cases[i] = old; show(i); } }); }
-$('#reset').onclick = () => replace({ ...copy(BLANK), title: state.title === EXAMPLE.title ? '' : state.title }, '이 Case의 입력값을 모두 지웠습니다.');
-$('#fill').onclick = () => replace({ ...copy(EXAMPLE), title: state.title || EXAMPLE.title }, '이 Case를 가상 예시값으로 채웠습니다.');
-$('#saveAll').onclick = () => download('gas-flow-cases.json', JSON.stringify({ v: 6, cases }, null, 2), 'application/json');
+$('#reset').onclick = () => replace({ ...copy(BLANK), chamber: chamberOf(state), title: state.title === EXAMPLE.title ? '' : state.title }, '이 Case의 입력값을 모두 지웠습니다.');
+$('#fill').onclick = () => replace({ ...copy(EXAMPLE), chamber: chamberOf(state), title: state.title || EXAMPLE.title }, '이 Case를 가상 예시값으로 채웠습니다.');
+$('#saveAll').onclick = () => download('gas-flow-cases.json', JSON.stringify({ v: EXAMPLE.v, cases }, null, 2), 'application/json');
 const PAGES = ['calc', 'analysis', 'process', 'ref'];
 // 예전 버전이 저절로 넣어 둔 예시값은 불러오지 않는다(blank: 빈 칸으로 시작하는 버전에서 저장한 것)
 const OLD_EXAMPLE = { s1Y: 'straight', s1L: 10, s1F: 1, s2Y: 'straight', s2L: 10, s2F: 1 }; // 그 예시값에서 지금과 다른 항목
-const untouched = d => !d.blank && d.cases?.length === 1 && JSON.stringify({ ...clean(d.cases[0]), s1P: EXAMPLE.s1P, s2P: EXAMPLE.s2P }) === JSON.stringify({ ...EXAMPLE, ...OLD_EXAMPLE });
+const untouched = d => { if (d.blank || d.cases?.length !== 1) return false; const a = clean(d.cases[0]), b = { ...EXAMPLE, ...OLD_EXAMPLE }; return Object.keys(b).every(k => /^(s[12]P|pgId|x.*)$/.test(k) || ONLY[k] === 'bsd' || JSON.stringify(a[k]) === JSON.stringify(b[k])); };
 const restore = d => { if (untouched(d)) return; cases = load(d); cur = Number.isInteger(d.cur) && cases[d.cur] ? d.cur : 0; state = cases[cur]; if (PAGES.includes(d.page)) page = d.page; };
 try { const s = [KEY, ...OLD_KEYS].map(k => localStorage.getItem(k)).find(Boolean); if (s) restore(JSON.parse(s)); } catch { /* 저장값이 깨졌으면 빈 칸으로 시작 */ }
 // 웹용: 새 버전이 게시되어 화면이 새로 열려도 입력을 유지한다
@@ -1592,7 +2061,7 @@ hot?.snapshot?.(() => ({ cases, cur, page, blank: true }));
 const start = d => { if (d?.gases || d?.cases) try { restore(d); } catch { /* 형식이 다르면 저장값 사용 */ } drawForm(); run(); if (filled) toast(FILLED); else if (lidAsk) toast(LID_ASK); filled = lidAsk = false; };
 if (hot?.ready) hot.ready(start); else start(hot?.data);
 new ResizeObserver(() => { if (result && page === 'calc') $('#diagram').innerHTML = drawing().svg; }).observe($('#diagram'));
-let seenW = innerWidth, wait; addEventListener('resize', () => { if (innerWidth === seenW) return; seenW = innerWidth; clearTimeout(wait); wait = setTimeout(() => { if (result && page === 'analysis') drawPage(); else if (page === 'ref') renderGasTable(); }, 150); });
+let seenW = innerWidth, wait; addEventListener('resize', () => { if (innerWidth === seenW) return; seenW = innerWidth; clearTimeout(wait); wait = setTimeout(() => { if (result && page === 'analysis') drawPage(); else if (page === 'ref') { renderGasTable(); renderCo2Table(); } }, 150); });
 
 }</script>
 </body>
