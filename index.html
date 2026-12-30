@@ -117,7 +117,7 @@ b.q1::before, b.q2::before, b.q3::before { content:''; display:inline-block; wid
       <div id="cvcol"><div class="ch"><h2>Chamber Control Volume</h2></div><div id="diagram"></div></div>
       <div id="zncol"><div class="ch"><h2>Zones</h2></div><div id="zones"></div></div>
     </div>
-      <p class="note">번호는 아래 결과표의 구간, 기호(G, ØD 등)는 같은 줄 입력칸의 기호와 같습니다. 파란 화살표는 가스 흐름, 보라색 점선은 Control Volume 경계입니다. 그림은 넣은 치수에 따라 바뀝니다. 보기 쉽게 조절하므로 실제 비율과는 다르고, 홀이 많으면 줄여서 그립니다.</p></section>
+      <p class="note">번호는 아래 결과표의 구간, 기호(G, ØD 등)는 같은 줄 입력칸의 기호와 같습니다. 파란 화살표는 가스 흐름, 보라색 점선은 Control Volume 경계입니다. 그림은 넣은 치수에 따라 바뀝니다. 보기 쉽게 조절하므로 실제 비율과는 다릅니다. 홀은 5개까지만 그리고, 단면에 없는 홀도 함께 보여 줍니다.</p></section>
   </form>
   <section id="errors" hidden role="alert"><h2>Check Inputs</h2><ul></ul></section>
   <section id="wait" hidden><h2>Results</h2><p>노란색 칸을 모두 입력하면 여기에 결과가 나옵니다.</p><p class="note">남은 칸: <span></span></p></section>
@@ -1425,6 +1425,7 @@ function pen(W, cx, xDim, flip) {
   };
   return g;
 }
+const HOLES_MAX = 5; // 판마다, 그리고 SCP의 Outlet에 그리는 홀의 최대 개수
 const clampTo = (v, a, b) => Math.min(b, Math.max(a, v));
 // 한쪽 유로의 그림. g_: 그리기 도구, c: 그 쪽의 조건, h: HTR 쪽이면 'h', lid: 첫 공간이 시작하는 높이, BO: 판을 둘러싼 금속의 반폭, F1·F2: Showerhead 1(= 그 위 내부 공간)·2의 반폭
 function drawInlet(g_, { cx, CH, h, lid, body, BO, F1, fill }) {
@@ -1443,14 +1444,14 @@ function drawPlates(g_, { cx, CH, c, h, plates, lid, F1, F2 }) {
     const k = p.key, plate = k[0] === 'b', HB = LAY.gap + plateH(h + k), type = holeType(c, k), FS = room(k), D = plate ? hw(c[k + 'D']) : k === 's2' ? F2 : F1, ids = [id + 'sp_' + k], nm = partName(c, k), v = f => c[k + f], S = f => symOf(h + k + f);
     // 두께: 홀 길이(Step은 두 길이의 합, Hourglass는 판 두께)가 길수록 두껍게. 영역 높이는 그대로 두고 그 안에서 바꾼다
     const mm = type === 'step' ? v('L') + v('M') : type === 'glass' ? v('P') : v('L'), [t0, t1] = plateH(h + k) > LAY.plate ? [56, 118] : [34, 76], HT = t0 + (t1 - t0) * mm / (mm + 12), GH = HB - HT, Y = top + GH;
-    // 홀: 지름 방향으로 늘어선 개수로 간격을, 홀 지름과 간격의 비율로 폭을 정한다. 홀이 많으면 겹치지 않게 줄여서 그린다
-    const across = Math.sqrt(4 * Math.max(1, v('N')) / Math.PI), glass = type === 'glass', step = Math.hypot(2 * D / across, glass ? 13 : 5.5);
-    const wOf = d => Math.min(step - 1.2, step * (.15 + .7 * Math.sqrt(d * across / v('D'))), Math.max(2 + 5 * Math.sqrt(d), d * 2 * D / v('D')));
+    // 홀: 개수만큼, 많아도 HOLES_MAX개만 같은 간격으로 그린다. 폭은 홀 지름이 클수록 넓게
+    const n = Math.min(HOLES_MAX, Math.max(1, v('N'))), glass = type === 'glass', step = 2 * D / n;
+    const wOf = d => Math.min(step * .75, Math.max(3 + 6 * Math.sqrt(d), d * 2 * D / v('D')));
     let w = wOf(v('H')), w2 = w; const cone = type === 'top' || type === 'bottom';
     if (type === 'step') { w2 = wOf(v('E')); if (v('E') > v('H')) w = Math.min(w, w2 * .7); else if (v('E') < v('H')) w2 = Math.min(w2, w * .7); }
-    else if (glass) { w = Math.min(Math.max(1.6, step * (.06 + .6 * v('H') * across / v('D'))), Math.max(2 + 2 * Math.sqrt(v('H')), v('H') * 2 * D / v('D')), step * .6); w2 = Math.min(step * .78, w * 3 + 10); }
+    else if (glass) { w = Math.min(Math.max(2 + 2 * Math.sqrt(v('H')), v('H') * 2 * D / v('D')), step * .35); w2 = Math.min(step * .8, w * 3 + 14); }
     else if (cone) { w2 = Math.min(step - .8, Math.max(w * 1.5, wOf(v('C')))); w = Math.min(w, w2 * .7); }
-    const xs = [0]; for (let x = step; x + Math.max(w, w2) / 2 <= D - 3; x += step) xs.push(x); // 중심 홀부터 같은 간격
+    const xs = Array.from({ length: n }, (_, i) => (i + .5) * step - D); // 중심에서 잰 홀의 위치
     box(cx - FS, top, FS * 2, plate ? HB : GH, 'var(--gas)');
     // 홀의 옆모양 [높이 비율, 폭]. f: 원뿔, 위쪽 홀, 가장 좁은 구간이 두께에서 차지하는 비율
     const f = cone ? clamp(v('F') / v('L'), .25, .6) : type === 'step' ? clamp(v('L') / mm, .32, .68)  : clamp(v('L') / mm, .08, .7), a = (1 - f) / 2, b = a + f;
@@ -1462,12 +1463,12 @@ function drawPlates(g_, { cx, CH, c, h, plates, lid, F1, F2 }) {
     const notes = []; // 왼쪽에 쓰는 기호와 가리키는 높이 비율
     if (p.N) {
       const hole = x => { poly([...shape.map(([z, q]) => [x + q / 2, Y + z * HT]), ...[...shape].reverse().map(([z, q]) => [x - q / 2, Y + z * HT])], 'var(--gas)'); };
-      xs.forEach(x => { hole(cx + x); if (x) hole(cx - x); });
-      const xc = [...xs].reverse().find(x => x <= D - 10) ?? 0; // 구간 번호를 다는 홀
+      xs.forEach(x => hole(cx + x));
+      const xc = xs.at(-1); // 구간 번호를 다는 홀
       const NH = `${S('N')} × ${S('H')}`, CF = `${S('C')} × ${S('F')}`;
       notes.push(...{ top: [[CF, f * .5], [NH, (1 + f) / 2]], bottom: [[NH, (1 - f) * .6], [CF, 1 - f * .4]], step: [[NH, f * .6], [S('E'), (1 + f) / 2]], glass: [[NH, a], [S('L'), b]], straight: [[NH, plate ? .5 : .7]] }[type]);
       if (k === end) { const e = glass ? 0 : 4; pos[id + 'shIn'] = [cx + xc, Y + zIn * HT + e]; pos[id + 'shOut'] = [cx + xc, Y + zOut * HT - e]; pos[id + 'shMid'] = [cx + xc, Y + f * HT - 4]; }
-      else { pos[id + 'ho_' + k] = [cx + xc, Y + HT * (glass ? .5 : .4)]; xs.filter((_, j) => j % Math.ceil(26 / step) === 0).forEach(x => [-1, 1].forEach(g => flow(cx + g * x, Y + HT - 3, Y + HT + 9, .6))); }
+      else pos[id + 'ho_' + k] = [cx + xc, Y + HT * (glass ? .5 : .4)];
     }
     if (p.by) { const x = (D + FS) / 2; for (const g of [-1, 1]) flow(cx + g * x, Y - 5, Y + HT + 8, .8); pos[id + 'by_' + k] = [cx + x, Y + HT * .6]; }
     hdim(D, top + 19, D < FS ? Y : top + 27, S('D'), 'var(--gas)'); label(cx, Y - 6, nm, 'var(--gas)');
@@ -1475,7 +1476,7 @@ function drawPlates(g_, { cx, CH, c, h, plates, lid, F1, F2 }) {
     const at = notes.map((_, n) => HT * (n + .5) / notes.length); // 글자 높이. Step은 두 구간의 경계선을 피한다
     if (type === 'step' && p.N) { const m = at.length; at[m - 1] = HT * f + 11; at[m - 2] = HT * f - 10; }
     notes.forEach(([t, z], n) => {
-      const y = Y + at[n], x0 = cx - CH - 11, x = cx - xs.at(-1) - halfW(z), yz = Y + z * HT;
+      const y = Y + at[n], x0 = cx - CH - 11, x = cx + xs[0] - halfW(z), yz = Y + z * HT;
       label(x0 - 3, y + 4, t, 'var(--surface)', 'end'); line([x0, y], [cx - CH - 2, y], [x, yz]); tip(x, yz, 1, 0);
     });
     ext(Y, cx - D); ext(Y + HT, cx - D); vdim(top, Y, symOf(h + 'g' + k));
@@ -1587,18 +1588,18 @@ function diagramBsd(r, c) {
   band('Spacing', 'S', g0, LAY.wafer, ['gap']); band('Wafer', 'W', yH, LAY.front, ['front']);
   return g_.finish(r, total, xOut, { ...WHERE, sp: 'Inlet 쪽 공간', by: '판 둘레 틈', gap: 'Showerhead와 Wafer 뒷면 사이', exhaust: 'WHH와의 사이' }, 'Back side deposition chamber cross-section with numbered zones and dimension symbols', up);
 }
-// Supercritical Process: 위 중심 Inlet, Wafer 위아래 Gap, 아래 중심 Outlet
+// Supercritical Process: 위와 아래 중심에 Inlet, Wafer 위아래 Gap, 바닥 가장자리에 Outlet 홀
 const WHERE_SCP = { xin: '위쪽 공급 배관', xup: 'Wafer 위, 바깥으로 흐름', xed: 'Wafer 둘레와 벽 사이 틈', xbi: '아래쪽 공급 배관', xlo: 'Wafer 아래, 바깥으로 흐름', xout: '바닥 가장자리의 홀' };
 function diagramScp(r, c = state) {
   const W = Math.max(440, Math.round($('#diagram').clientWidth)), CH = (W - 193) / 2, cx = 141 + CH, g = pen(W, cx, 38), { pos, box, cv, flow, dot, label, line, tip, vdim, ext, hdim, band } = g, MET = 'var(--metal)', GAS = 'var(--gas)', T = 'var(--surface)';
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), R = CH - 26, WA = clamp(R * WAFER_D / c.xD, R * .5, R - 10), pw = d => clamp(3 + 1.6 * Math.sqrt(d), 5, 22), a = pw(c.xInD), b = pw(c.xBD), o = clamp(7 + 2.4 * Math.sqrt(c.xOutD), 9, 26);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), R = CH - 26, WA = clamp(R * WAFER_D / c.xD, R * .5, R - 10), pw = d => clamp(3 + 1.6 * Math.sqrt(d), 5, 22), a = pw(c.xInD), b = pw(c.xBD), o = clamp(7 + 2.4 * Math.sqrt(c.xOutD), 9, clamp((R - b - 60) / 2, 9, 26)), nO = Math.min(HOLES_MAX, c.xOutN), xF = (b + 5 + R - 2 * o - 10) / 2; // nO: 그리는 Outlet 홀 수, xF: Lower Inlet과 오른쪽 홀 사이의 가운데
   const y1 = LAY.sin, y2 = y1 + LAY.sgap, y3 = y2 + LAY.sw, y4 = y3 + LAY.sgap, y5 = y4 + LAY.sbody, y6 = y5 + LAY.sout, H = y6 + LAY.sin;
   // Gap이 클수록 높게 그린다. 영역 높이는 그대로 둔다
   const gh = v => 24 + (LAY.sgap - 26) * v / (v + 8), hu = gh(c.xGu), hl = gh(c.xGl), yW = y2 + (LAY.sw - 9) / 2, top = yW - hu, bot = yW + 9 + hl, yB = y6 - 6; // yB: Chamber 바닥의 아랫면
   box(cx - a - 5, 4, 2 * a + 10, y1, MET); box(cx - b - 5, yB - 2, 2 * b + 10, H - yB - 4, MET); box(cx - CH - 6, y1 - 30, CH * 2 + 12, yB - y1 + 30, MET);
   box(cx - R, top, R * 2, bot - top, GAS); box(cx - a, 4, 2 * a, top - 3, GAS); box(cx - b, bot - 1, 2 * b, H - bot - 5, GAS);
-  // Outlet: 바닥 가장자리의 홀. 바깥쪽 끝이 Chamber 안쪽 벽과 맞닿는다
-  for (const s of [-1, 1]) { const x = s < 0 ? cx - R : cx + R - o; box(x, bot - 1, o, yB - bot + 2, GAS); cv(x + 1, bot + 1, o - 2, yB - bot - 2); flow(x + o / 2, bot + 12, yB + 12); }
+  // Outlet: 바닥 가장자리의 홀. 실제로는 원형 배치지만 단면에 모두 보이게 양쪽 벽부터 왼쪽, 오른쪽 차례로 늘어놓는다
+  for (let i = 0; i < nO; i++) { const j = Math.floor(i / 2) * (o + 10), x = i % 2 ? cx + R - o - j : cx - R + j; box(x, bot - 1, o, yB - bot + 2, GAS); cv(x + 1, bot + 1, o - 2, yB - bot - 2); flow(x + o / 2, bot + 12, yB + 12); }
   for (const s of [-1, 1]) { box(cx + s * WA * .72 - 4, yW + 8, 8, hl + 2, 'var(--plate)'); cv(s < 0 ? cx - R + 2 : cx + WA + 2, yW - 1, R - WA - 4, 11); }
   box(cx - WA, yW, WA * 2, 9, 'var(--text)'); cv(cx - R + 2, top + 2, R * 2 - 4, hu - 4); cv(cx - R + 2, yW + 11, R * 2 - 4, hl - 4); cv(cx - a + 1, 5, 2 * a - 2, top - 6); cv(cx - b + 1, bot + 1, 2 * b - 2, H - bot - 9);
   flow(cx, 34, top - 6); flow(cx, H - 34, bot + 8); for (const s of [-1, 1]) flow(cx + s * (R + WA) / 2, yW - 9, yW + 20, .8);
@@ -1607,16 +1608,16 @@ function diagramScp(r, c = state) {
     line([cx - w - 26, yT], [cx - 4, yT]); dot(cx - 4, yT); label(cx - w - 30, yT + 4, symOf(kT), T, 'end');
     line([cx - w - 26, yD], [cx - w, yD]); line([cx + w, yD], [cx + w + 22, yD]); tip(cx - w, yD, 1, 0); tip(cx + w, yD, -1, 0); label(cx - w - 30, yD + 4, symOf(kD), T, 'end');
   }
-  hdim(R, y4 + 24, bot, symOf('xD'), MET, cx - R * .5); label(cx + WA * .3, top + hu / 2 + 4, 'Wafer ØD_W', GAS, 'end');
+  hdim(R, y4 + 24, bot, symOf('xD'), MET, cx + xF); label(cx + WA * .3, top + hu / 2 + 4, 'Wafer ØD_W', GAS, 'end');
   // Outlet 치수. 길이는 왼쪽 벽 안의 치수선, 개수와 지름은 홀을 가리키는 지시선
   const xL = cx - R - 12, x0 = cx - CH - 11, yN = (y5 + yB) / 2 + 8, yL = y5 - 10; line([xL, bot], [xL, yB]); tip(xL, bot, 0, -1); tip(xL, yB, 0, 1); line([xL - 5, bot], [cx - R, bot]); line([x0, yL], [xL, yL]); dot(xL, yL); label(x0 - 3, yL + 4, symOf('xOutL'), T, 'end');
   line([x0, yN], [cx - R, yN]); tip(cx - R, yN, 1, 0); label(x0 - 3, yN + 4, `${symOf('xOutN')} × ${symOf('xOutD')}`, T, 'end');
-  const xT = cx + R * .55; dot(xT, y5 - 6, 2.6); label(xT - 6, y5 - 2, symOf('xTw'), MET, 'end'); dot(cx - R + 14, top + hu / 2, 2.6); label(cx - R + 20, top + hu / 2 + 4, symOf('xP'), GAS, 'start');
+  const xT = cx + xF + 14; dot(xT, y5 - 6, 2.6); label(xT - 6, y5 - 2, symOf('xTw'), MET, 'end'); dot(cx - R + 14, top + hu / 2, 2.6); label(cx - R + 20, top + hu / 2 + 4, symOf('xP'), GAS, 'start');
   label(cx + WA * .5, bot - hl / 2 + 4, 'Support', GAS, 'end');
-  // 바닥을 위에서 본 모양. 홀의 개수, 크기, 위치를 비율대로 그린다. 72개까지만 그린다
-  const q = 29, X = cx + Math.max(R - q - 4, b + 30 + q), Y = y6 + 49, k = (q - 2) / c.xD * 2, n = Math.min(c.xOutN, 72), rh = Math.max(1.2, c.xOutD / 2 * k), rc = Math.min((c.xD - c.xOutD) / 2 * k, q - 1.5 - rh), ring = (x, y, s, fill) => { g.over += `<circle cx="${x}" cy="${y}" r="${s}" fill="${fill}" stroke="var(--text)" stroke-width=".7"/>`; };
-  ring(X, Y, q, MET); ring(X, Y, Math.max(1.6, c.xBD / 2 * k), GAS); for (let i = 0; i < n; i++) { const t = 2 * Math.PI * i / n; ring(X + rc * Math.cos(t), Y + rc * Math.sin(t), rh, GAS); } label(X, y6 + 15, 'Bottom View', T);
-  pos.xin = [cx, 12]; pos.xup = [cx + WA * .5, top + hu * .42]; pos.xed = [cx + (R + WA) / 2, yW + 4]; pos.xlo = [cx + WA * .86, bot - hl * .4]; pos.xout = [cx + R - o / 2, y5 + 16]; pos.xbi = [cx, H - 11];
+  // 바닥을 본 모양. 홀의 크기와 원형 배치를 비율대로 그린다
+  const q = 29, X = cx + Math.max(R - q - 4, b + 30 + q), Y = y6 + 49, k = (q - 2) / c.xD * 2, rh = Math.max(2, c.xOutD / 2 * k), rc = Math.min((c.xD - c.xOutD) / 2 * k, q - 1.5 - rh), ring = (x, y, s, fill) => { g.over += `<circle cx="${x}" cy="${y}" r="${s}" fill="${fill}" stroke="var(--text)" stroke-width=".7"/>`; };
+  ring(X, Y, q, MET); ring(X, Y, Math.max(1.6, c.xBD / 2 * k), GAS); for (let i = 0; i < nO; i++) { const t = 2 * Math.PI * i / nO - Math.PI / 2; ring(X + rc * Math.cos(t), Y + rc * Math.sin(t), rh, GAS); } label(X, y6 + 15, 'Bottom View', T);
+  pos.xin = [cx, 12]; pos.xup = [cx + WA * .5, top + hu * .42]; pos.xed = [cx + (R + WA) / 2, yW + 4]; pos.xlo = [cx + WA * .86, bot - hl * .4]; pos.xout = [nO > 1 ? cx + R - o / 2 : cx - R + o / 2, y5 + 16]; pos.xbi = [cx, H - 11];
   band('Upper Inlet', 'UIN', 0, y1, ['xin']); band('Upper Gap', 'U', y1, LAY.sgap, ['xup']); band('Wafer', 'W', y2, LAY.sw, ['xed']); band('Lower Gap', 'L', y3, LAY.sgap, ['xlo']); band('Chamber', 'CH', y4, LAY.sbody, [], '안쪽 공간을 둘러싼 고압 용기입니다.'); band('Outlet', 'OUT', y5, LAY.sout, ['xout']); band('Lower Inlet', 'LIN', y6, LAY.sin, ['xbi']);
   return g.finish(r, H, cx + CH + 8, WHERE_SCP, 'Supercritical chamber cross-section with numbered zones and dimension symbols');
 }
@@ -1934,7 +1935,7 @@ function renderCo2Table() {
   lineChart($('#ref-co2c'), { title: `Density at ${fmt(ref.xP)} MPa (kg/m³)`, unit: 'kg/m³', xunit: '°C', xlabel: 'Temperature (°C)', zero: true, H: 300, series: [{ xs, ys: xs.map(c => co2Rho(P, c + 273.15)) }] });
 }
 
-const VERSION = 'v0.30 Draft', UPDATED = '2026-12-30';
+const VERSION = 'v0.31 Draft', UPDATED = '2026-12-30';
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 // 가상 예시값. Fill Example과, 입력이 끝나기 전 그림의 비율에만 쓴다
 const EXAMPLE = {
@@ -2170,7 +2171,7 @@ function drawResult() {
   $('#table').innerHTML = `<table><thead><tr><th>Zone</th>${cols.map(c => `<th>${c[0]}<br>${c[1]}</th>`).join('')}</tr></thead><tbody>${r.stations.map((s, i) => `<tr><td>${i + 1}. ${s.name}<small>${s.desc}</small></td>${cols.map(c => `<td${c[3]?.(s) ? ' class="over"' : ''}>${c[2](s)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 // ---------- 페이지와 Case ----------
-function keep() { try { localStorage.setItem(KEY, JSON.stringify({ cases, cur, page, blank: true })); } catch { /* 저장이 막힌 PC에서도 계산은 된다 */ } }
+function keep() { try { localStorage.setItem(KEY, JSON.stringify({ cases, cur, page, blank: true, base: 2 })); } catch { /* 저장이 막힌 PC에서도 계산은 된다 */ } }
 function drawPage() { // 보이는 페이지만 그린다
   const bad = result.errors.length > 0, dep = page === 'analysis' || page === 'process';
   document.querySelectorAll('[data-page]').forEach(b => { if (b.dataset.page === page) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
@@ -2270,11 +2271,13 @@ const PAGES = ['calc', 'analysis', 'process', 'ref'];
 // 예전 버전이 저절로 넣어 둔 예시값은 불러오지 않는다(blank: 빈 칸으로 시작하는 버전에서 저장한 것)
 const OLD_EXAMPLE = { baOn: true, s1Y: 'straight', s1L: 10, s1F: 1, s2Y: 'straight', s2L: 10, s2F: 1 }; // 그 예시값에서 지금과 다른 항목
 const untouched = d => { if (d.blank || d.cases?.length !== 1) return false; const a = clean(d.cases[0]), b = { ...EXAMPLE, ...OLD_EXAMPLE }; return Object.keys(b).every(k => /^(s[12]P|p[gu]Id|h.*(On|Y)|x.*)$/.test(k) || ONLY[k] === 'bsd' || JSON.stringify(a[k]) === JSON.stringify(b[k])); };
-const restore = d => { if (untouched(d)) return; cases = load(d); cur = Number.isInteger(d.cur) && cases[d.cur] ? d.cur : 0; state = cases[cur]; if (PAGES.includes(d.page)) page = d.page; };
+// 기본 구성이 바뀌기 전(base 없음)에 저장한 Case에서, 지금 기본이 아닌 판은 치수를 직접 넣은 것만 남긴다
+const rebase = c => { for (const k of ['ba', 'hba', 'hbk']) if (c[k + 'On'] && ['D', 'H', 'L', 'N'].every(f => c[k + f] === null || c[k + f] === EXAMPLE[k + f])) c[k + 'On'] = false; };
+const restore = d => { if (untouched(d)) return; cases = load(d); if (!(d.base >= 2)) cases.forEach(rebase); cur = Number.isInteger(d.cur) && cases[d.cur] ? d.cur : 0; state = cases[cur]; if (PAGES.includes(d.page)) page = d.page; };
 try { const s = [KEY, ...OLD_KEYS].map(k => localStorage.getItem(k)).find(Boolean); if (s) restore(JSON.parse(s)); } catch { /* 저장값이 깨졌으면 빈 칸으로 시작 */ }
 // 웹용: 새 버전이 게시되어 화면이 새로 열려도 입력을 유지한다
 const hot = WEB ? window.claude?.hot : null;
-hot?.snapshot?.(() => ({ cases, cur, page, blank: true }));
+hot?.snapshot?.(() => ({ cases, cur, page, blank: true, base: 2 }));
 const start = d => { if (d?.gases || d?.cases) try { restore(d); } catch { /* 형식이 다르면 저장값 사용 */ } drawForm(); run(); if (filled) toast(FILLED); else if (lidAsk) toast(LID_ASK); filled = lidAsk = false; };
 if (hot?.ready) hot.ready(start); else start(hot?.data);
 new ResizeObserver(() => { if (result && page === 'calc') $('#diagram').innerHTML = drawing().svg; }).observe($('#diagram'));
