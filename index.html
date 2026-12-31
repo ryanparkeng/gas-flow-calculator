@@ -73,7 +73,7 @@ svg text { fill:var(--text); font-family:inherit; } svg .s { fill:var(--sub); }
 @media (max-width:620px) { .gas { grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px 8px; } .gas select, .gt b { grid-column:1/3; } .gas input { grid-column:3; } .gas output { align-self:end; } .gas button { grid-column:4; grid-row:1; justify-self:end; width:32px; } .gh, .gt > span { display:none; } .gt [data-c=sccm] { grid-column:3; } .gas output[data-l]::before { content:attr(data-l); display:block; color:var(--sub); font-size:11px; font-weight:400; } .gas output { text-align:left; } .gt [data-c=M] { grid-column:1; } .wf { margin:0 14px; gap:4px 7px; font-size:11px; } #gases.two .gas > b { grid-column:1/4; } #gases.two .gas > b:empty { display:none; } #gases.two .gas:not(.gt) [data-c=M] { grid-column:1; } #gases.two .gt b { grid-column:1/3; } nav { gap:0; justify-content:space-between; scrollbar-width:none; } nav button { padding:7px 4px; font-size:12.5px; } .kpis, .charts, .find { grid-template-columns:minmax(0,1fr); } }
 @media print { nav, .cbtn, .actions, form details, .gas button, #addGas, #toast { display:none; } section { break-inside:avoid; } }
 #toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); display:flex; gap:12px; align-items:center; width:max-content; max-width:calc(100vw - 32px); padding:10px 14px; background:var(--text); color:var(--surface); border-radius:8px; font-size:13px; z-index:9; } #toast[hidden] { display:none; }
-table.solid td small { display:inline; min-width:0; } table.solid td { vertical-align:top; } table.solid td:nth-child(-n+5) { white-space:nowrap; } table.solid td:nth-child(6) { min-width:200px; } table.solid td:nth-child(7) { min-width:150px; }
+table.solid td small { display:inline; min-width:0; white-space:nowrap; } table.solid td { vertical-align:top; } table.solid td:nth-child(-n+5) { white-space:nowrap; } table.solid td:nth-child(6) { min-width:200px; } table.solid td:nth-child(7) { min-width:150px; } table.mech td, table.mech th { padding:7px 6px; } table.mech td:nth-child(-n+7) { white-space:nowrap; min-width:0; } table.mech td:nth-child(8) { min-width:220px; } table.mech td:nth-child(9) { min-width:130px; }
 table.liquid td { vertical-align:top; } table.liquid td:nth-child(-n+11) { white-space:nowrap; } table.liquid td:nth-child(12) { min-width:190px; } table.liquid td:nth-child(13) { min-width:140px; }
 table.src td { vertical-align:top; } table.src td:nth-child(2), table.src td:nth-child(3), table.src td:nth-child(7) { white-space:nowrap; } table.src td:nth-child(4) { min-width:260px; } table.src td:nth-child(5) { min-width:150px; }
 b.q1::before, b.q2::before, b.q3::before { content:''; display:inline-block; width:8px; height:8px; margin-right:5px; border-radius:50%; background:var(--good); } b.q2::before { background:var(--accent); } b.q3::before { background:var(--warn); }
@@ -231,7 +231,8 @@ b.q1::before, b.q2::before, b.q3::before { content:''; display:inline-block; wid
     <section><h2>Liquid Properties</h2><div id="ref-liquid"></div><p class="note">Ref. Temp.에서의 대표값이며 이 계산기의 계산에는 쓰지 않습니다. Dynamic Viscosity와 Pr은 표의 값으로 계산했습니다. 점도는 온도에 따라 크게 달라지므로 설계에는 공급사 자료를 쓰세요.</p></section>
     </div>
     <div class="page" data-rp="solid">
-    <section><h2>Solid Properties</h2><div id="ref-solid"></div><p class="note">참고용 대표값이며 이 계산기의 계산에는 쓰지 않습니다. 등급, 순도, 열처리에 따라 다르므로 설계에는 공급사 자료를 쓰세요.</p></section>
+    <section><h2>Solid Properties, Thermal</h2><div id="ref-solid"></div><p class="note">참고용 대표값이며 이 계산기의 계산에는 쓰지 않습니다. 등급, 순도, 열처리에 따라 다르므로 설계에는 공급사 자료를 쓰세요.</p></section>
+    <section><h2>Solid Properties, Structural</h2><div id="ref-mech"></div><p class="note">선형 탄성 해석에는 Young's Modulus, Poisson's Ratio와 위 표의 Density가 필요하고, 열응력까지 보려면 Thermal Expansion과 응력이 0인 기준 온도가 더 필요합니다. 강도는 해석 입력값이 아니라 결과를 판단하는 값입니다. AM350의 강도만 설계 최소값이고 나머지는 대표값이므로, 안전율을 정할 때는 공급사 보증값이나 규격의 최소값을 쓰세요. –는 해당하지 않거나 확인된 자료가 없는 값입니다.</p></section>
     </div>
     <div class="page" data-rp="theory">
     <section><h2>Theory</h2><div id="ref-theory"></div></section>
@@ -465,6 +466,18 @@ const SOLIDS = [
   ['AM350', [[7.81, '20°C']], [[14.5, '38°C'], [15.4, '93°C'], [16.2, '149°C']], [[460, '0~100°C']], [[11.3, '20~100°C'], [12.2, '20~300°C']], 'SCT 850 열처리 기준. 열처리에 따라 달라짐', 'High Temp Metals, Suppliers Online'],
   ['PEEK', [[1.3, '23°C']], [[0.29, '23°C 평균'], [0.32, '23°C 흐름 방향']], [[1340, '100°C']], [[45, 'Tg 아래, 흐름 방향']], 'Tg 143°C, 융점 343°C', 'Victrex 450G, Smiths Metal(비열)'],
   ['PTFE', [[2.15, '23°C']], [[0.27, '27°C']], [[1030, '27°C']], [[100, '23~60°C']], '최고 연속 사용 온도 260°C', 'NIST Cryogenics(열전도도, 비열), Teflon 자료'],
+];
+// 구조해석용 물성(참고용). 밀도와 열팽창은 위 표를 쓴다. 자료가 없으면 []로 두고 이유를 비고에 적는다
+// [재질, 탄성계수 GPa, 푸아송비, 항복강도 MPa, 인장강도 MPa, 굽힘·압축강도 MPa, 파괴인성 MPa·√m, 비고, 출처]
+const SOLIDS_MECH = [
+  ['A6061-T6', [[68.9, '20°C'], [67.9, '100°C'], [62.7, '200°C'], [50.7, '300°C']], [[0.33, '20°C']], [[276, '20°C'], [251, '100°C'], [194, '200°C 0.5 h'], [120, '200°C 10,000 h'], [66, '300°C 0.5 h'], [24, '300°C 10,000 h']], [[310, '20°C'], [278, '100°C'], [203, '200°C 0.5 h'], [134, '200°C 10,000 h'], [79, '300°C 0.5 h'], [29, '300°C 10,000 h']], [], [[29, '20°C']], '등방 탄소성. 150°C를 넘으면 오래 쓸수록 강도가 낮아짐(시간은 그 온도에 둔 시간). 온도별 값은 상온 대표값에 핸드북 그래프의 비율을 곱함', 'ASM(상온 대표값), MIL-HDBK-5J Fig. 3.6.2.2.1, 3.6.2.2.4(온도 비율)'],
+  ['Al₂O₃ (≥ 99.5%)', [[416, '20°C'], [390, '500°C'], [364, '1000°C']], [[0.231, '20°C'], [0.237, '500°C'], [0.244, '1000°C']], [], [[267, '20°C'], [267, '500°C'], [243, '1000°C']], [[380, '굽힘 20°C'], [375, '굽힘 500°C'], [345, '굽힘 1000°C'], [3000, '압축 20°C'], [1600, '압축 500°C']], [[3.5, '20°C'], [3, '500°C'], [2.7, '1000°C']], '취성. 항복하지 않으므로 von Mises가 아니라 최대 주응력으로 판단. 강도는 편차가 큼(20°C Weibull 계수 11)', 'NIST Property Data Summaries (Munro)'],
+  ['Si Wafer', [[130, '[100] 27°C'], [127, '[100] 300°C'], [123, '[100] 600°C'], [170, '[110] 27°C'], [185, '[111] 27°C']], [[0.28, '[100] 27°C'], [0.26, '[111] 27°C']], [], [], [], [[0.75, '{100}면'], [0.71, '{110}면'], [0.62, '{111}면']], '단결정이라 방향마다 다름. 이방성 입력값(27°C): C<sub>11</sub> 166, C<sub>12</sub> 64, C<sub>44</sub> 79.6 GPa(결정축 기준). 300, 600°C 값은 탄성상수의 온도식으로 계산. 강도는 표면과 가장자리의 흠에 크게 좌우되어 대표값을 넣지 않음', 'Ioffe Institute(탄성), arXiv:2206.10243의 Table 2(파괴인성 권장값, 원문은 확인하지 못함)'],
+  ['AlN', [[320, '20°C']], [[0.24, '20°C']], [], [], [[310, '굽힘 20°C']], [[2.8, '20°C']], '취성. 최대 주응력으로 판단. 등급에 따라 다르며(E 310~320 GPa, 굽힘 285~310 MPa) 고온 값은 확인하지 못함', 'Kyocera AN216A, NIST SRD 138(파괴인성, 고온압축 소결품)'],
+  ['O-ring (FFKM)', [], [], [], [[15.7, '파단 23°C']], [], [], '초탄성(고무). E 하나로 풀지 않고 재료시험으로 맞춘 Mooney-Rivlin, Ogden 등의 상수를 씀. 이 상수와 푸아송비는 확인된 자료가 없음. 100% Modulus 5.17 MPa, 파단 연신율 238%, Shore A 70. 등급에 따라 다름(9500은 100% Modulus 9.6 MPa)', 'Kalrez 9100, 9500 제품 자료'],
+  ['AM350', [[200, '20°C'], [195, '100°C'], [189, '200°C'], [180, '300°C'], [170, '400°C']], [[0.32, '20°C']], [[1014, '20°C'], [899, '100°C'], [830, '200°C'], [803, '300°C'], [750, '400°C']], [[1262, '20°C'], [1177, '100°C'], [1128, '200°C'], [1116, '300°C'], [1104, '400°C']], [], [], '등방 탄소성. SCT 850, 두께 4.75 mm 이하 판재. 강도는 대표값이 아니라 <b>설계 최소값</b>이며, 온도별 값은 그래프의 비율(0.5 h)을 곱함', 'MIL-HDBK-5J Table 2.6.1.0(c), Fig. 2.6.1.1.1, 2.6.1.1.4'],
+  ['PEEK', [[4, '23°C']], [[0.38, '23°C']], [[98, '23°C']], [], [[165, '굽힘 23°C'], [85, '굽힘 125°C'], [19, '굽힘 175°C'], [125, '압축 23°C'], [70, '압축 120°C']], [], 'Tg(143°C)를 넘으면 강도와 강성이 급히 낮아짐. 오래 힘을 받으면 크리프를 고려. 고온 탄성계수는 확인하지 못함', 'Victrex 450G, Chen 외 (2016)(푸아송비)'],
+  ['PTFE', [['0.35~0.62', '굽힘 23°C']], [[0.46, '23°C']], [[12.4, '0°C'], [9, '23°C'], [5.5, '70°C'], [3.4, '121°C']], [[31, '파단 23°C']], [], [], '작은 응력에도 시간이 지나면 늘어남(크리프). 탄성계수 하나로 풀지 말고 응력-변형률 곡선이나 크리프 자료를 씀. 온도가 오르면 푸아송비는 0.5에 가까워짐', 'DuPont Teflon PTFE Properties Handbook'],
 ];
 
 // 액체 물성(참고용 대표값). 계산에는 쓰지 않는다. 출처를 확인한 값만 넣는다
@@ -2143,8 +2156,9 @@ function renderReference() {
     return [i ? '' : `<b>${GASES[id].name}</b>`, ['Viscosity', 'Conductivity', 'Molar Cp'][i], `<b class="${GRADE[g]}">${g}</b>`, how, range, err || '–', m === null ? '–' : dev(m), n.length ? cite(...n) : '–'];
   })), 'words src');
   $('#ref-nist').innerHTML = grid(['Gas', 'Temp.', 'Molar Cp (J/mol·K)', 'Viscosity (μPa·s)', 'Conductivity (mW/m·K)', 'Source'], Object.entries(REF).flatMap(([id, a]) => a.map(([T, cp, mu, k, s]) => [GASES[id].name, `${fmt(T - 273.15)}°C`, d(cpMolar(GASES[id], T), cp), d(viscosity(GASES[id], T) * 1e6, mu), d(conductivity(GASES[id], T) * 1e3, k), `${REF_SRC[s][0]} ${cite(REF_SRC[s][1])}`])), 'nist');
-  const pts = a => a.map(([v, c]) => `${v} <small>${c}</small>`).join('<br>');
+  const pts = a => !a.length ? '–' : a.map(([v, c]) => `${v} <small>${c}</small>`).join('<br>');
   $('#ref-solid').innerHTML = grid(['Material', 'Density<br>g/cm³', 'Conductivity<br>W/m·K', 'Specific Heat<br>J/kg·K', 'Thermal Expansion<br>10⁻⁶/K', 'Note', 'Source'], SOLIDS.map(([n, d1, k, c, e, note, src]) => [`<b>${n}</b>`, pts(d1), pts(k), pts(c), pts(e), note, src]), 'words solid');
+  $('#ref-mech').innerHTML = grid(['Material', "Young's Modulus<br>GPa", "Poisson's Ratio<br>–", 'Yield Strength<br>MPa', 'Tensile Strength<br>MPa', 'Flexural, Compressive<br>Strength MPa', 'Fracture Toughness<br>MPa·√m', 'Note', 'Source'], SOLIDS_MECH.map(([n, ...a]) => [`<b>${n}</b>`, ...a.map(v => Array.isArray(v) ? pts(v) : v)]), 'words solid mech');
   $('#ref-liquid').innerHTML = grid(['Liquid', 'Ref. Temp.', 'Density<br>kg/m³', 'Kinematic Viscosity<br>cSt', 'Dynamic Viscosity<br>mPa·s', 'Specific Heat<br>J/kg·K', 'Conductivity<br>W/m·K', 'Pr<br>–', 'Thermal Expansion<br>10⁻³/K', 'Boiling Point<br>°C', 'Pour Point<br>°C', 'Note', 'Source'], LIQUIDS.map(([n, at, d, v, c, k, e, bp, pp, note, src]) => [`<b>${n}</b>`, at, d, v, (d * v * 1e-3).toFixed(2), c, k, (d * v * 1e-6 * c / k).toFixed(0), e ?? '–', bp, pp, note, src]), 'words liquid');
   $('#ref-theory').innerHTML = grid(['Theory', 'Use', 'Valid Range', 'Ref.'], THEORY.map(([a, b, c, n]) => [`<b>${a}</b>`, b, c, n.length ? cite(...n) : '–']), 'words');
   $('#ref-limits').innerHTML = grid(['Number', 'Limit', 'Meaning'], LIMITS, 'words'); $('#ref-consts').innerHTML = grid(['Name', 'Value'], CONSTS, 'words');
@@ -2238,7 +2252,7 @@ function renderHpTable() {
   lineChart($('#ref-hpg'), { title: `Density at ${fmt(ref.xP)} MPa (kg/m³)`, unit: 'kg/m³', xunit: '°C', xlabel: 'Temperature (°C)', zero: true, H: 300, series: SCP_GAS.map(id => ({ name: GASES[id].name, xs, ys: xs.map(c => hpPure[id].at(P, c + K0).rho) })) });
 }
 
-const VERSION = 'v0.41 Draft', UPDATED = '2026-12-31';
+const VERSION = 'v0.42 Draft', UPDATED = '2026-12-31';
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 // 가상 예시값. Fill Example과, 입력이 끝나기 전 그림의 비율에만 쓴다
 const EXAMPLE = {
