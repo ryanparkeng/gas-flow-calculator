@@ -51,7 +51,7 @@ input[type=number] { text-align:right; font-variant-numeric:tabular-nums; } inpu
 .kpis { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px; } .kpis .l { color:var(--sub); font-size:12px; } .kpis .v { font-size:22px; font-weight:600; } .kpis .v small { font-size:13px; font-weight:400; color:var(--sub); }
 table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; font-size:13px; } th, td { padding:7px 9px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; } th { color:var(--sub); font-weight:500; font-size:12px; } th:first-child, td:first-child { text-align:left; } .pa { color:var(--sub); } td.over { color:var(--bad); font-weight:700; } .flow { display:block; font-size:11px; color:var(--sub); } .flow.Turbulent, .flow.Transitional { color:var(--text); font-weight:700; } td small { display:block; color:var(--sub); white-space:normal; min-width:190px; }
 .chk { display:grid; grid-template-columns:62px 1fr; gap:10px; padding:7px 0; border-bottom:1px solid var(--line); } .chk:last-child { border:0; } .tag { font-size:12px; font-weight:600; } .tag i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; }
-.charts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; } .charts > *, .g2 > *, .gp > * { min-width:0; } .g2, .gp { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 32px; } .gp { grid-template-columns:fit-content(68%) minmax(0,1fr); } .chart { position:relative; } .chart svg { width:100%; display:block; } #an-field + .note { margin-bottom:20px; } .g2 h3, .gp h3, .charts h3, .chart h3 { margin-top:0; } #an-tau, #sc-tau { margin-top:24px; }
+.charts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; } .charts > *, .g2 > *, .gp > * { min-width:0; } .g2, .gp { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 32px; } .gp { grid-template-columns:fit-content(68%) minmax(0,1fr); } .gp.wide { grid-template-columns:fit-content(72%) minmax(0,1fr); } .chart { position:relative; } .chart svg { width:100%; display:block; } #an-field + .note { margin-bottom:20px; } .g2 h3, .gp h3, .charts h3, .chart h3 { margin-top:0; } #an-tau, #sc-tau { margin-top:24px; }
 .tip { position:absolute; pointer-events:none; background:var(--surface); border:1px solid var(--line); border-radius:5px; padding:5px 9px; font-size:12px; white-space:nowrap; display:none; z-index:2; } .tip span { color:var(--sub); }
 .legend { display:flex; flex-wrap:wrap; gap:2px 14px; font-size:12px; margin-bottom:6px; } .legend i { display:inline-block; width:14px; height:3px; border-radius:2px; margin-right:5px; vertical-align:middle; }
 .bars { display:grid; grid-template-columns:auto minmax(40px,1fr) auto; gap:7px 10px; align-items:center; font-size:13px; } .bars i { display:block; height:14px; background:var(--c1); border-radius:0 4px 4px 0; } .bars .val { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; } .bars small { display:inline-block; width:52px; color:var(--sub); font-size:12px; }
@@ -63,18 +63,18 @@ table.words td, table.words th { white-space:normal; text-align:left; } table.wo
 .step { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:8px 32px; } .step h2 { margin-bottom:4px; } .step p { margin:0 0 10px; } .step h3 { margin-top:2px; } .step dl { margin:0; font-size:13px; } .step dl div { display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-bottom:1px solid var(--line); } .step dt { color:var(--sub); } .step dd { margin:0; text-align:right; font-variant-numeric:tabular-nums; }
 .eq { font:16px/1.5 Cambria,"Times New Roman",serif; margin:6px 0; overflow-x:auto; padding:2px 0; } .eq sub, .eq sup { font-size:.7em; line-height:0; } .fr { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; line-height:1.35; margin:0 3px; } .fr > span:first-child { border-bottom:1px solid currentColor; padding:0 4px 2px; } .fr > span:last-child { padding:2px 4px 0; } .ov { border-top:1px solid currentColor; }
 .cite { border:0; background:none; padding:0 1px; font-size:12px; font-weight:400; color:var(--accent); } .ctl { display:flex; flex-wrap:wrap; gap:8px 24px; margin-bottom:12px; } .ctl label { display:flex; gap:8px; align-items:center; font-size:13px; } .ctl input { width:84px; } .ctl select { width:auto; }
-.pick { display:flex; gap:7px; align-items:center; } .pick input { width:auto; margin:0; } .pick i { width:14px; height:3px; border-radius:2px; } #ref-gas td { padding:4px; } #ref-gas th { padding:7px 4px; }
+.pick { display:flex; gap:7px; align-items:center; } .pick input { width:auto; margin:0; } .pick i { width:14px; height:3px; border-radius:2px; } #ref-gas td { padding:4px; } #ref-gas th { padding:7px 4px; } #ref-gas td:last-child b { font-size:11px; }
 #ref-list li { margin:0 0 10px; padding:2px 6px; } #ref-list li:focus { outline:2px solid var(--accent); } #ref-list small { display:block; color:var(--sub); font-size:12px; } a { color:var(--accent); }
 svg text { fill:var(--text); font-family:inherit; } svg .s { fill:var(--sub); }
 #errors h2 { color:var(--bad); } ul { margin:0; padding-left:20px; } li { margin:3px 0; }
 @media (min-width:1251px) { .kpis.k8 { grid-template-columns:repeat(4,minmax(0,1fr)); } }
-@media (max-width:1250px) { .charts, .find { grid-template-columns:repeat(2,minmax(0,1fr)); } .gp { grid-template-columns:minmax(0,1fr); } .kpis { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:1250px) { .charts, .find { grid-template-columns:repeat(2,minmax(0,1fr)); } .gp, .gp.wide { grid-template-columns:minmax(0,1fr); } .kpis { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media (max-width:940px) { main { padding:12px; } #gasbox { grid-template-columns:minmax(0,1fr); gap:12px; } .kpis { grid-template-columns:1fr 1fr; } .g2, .step { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:620px) { .gas { grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px 8px; } .gas select, .gt b { grid-column:1/3; } .gas input { grid-column:3; } .gas output { align-self:end; } .gas button { grid-column:4; grid-row:1; justify-self:end; width:32px; } .gh, .gt > span { display:none; } .gt [data-c=sccm] { grid-column:3; } .gas output[data-l]::before { content:attr(data-l); display:block; color:var(--sub); font-size:11px; font-weight:400; } .gas output { text-align:left; } .gt [data-c=M] { grid-column:1; } .wf { margin:0 14px; gap:4px 7px; font-size:11px; } #gases.two .gas > b { grid-column:1/4; } #gases.two .gas > b:empty { display:none; } #gases.two .gas:not(.gt) [data-c=M] { grid-column:1; } #gases.two .gt b { grid-column:1/3; } nav { gap:0; justify-content:space-between; scrollbar-width:none; } nav button { padding:7px 4px; font-size:12.5px; } .kpis, .charts, .find { grid-template-columns:minmax(0,1fr); } }
 @media print { nav, .cbtn, .actions, form details, .gas button, #addGas, #toast { display:none; } section { break-inside:avoid; } }
 #toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); display:flex; gap:12px; align-items:center; width:max-content; max-width:calc(100vw - 32px); padding:10px 14px; background:var(--text); color:var(--surface); border-radius:8px; font-size:13px; z-index:9; } #toast[hidden] { display:none; }
 table.solid td small { display:inline; min-width:0; } table.solid td { vertical-align:top; } table.solid td:nth-child(-n+5) { white-space:nowrap; } table.solid td:nth-child(6) { min-width:200px; } table.solid td:nth-child(7) { min-width:150px; }
-table.liquid td { vertical-align:top; } table.liquid td:nth-child(-n+10) { white-space:nowrap; } table.liquid td:nth-child(11) { min-width:190px; } table.liquid td:nth-child(12) { min-width:140px; }
+table.liquid td { vertical-align:top; } table.liquid td:nth-child(-n+11) { white-space:nowrap; } table.liquid td:nth-child(12) { min-width:190px; } table.liquid td:nth-child(13) { min-width:140px; }
 table.src td { vertical-align:top; } table.src td:nth-child(2), table.src td:nth-child(3), table.src td:nth-child(7) { white-space:nowrap; } table.src td:nth-child(4) { min-width:260px; } table.src td:nth-child(5) { min-width:150px; }
 b.q1::before, b.q2::before, b.q3::before { content:''; display:inline-block; width:8px; height:8px; margin-right:5px; border-radius:50%; background:var(--good); } b.q2::before { background:var(--accent); } b.q3::before { background:var(--warn); }
 #mtorr, #mm { white-space:nowrap; }
@@ -215,8 +215,8 @@ b.q1::before, b.q2::before, b.q3::before { content:''; display:inline-block; wid
       <div><b>Background</b><span role="group" aria-label="Background"><button type="button" data-rt="theory">Theory</button><button type="button" data-rt="verify">Verification</button><button type="button" data-rt="lit">Literature</button></span></div></section>
     <div class="page" data-rp="gas-vac">
     <section><h2>Gas Properties, Vacuum <small>Front Side Process, Back Side Deposition</small></h2><div class="ctl"><label>Temperature <input type="number" id="ref-T" min="0" max="1000" step="10"> °C</label><label>Pressure <input type="number" id="ref-P" min="0.1" max="800000" step="any"> mTorr</label><label>Graph <select id="ref-prop"><option value="mu">Viscosity</option><option value="k">Thermal Conductivity</option><option value="cp">Molar Cp</option></select></label></div>
-      <div class="gp"><div id="ref-gas"></div><div id="ref-chart" class="chart"></div></div>
-      <p class="note">표에서 고른 가스를 4개까지 그래프로 그립니다. σ와 ε/k는 점도를 기준값에 맞춘 상수라 문헌의 분자 상수와 다를 수 있습니다. 압력은 Density와 Mean Free Path에만 영향을 줍니다. 진공에서 점도와 열전도도는 압력과 무관하지만, Mean Free Path가 틈의 1%를 넘으면 벽면 미끄럼과 온도 점프 때문에 실제로 전달되는 양은 줄어듭니다.</p>
+      <div class="gp wide"><div id="ref-gas"></div><div id="ref-chart" class="chart"></div></div>
+      <p class="note">표에서 고른 가스를 4개까지 그래프로 그립니다. Check의 <b class="q2">~까지</b>는 고른 온도가 물성 자료의 최고 온도를 넘었다는 뜻이며, 그 위는 이론식으로 계산합니다. σ와 ε/k는 점도를 기준값에 맞춘 상수라 문헌의 분자 상수와 다를 수 있습니다. 압력은 Density와 Mean Free Path에만 영향을 줍니다. 진공에서 점도와 열전도도는 압력과 무관하지만, Mean Free Path가 틈의 1%를 넘으면 벽면 미끄럼과 온도 점프 때문에 실제로 전달되는 양은 줄어듭니다.</p>
       <details><summary>Property Sources</summary><div id="ref-src"></div><p class="note"><b class="q1">기준식</b> 여러 측정값으로 만든 표준 식, <b class="q1">실측</b> 측정값에 직접 맞춤, <b class="q2">평가값</b> 측정과 이론을 함께 검토한 표, <b class="q2">계산값</b> 이론 계산, <b class="q3">추정</b> 측정값이 없어 비슷한 물질의 규칙으로 구함. Data Error는 자료가 밝힌 오차(추정은 이 계산기에서 본 오차), Max. Deviation은 아래 기준값과 이 계산기의 최대 차이입니다.</p></details>
       <details><summary>Reference Data Comparison</summary><div id="ref-nist"></div><p class="note">계산값 / 기준값. 저압 값이며 자료마다 있는 물성만 비교합니다.</p></details></section>
     </div>
@@ -228,7 +228,7 @@ b.q1::before, b.q2::before, b.q3::before { content:''; display:inline-block; wid
       <details><summary>Property Sources</summary><div id="ref-hps"></div><p class="note">Error는 비교한 자료와의 최대 차이입니다. 판단값은 비교할 자료가 부족해 이 계산기에서 어림한 크기입니다.</p></details></section>
     </div>
     <div class="page" data-rp="liquid">
-    <section><h2>Liquid Properties</h2><div id="ref-liquid"></div><p class="note">25°C 대표값이며 이 계산기의 계산에는 쓰지 않습니다. Dynamic Viscosity와 Pr은 표의 값으로 계산했습니다. 점도는 온도에 따라 크게 달라지므로 설계에는 공급사 자료를 쓰세요.</p></section>
+    <section><h2>Liquid Properties</h2><div id="ref-liquid"></div><p class="note">Ref. Temp.에서의 대표값이며 이 계산기의 계산에는 쓰지 않습니다. Dynamic Viscosity와 Pr은 표의 값으로 계산했습니다. 점도는 온도에 따라 크게 달라지므로 설계에는 공급사 자료를 쓰세요.</p></section>
     </div>
     <div class="page" data-rp="solid">
     <section><h2>Solid Properties</h2><div id="ref-solid"></div><p class="note">참고용 대표값이며 이 계산기의 계산에는 쓰지 않습니다. 등급, 순도, 열처리에 따라 다르므로 설계에는 공급사 자료를 쓰세요.</p></section>
@@ -262,6 +262,7 @@ const WEB = false;
 // M: 분자량[g/mol], sigma: LJ 충돌직경[Å], eps: LJ ε/k[K], dip: 쌍극자모멘트[Debye] (점도를 기준값에 맞춘 상수라 문헌의 분자 상수와 다를 수 있다)
 // cp: NASA7 다항식 계수(Cp/R) [저온(<1000K) 5개], [고온 5개]
 // kf: 열전도도 보정계수 [[T(K), 값], ...]. 기준값 ÷ 수정 Eucken 값. 사이는 직선으로 잇고 범위 밖은 끝값으로 고정한다
+// hi: 자료가 뒷받침하는 최고 온도[°C] [점도, 열전도도]. null이나 빈 항목은 600°C까지 자료가 있거나 추정값(est)이라 따로 알리는 것
 // est: 추정 물성. 'k' = 열전도도만, 1 = 점도와 열전도도(측정된 임계값 사용), 2 = 임계값과 Cp도 분자 구조에서 추정
 const GASES = {
   N2: { name: 'N₂', M: 28.014, sigma: 3.599, eps: 107.8, dip: 0, kf: [[300, 0.969], [600, 0.981], [873, 0.997]], cp: [[3.298677, 0.0014082404, -0.000003963222, 5.641515e-9, -2.444854e-12], [2.92664, 0.0014879768, -5.68476e-7, 1.0097038e-10, -6.753351e-15]] },
@@ -269,22 +270,22 @@ const GASES = {
   He: { name: 'He', M: 4.0026, sigma: 2.125, eps: 99.2, dip: 0, cp: [[2.5, 0, 0, 0, 0], [2.5, 0, 0, 0, 0]] },
   H2: { name: 'H₂', M: 2.016, sigma: 2.669, eps: 100.4, dip: 0, kf: [[300, 1.015], [600, 1.01], [873, 1.03]], cp: [[2.34433112, 0.00798052075, -0.000019478151, 2.01572094e-8, -7.37611761e-12], [3.3372792, -0.0000494024731, 4.99456778e-7, -1.79566394e-10, 2.00255376e-14]] },
   O2: { name: 'O₂', M: 31.998, sigma: 3.458, eps: 107.4, dip: 0, kf: [[300, 0.964], [600, 0.969], [873, 0.96]], cp: [[3.78245636, -0.00299673416, 0.00000984730201, -9.68129509e-9, 3.24372837e-12], [3.28253784, 0.00148308754, -7.57966669e-7, 2.09470555e-10, -2.16717794e-14]] },
-  NH3: { name: 'NH₃', M: 17.031, sigma: 2.92, eps: 481, dip: 1.47, kf: [[300, 0.82], [400, 0.834], [500, 0.849], [600, 0.867], [700, 0.89]], cp: [[4.2860274, -0.004660523, 0.000021718513, -2.2808887e-8, 8.2638046e-12], [2.6344521, 0.005666256, -0.0000017278676, 2.3867161e-10, -1.2578786e-14]] },
+  NH3: { name: 'NH₃', M: 17.031, sigma: 2.92, eps: 481, dip: 1.47, hi: [427, 427], kf: [[300, 0.82], [400, 0.834], [500, 0.849], [600, 0.867], [700, 0.89]], cp: [[4.2860274, -0.004660523, 0.000021718513, -2.2808887e-8, 8.2638046e-12], [2.6344521, 0.005666256, -0.0000017278676, 2.3867161e-10, -1.2578786e-14]] },
   N2O: { name: 'N₂O', M: 44.013, sigma: 3.667, eps: 282, dip: 0, kf: [[300, 0.928], [400, 0.947], [500, 0.959], [600, 0.97], [873, 1.003]], cp: [[2.2571502, 0.011304728, -0.000013671319, 9.6819806e-9, -2.9307182e-12], [4.8230729, 0.0026270251, -9.5850874e-7, 1.6000712e-10, -9.7752303e-15]] },
-  SiH4: { name: 'SiH₄', M: 32.117, sigma: 4.084, eps: 207.6, dip: 0, kf: [[301, 1.03], [543, 0.941]], cp: [[1.5922639, 0.012841093, -0.0000019456278, -4.3106372e-9, 1.987488e-12], [4.2092038, 0.0090822628, -0.0000037905396, 7.1369888e-10, -5.0046286e-14]] },
+  SiH4: { name: 'SiH₄', M: 32.117, sigma: 4.084, eps: 207.6, dip: 0, hi: [100, 270], kf: [[301, 1.03], [543, 0.941]], cp: [[1.5922639, 0.012841093, -0.0000019456278, -4.3106372e-9, 1.987488e-12], [4.2092038, 0.0090822628, -0.0000037905396, 7.1369888e-10, -5.0046286e-14]] },
   HF: { name: 'HF', M: 20.006, sigma: 2.49, eps: 286, dip: 1.746, kf: [[300, 0.739], [400, 0.753], [600, 0.797], [873, 0.859]], cp: [[3.4379986, 0.00053571598, -0.0000015229655, 1.7564491e-9, -5.786994e-13], [2.991911, 0.00071489475, -6.8630973e-8, -1.161713e-11, 1.9412375e-15]] },
   HCl: { name: 'HCl', M: 36.458, sigma: 3.339, eps: 344.7, dip: 0, kf: [[300, 0.886], [400, 0.873], [500, 0.857], [600, 0.842], [873, 0.904]], cp: [[3.5248171, 0.000029984862, -8.6221891e-7, 2.0979721e-9, -9.8658191e-13], [2.7665884, 0.0014381883, -4.6993e-7, 7.3499408e-11, -4.3731106e-15]] },
   Cl2: { name: 'Cl₂', M: 70.906, sigma: 4.217, eps: 316, dip: 0, cp: [[2.73638114, 0.007835257, -0.0000145104963, 1.25730834e-8, -4.13247145e-12], [4.74727508, -0.00048858171, 2.68444871e-7, -2.43476083e-11, -1.03683148e-15]] },
   CF4: { name: 'CF₄', M: 88.004, sigma: 4.662, eps: 134, dip: 0, kf: [[300, 0.952], [400, 0.966], [500, 0.982], [600, 1.004], [873, 1.012]], cp: [[1.05143992, 0.0278246468, -0.000024652526, 6.74548304e-9, 9.18909316e-13], [9.47215359, 0.00359525216, -0.00000140378502, 2.39188188e-10, -1.48558906e-14]] },
   SF6: { name: 'SF₆', M: 146.06, sigma: 5.128, eps: 222.1, dip: 0, kf: [[300, 0.936], [400, 0.948], [500, 0.956], [600, 0.964], [873, 0.975]], cp: [[-3.8388088, 0.083221721, -0.00013181689, 9.9636154e-8, -2.9248767e-11], [15.16295, 0.0043842318, -0.0000019486337, 3.8247196e-10, -2.760505e-14]] },
-  SiF4: { name: 'SiF₄', M: 104.079, sigma: 4.905, eps: 171.9, dip: 0, kf: [[300, 0.952]], cp: [[2.1893068, 0.033702007, -0.000046723179, 3.1584638e-8, -8.4506114e-12], [10.478473, 0.0028586756, -0.0000012646314, 2.4746863e-10, -1.7824296e-14]] },
+  SiF4: { name: 'SiF₄', M: 104.079, sigma: 4.905, eps: 171.9, dip: 0, hi: [null, 351], kf: [[300, 0.952]], cp: [[2.1893068, 0.033702007, -0.000046723179, 3.1584638e-8, -8.4506114e-12], [10.478473, 0.0028586756, -0.0000012646314, 2.4746863e-10, -1.7824296e-14]] },
   CO2: { name: 'CO₂', M: 44.0095, sigma: 3.751, eps: 251.2, dip: 0, kf: [[300, 0.931], [400, 0.95], [600, 0.979], [873, 1.001]], cp: [[2.3567735, 0.0089845968, -0.0000071235627, 2.4591902e-9, -1.4369955e-13], [4.6365949, 0.0027413199, -9.9582853e-7, 1.6037301e-10, -9.1610347e-15]] },
-  CH2F2: { name: 'CH₂F₂', M: 52.023, sigma: 4.098, eps: 289.65, dip: 0, kf: [[300, 0.856], [360, 0.889], [420, 0.955]], cp: [[1.9264078, 0.010529097, 0.0000034659915, -9.6855999e-9, 3.8165322e-12], [5.2983112, 0.0067568012, -0.0000023401553, 3.5722381e-10, -1.9789986e-14]] },
+  CH2F2: { name: 'CH₂F₂', M: 52.023, sigma: 4.098, eps: 289.65, dip: 0, hi: [147, 147], kf: [[300, 0.856], [360, 0.889], [420, 0.955]], cp: [[1.9264078, 0.010529097, 0.0000034659915, -9.6855999e-9, 3.8165322e-12], [5.2983112, 0.0067568012, -0.0000023401553, 3.5722381e-10, -1.9789986e-14]] },
   C2H2: { name: 'C₂H₂', M: 26.038, sigma: 4.1, eps: 209, dip: 0, kf: [[300, 0.857], [400, 0.912], [500, 0.952], [600, 0.974], [873, 0.977]], cp: [[0.80868109, 0.023361563, -0.000035517181, 2.8015244e-8, -8.5007297e-12], [4.658785, 0.0048839655, -0.0000016082877, 2.4697423e-10, -1.3860568e-14]] },
-  C3H6: { name: 'C₃H₆ (Propylene)', M: 42.08, sigma: 4.678, eps: 298.9, dip: 0, kf: [[300, 0.961], [480, 0.985], [570, 0.99]], cp: [[3.8346452, 0.003290784, 0.000050522818, -6.6625142e-8, 2.6370759e-11], [6.038705, 0.01629639, -0.0000058213062, 9.3593648e-10, -5.586029e-14]] },
-  C6H12: { name: 'C₆H₁₂ (1-Hexene)', M: 84.159, sigma: 6.2, eps: 318, dip: 0, kf: [[300, 0.896], [400, 0.952], [500, 0.995], [600, 1.031], [700, 1.063], [873, 1.11]], cp: [[-0.22894346, 0.057970768, -0.0000101037, -2.4693834e-8, 1.3439498e-11], [-1.2653162, 0.069385519, -0.000043774451, 1.3742126e-8, -1.7412401e-12]] },
-  cC6H12: { name: 'C₆H₁₂ (Cyclohexane)', M: 84.159, sigma: 6.346, eps: 270, dip: 0, kf: [[300, 0.92], [400, 0.979], [500, 1.029], [600, 1.07], [700, 1.105]], cp: [[-1.960181, 0.03873033, 0.0000629544, -1.026078e-7, 4.109326e-11], [-10.44103, 0.09522962, -0.00006712154, 2.398029e-8, -3.497071e-12]] },
-  NF3: { name: 'NF₃', M: 71.002, sigma: 4.275, eps: 175, dip: 0, est: 'k', kf: [[300, 1.057], [370, 1.054], [500, 1.05], [600, 1.053], [700, 1.079]], cp: [[0.34741287, 0.030750479, -0.000042586086, 2.8843209e-8, -7.7034655e-12], [7.8419964, 0.0026927592, -0.0000010801306, 2.1221256e-10, -1.5288124e-14]] },
+  C3H6: { name: 'C₃H₆ (Propylene)', M: 42.08, sigma: 4.678, eps: 298.9, dip: 0, hi: [297, 297], kf: [[300, 0.961], [480, 0.985], [570, 0.99]], cp: [[3.8346452, 0.003290784, 0.000050522818, -6.6625142e-8, 2.6370759e-11], [6.038705, 0.01629639, -0.0000058213062, 9.3593648e-10, -5.586029e-14]] },
+  C6H12: { name: 'C₆H₁₂ (1-Hexene)', M: 84.159, sigma: 6.2, eps: 318, dip: 0, hi: [307, null], kf: [[300, 0.896], [400, 0.952], [500, 0.995], [600, 1.031], [700, 1.063], [873, 1.11]], cp: [[-0.22894346, 0.057970768, -0.0000101037, -2.4693834e-8, 1.3439498e-11], [-1.2653162, 0.069385519, -0.000043774451, 1.3742126e-8, -1.7412401e-12]] },
+  cC6H12: { name: 'C₆H₁₂ (Cyclohexane)', M: 84.159, sigma: 6.346, eps: 270, dip: 0, hi: [427, 427], kf: [[300, 0.92], [400, 0.979], [500, 1.029], [600, 1.07], [700, 1.105]], cp: [[-1.960181, 0.03873033, 0.0000629544, -1.026078e-7, 4.109326e-11], [-10.44103, 0.09522962, -0.00006712154, 2.398029e-8, -3.497071e-12]] },
+  NF3: { name: 'NF₃', M: 71.002, sigma: 4.275, eps: 175, dip: 0, hi: [97, 427], est: 'k', kf: [[300, 1.057], [370, 1.054], [500, 1.05], [600, 1.053], [700, 1.079]], cp: [[0.34741287, 0.030750479, -0.000042586086, 2.8843209e-8, -7.7034655e-12], [7.8419964, 0.0026927592, -0.0000010801306, 2.1221256e-10, -1.5288124e-14]] },
   '4MS': { name: '4MS', M: 88.225, sigma: 5.909, eps: 409.5, dip: 0, est: 'k', cp: [[4.9461863, 0.041142974, -2.9323374e-7, -2.2900369e-8, 1.0956677e-11], [11.563702, 0.032811206, -0.000012637089, 2.2686851e-9, -1.5426948e-13]] },
   TEOS: { name: 'TEOS', M: 208.329, sigma: 7.73, eps: 470.3, dip: 0, est: 1, cp: [[16.77666, 0.05644162, 0.00002693643, -4.353911e-8, 1.095668e-11], [25.20518, 0.05931393, -0.00001694684, 0, 0]] },
   OMCTS: { name: 'OMCTS', M: 296.616, sigma: 7.98, eps: 465.7, dip: 0, est: 1, cp: [[37.94223, -0.06478418, 0.000461542, -5.651186e-7, 2.185323e-10], [4.097028, 0.186662, -0.000155826, 6.280513e-8, -9.992714e-12]] },
@@ -361,7 +362,7 @@ const PROP_SRC = {
     ['계산값', 'NASA 다항식(분자 진동수로 계산한 이상기체 값)', '전 온도', '', [8, 13]],
   ],
   HF: [
-    ['계산값', 'NASA의 분자 상수(점도 측정값에서 구함). 쌍극자모멘트는 극성 계수 δ = 2.5가 되는 값(실제 1.83 D)', '27~600°C', '', [24]],
+    ['계산값', 'NASA의 분자 상수(점도 측정값에서 구함). 쌍극자모멘트 1.746 D는 극성 계수 δ가 식의 한계 2.5가 되는 계산용 값(실제 1.83 D). 1.83을 넣으면 σ, ε/k를 다시 맞춰도 최대 7% 어긋남', '27~600°C', '', [24]],
     ['계산값', 'NASA 계산값에 맞춰 보정(회전 에너지 교환 반영)', '27~600°C', '', [24]],
     ['계산값', 'NASA 다항식(분자 진동수로 계산한 이상기체 값)', '전 온도', '', [8, 13]],
   ],
@@ -372,7 +373,7 @@ const PROP_SRC = {
   ],
   Cl2: [
     ['평가값', 'NIST 반도체 가스 DB(Kaye & Laby, Matheson 자료)와 대조', '27~577°C', '', [17]],
-    ['계산값', '수정 Eucken 식. NASA 계산값과 일치. NIST DB의 열전도도는 Pr이 0.33이 되어 물리적으로 맞지 않으므로 쓰지 않음', '27~600°C', 'NIST가 본 오차 10%', [24, 16]],
+    ['계산값', '수정 Eucken 식. NASA 계산값과 일치. NIST DB의 열전도도는 Pr이 0.33이 되어 물리적으로 맞지 않으므로 쓰지 않음. 발표된 실측은 1958년 한 건', '27~600°C', 'NIST가 본 오차 10%', [24, 16]],
     ['계산값', 'NASA 다항식(분자 진동수로 계산한 이상기체 값)', '전 온도', '', [8, 13]],
   ],
   CF4: [
@@ -386,7 +387,7 @@ const PROP_SRC = {
     ['계산값', 'NASA 다항식(분자 진동수로 계산한 이상기체 값)', '전 온도', '', [8, 13]],
   ],
   SiF4: [
-    ['평가값', '실측 46점을 평가한 Zarkova & Hohm 표와 Lamar 대학 측정값의 중간에 맞춤', '18~334°C 실측, 597°C까지 계산', '두 자료의 차이 최대 7%', [22, 28]],
+    ['평가값', '실측 46점을 평가한 Zarkova & Hohm 표와 Lamar 대학 측정값의 중간에 맞춤. NIST의 2008년 음향식 측정은 둘보다 높아 어느 한쪽에 맞추지 않음', '18~334°C 실측, 597°C까지 계산', '두 자료의 차이 최대 7%. 2008년 측정은 이 값보다 약 10% 높고 흩어짐이 큼', [22, 28, 51]],
     ['실측', 'Lamar 대학의 열선법 측정값에 맞춰 보정', '29~351°C, 위쪽은 보정값 고정', '측정 재현성 4%', [23, 28]],
     ['계산값', 'NASA 다항식(분자 진동수로 계산한 이상기체 값)', '전 온도', '', [8, 13]],
   ],
@@ -427,7 +428,7 @@ const PROP_SRC = {
   ],
   '4MS': [
     ['평가값', '실측과 분자 퍼텐셜을 함께 평가한 Zarkova & Hohm 표에 σ, ε/k를 맞춤', '−10~140°C 실측, 597°C까지 계산', '', [22]],
-    ['추정', '수정 Eucken 식. 같은 식이 1-Hexene, Cyclohexane의 기준값과 11% 이내로 일치', '–', '약 ±15%', [11]],
+    ['추정', '수정 Eucken 식. 구조가 같은 Neopentane(Si 대신 C)은 실측에 맞춘 NIST 식과 2% 이내, 1-Hexene과 Cyclohexane은 11% 이내로 일치', '–', '약 ±15%', [11, 16]],
     ['계산값', 'NASA 다항식(분자 진동수로 계산한 이상기체 값)', '전 온도', '', [8, 13]],
   ],
   TEOS: [
@@ -458,7 +459,7 @@ if (typeof module !== 'undefined') module.exports = { GASES, REF, REF_SRC, PROP_
 const SOLIDS = [
   ['A6061-T6', [[2.7, '20°C']], [[167, '20°C']], [[896, '100°C']], [[23.6, '20~100°C']], '용융 582~652°C', 'Protolabs 6061-T651/T6 자료'],
   ['Al₂O₃ (≥ 99.5%)', [[3.98, '20°C']], [[33, '20°C'], [11.4, '500°C'], [7.2, '1000°C']], [[755, '20°C'], [1165, '500°C'], [1255, '1000°C']], [[4.6, '20°C'], [7.1, '0~500°C'], [8.1, '0~1000°C']], '소결 알루미나. 융점 2050°C', 'NIST Property Data Summaries (Munro)'],
-  ['Si Wafer', [[2.329, '25°C']], [[151, '25°C'], [89, '167°C'], [51, '400°C']], [[700, '25°C']], [[2.6, '25°C']], '융점 1412°C. 열전도도는 150 (T/300)<sup>−4/3</sup>, T는 K', 'Ioffe Institute, Electronics Cooling (1998)'],
+  ['Si Wafer', [[2.329, '25°C']], [[149, '25°C'], [81.4, '200°C'], [53.6, '400°C'], [37.4, '600°C']], [[700, '25°C']], [[2.6, '25°C']], '융점 1412°C. 열전도도는 고순도 권장값(오차 ±5%)이며, 도핑이 많으면 약 20% 낮음. 어림식 150 (T/300)<sup>−4/3</sup>(T는 K)은 0~727°C에서 권장값과 5% 이내', 'Ho, Powell, Liley (1972), Ioffe Institute, Electronics Cooling (1998)'],
   ['AlN', [[3.3, '20°C']], [[170, '20°C']], [[740, '20°C']], [[5, '~800°C']], '히터용 소결품. 등급에 따라 90~180 W/m·K이고 온도가 오르면 낮아짐', 'MARUWA AlN 부품 자료'],
   ['O-ring (FFKM)', [[1.95, '1.9~2.0']], [[0.19, '50°C'], [0.17, '200°C'], [0.16, '300°C']], [[945, '50°C'], [1053, '150°C']], [[320, '25~250°C']], '최고 사용 온도는 등급에 따라 약 218~327°C', 'ERIKS Kalrez 자료'],
   ['AM350', [[7.81, '20°C']], [[14.5, '38°C'], [15.4, '93°C'], [16.2, '149°C']], [[460, '0~100°C']], [[11.3, '20~100°C'], [12.2, '20~300°C']], 'SCT 850 열처리 기준. 열처리에 따라 달라짐', 'High Temp Metals, Suppliers Online'],
@@ -466,12 +467,13 @@ const SOLIDS = [
   ['PTFE', [[2.15, '23°C']], [[0.27, '27°C']], [[1030, '27°C']], [[100, '23~60°C']], '최고 연속 사용 온도 260°C', 'NIST Cryogenics(열전도도, 비열), Teflon 자료'],
 ];
 
-// 액체 물성(참고용 대표값, 25°C). 계산에는 쓰지 않는다. 출처를 확인한 값만 넣는다
-// [제품, 밀도 kg/m³, 동점도 cSt, 비열 J/kg·K, 열전도도 W/m·K, 열팽창 10⁻³/K, 비등점 °C, 유동점 °C, 비고, 출처]
+// 액체 물성(참고용 대표값). 계산에는 쓰지 않는다. 출처를 확인한 값만 넣는다
+// ref: 값의 기준 온도
+// [제품, 기준 온도, 밀도 kg/m³, 동점도 cSt, 비열 J/kg·K, 열전도도 W/m·K, 열팽창 10⁻³/K, 비등점 °C, 유동점 °C, 비고, 출처]
 const LIQUIDS = [
-  ['Galden HT170', 1770, 1.8, 971, 0.065, 1.1, '170', '−97', 'PFPE. 권장 사용 온도 −30~160°C', 'Solvay Galden PFPE 자료'],
-  ['FL-300', 1790, 1.32, 974, 0.083, null, '108~114', '−65', 'FC-3283 대체품. 공정 사용 예 −20~70°C. 밀도, 비열, 열전도도의 기준 온도는 자료에 없음', 'CJ Tech FL300 자료(2026-09)'],
-  ['Fluorinert FC-40', 1870, 2.2, 1046, 0.066, 1.2, '155', '−57', '열전도도는 3M 추정값', '3M Fluorinert 카탈로그'],
+  ['Galden HT170', '25°C', 1770, 1.8, 971, 0.065, 1.1, '170', '−97', 'PFPE. 권장 사용 온도 −30~160°C', 'Solvay Galden PFPE 자료'],
+  ['FL-300', '<b class="q3">자료에 없음</b>', 1790, 1.32, 974, 0.083, null, '108~114', '−65', 'FC-3283 대체품. 공정 사용 예 −20~70°C. 기준 온도를 모르므로 다른 제품과 바로 비교하지 말 것', 'CJ Tech FL300 자료(2026-09)'],
+  ['Fluorinert FC-40', '25°C', 1870, 2.2, 1046, 0.066, 1.2, '155', '−57', '열전도도는 3M 추정값', '3M Fluorinert 카탈로그'],
 ];
 if (typeof module !== 'undefined') module.exports = { LIQUIDS };
 
@@ -498,6 +500,7 @@ function conductivity(g, T) { // 수정 Eucken × 보정계수
   const f = cv / R < 1.51 ? 2.5 : 1.32 + 1.77 * R / cv;
   return kFactor(g.kf, T) * f * mu * cv / (g.M * 1e-3);
 }
+const beyond = (g, c) => (g.hi ?? []).map((h, i) => h !== null && c > h + 0.5 ? `${['점도', '열전도도'][i]} ${h}°C` : '').filter(Boolean); // c[°C]에서 자료 범위를 넘는 물성
 function mixture(mix, T) { // mix: [{g, x}], Wilke 혼합식
   let M = 0, cpm = 0, mu = 0, k = 0;
   const mus = mix.map(m => viscosity(m.g, T)), ks = mix.map(m => conductivity(m.g, T));
@@ -1096,14 +1099,16 @@ function solve(inp, db) {
   }
   const used = [...inp.gases.filter((g, i) => rows[i].x).map(g => g.id), ...(front?.m ? [inp.pgId] : []), ...(front?.mp ? [inp.puId] : [])];
   const est = f => [...new Set(used.filter(id => f(db[id].est)).map(id => db[id].name))].join(', '), eAll = est(e => e && e !== 'k'), eK = est(e => e === 'k');
-  if (eAll || eK) chk('info', 'Estimated Gas Properties', [eAll && `${eAll}의 점도와 열전도도는 측정값이 아니라 추정값입니다. 오차는 점도 약 10~15%, 열전도도 약 25%로 봅니다.`, eK && `${eK}의 열전도도는 추정값입니다. 오차는 약 15%로 봅니다.`, '근거는 Reference의 Gas > Vacuum > Property Sources에 있습니다.'].filter(Boolean).join(' '));
+  const e1 = est(e => e === 1), e2 = est(e => e === 2), hot = Math.max(Tw, Tlid, bsd ? inp.Tpp + K0 : 0, ...st.map(s => s.T)) - K0, over = [...new Set(used)].map(id => [db[id].name, beyond(db[id], hot)]).filter(q => q[1].length);
+  if (over.length) chk('info', 'Beyond Property Data', `가스가 닿는 가장 뜨거운 면이 ${f(hot)}°C로 물성 자료의 온도 범위를 넘습니다: ${over.map(([n, a]) => `${n}(${a.join(', ')}까지)`).join(', ')}. 그 위는 이론식으로 계산하며 열전도도 보정값은 고정합니다.`);
+  if (eAll || eK) chk('info', 'Estimated Gas Properties', [e1 && `${e1}의 점도와 열전도도는 추정값입니다. 오차는 점도 약 10%, 열전도도 약 25%로 봅니다.`, e2 && `${e2}는 임계값까지 분자 구조에서 추정했습니다. 오차는 점도 약 15%, 열전도도 약 25%, Cp 약 6%로 보며, 예비 검토에만 쓰세요.`, eK && `${eK}의 열전도도는 추정값입니다. 오차는 약 15%로 봅니다.`, '근거는 Reference의 Gas > Vacuum > Property Sources에 있습니다.'].filter(Boolean).join(' '));
   for (const q of paths) {
     if (q.kpi.Ra > 1708) chk('warn', 'Natural Convection' + on(q), `${q.gapName} Ra = ${f(q.kpi.Ra)}. 1708을 넘어 자연대류가 생길 수 있으며 이 계산에는 반영되지 않습니다.`);
     if (Rw > q.trace.Rs) chk('warn', `${sideName(q.inp)}Showerhead smaller than Wafer`, 'Wafer 바깥쪽에는 마주 보는 홀이 없어 가장자리 분포가 달라질 수 있습니다.');
   }
   return { ...low, errors: [], chamber: chamberOf(inp), front, stations: st, checks, sccm, recipe: rows, trace: { ...trace, ex, Tch }, kpi };
 }
-if (typeof module !== 'undefined') module.exports = { SCP_GAS, recipeKg, hasIn2, turned, CHAMBERS, chamberOf, WAFER_T, WAFER_W, usesField, friction, slitNu, diffusivity, R, TORR, MIL, SCCM, FIELDS, recipe, viscosity, conductivity, cpMolar, mixture, rhoOf, mfp, tubeFlow, rarefaction, upstreamPressure, slitUp, peakFactor, elementFlux, holeShape, HOLES, solveNetwork, solveGap, solve, validate, blanks, isOn, plateName, sideName, fieldName, upper, PLATES, WAFER_D };
+if (typeof module !== 'undefined') module.exports = { SCP_GAS, recipeKg, hasIn2, turned, CHAMBERS, chamberOf, WAFER_T, WAFER_W, usesField, friction, slitNu, diffusivity, R, TORR, MIL, SCCM, FIELDS, recipe, viscosity, conductivity, beyond, cpMolar, mixture, rhoOf, mfp, tubeFlow, rarefaction, upstreamPressure, slitUp, peakFactor, elementFlux, holeShape, HOLES, solveNetwork, solveGap, solve, validate, blanks, isOn, plateName, sideName, fieldName, upper, PLATES, WAFER_D };
 
 // CO₂ 물성: 상태식 Span & Wagner (1996), 점도 Fenghour 등 (1998), 열전도도 Huber 등 (2016). 단위 SI, 유효 범위 0~400°C, 40 MPa 이하
 const CO2 = { M: 0.0440098, R: 8.31451, Tc: 304.1282, Pc: 7.3773e6, rc: 467.6 };
@@ -1179,14 +1184,14 @@ if (typeof module !== 'undefined') module.exports = { CO2, co2At, co2Rho, co2P, 
 
 // 고압 유체 물성(SCP용): CO₂, O₂, TEOS, HF와 그 혼합. 0~400°C, 20 MPa 이하. 단위 SI, 기준 문헌은 pages.js의 REFS
 if (typeof require !== 'undefined' && typeof cpMolar === 'undefined') Object.assign(globalThis, require('./gases.js'), require('./physics.js'), require('./co2.js'));
-// Tc, Pc, w: 임계점과 이심인자, rc: 임계 밀도, c: 부피 이동(실제 몰부피 = 식의 값 + c), rv: 점도 식에 쓰는 임계 밀도(실측 액체 점도에 맞춤), est: 추정값
+// Tc, Pc, w: 임계점과 이심인자, rc: 임계 밀도, c: 부피 이동(실제 몰부피 = 식의 값 + c), ct: 1°C마다 c의 변화(20°C 기준), rv: 점도 식에 쓰는 임계 밀도(실측 액체 점도에 맞춤), est: 추정값
 const HP = {
   CO2: { Tc: CO2.Tc, Pc: CO2.Pc, w: 0.22394, rc: CO2.rc }, O2: { Tc: 154.581, Pc: 5.043e6, w: 0.0222, rc: 436.144 },
-  TEOS: { Tc: 592.2, Pc: 2.0447e6, w: 0.6248, rc: 310.1, rv: 303.278, fk: 2.788, c: 1.5174e-5, est: 1 },
+  TEOS: { Tc: 592.2, Pc: 2.0447e6, w: 0.6248, rc: 310.1, rv: 303.278, fk: 2.788, c: 1.5174e-5, ct: 0.21, est: 1 }, // ct는 b/Tc의 배수로 적고 아래에서 바꾼다. 0.21은 기준식이 있는 D4, MDM, Dodecane의 밀도에 맞춘 평균
   HF: { Tc: 461, Pc: 6.48e6, w: 0.372, rc: 290, rv: 357.338, c: -0.820733e-5, zk: 0.27, est: 1, as: { T: 82.29514, b: 2.285478e-5, m: 0.04148027, H2: -10573.19, k2: -5.276762, H8: -212807.8, k8: -17.65718 } }, // as: 회합 모델의 매개변수
 };
 const HP_KIJ = { 'CO2-O2': 0.114 }, RT2 = Math.SQRT2, P00 = 1e5;
-for (const k in HP) { const f = HP[k], g = GASES[k]; Object.assign(f, { id: k, name: g.name, g, M: k === 'CO2' ? CO2.M : g.M / 1e3 }); f.Vc = f.M / f.rc; f.Zc = f.Pc * f.Vc / (R * f.Tc); f.b = f.as ? f.as.b : 0.0778 * R * f.Tc / f.Pc; f.a0 = 0.45724 / 0.0778 * R * (f.as ? f.as.T : f.Tc) * f.b; f.m = f.as ? f.as.m : 0.37464 + 1.54226 * f.w - 0.26992 * f.w ** 2; }
+for (const k in HP) { const f = HP[k], g = GASES[k]; Object.assign(f, { id: k, name: g.name, g, M: k === 'CO2' ? CO2.M : g.M / 1e3 }); f.Vc = f.M / f.rc; f.Zc = f.Pc * f.Vc / (R * f.Tc); f.b = f.as ? f.as.b : 0.0778 * R * f.Tc / f.Pc; f.a0 = 0.45724 / 0.0778 * R * (f.as ? f.as.T : f.Tc) * f.b; f.m = f.as ? f.as.m : 0.37464 + 1.54226 * f.w - 0.26992 * f.w ** 2; f.ct = (f.ct ?? 0) * f.b / f.Tc; }
 const hpA = (f, T) => f.a0 * (1 + f.m * (1 - Math.sqrt(T / (f.as ? f.as.T : f.Tc)))) ** 2;
 
 // ---------- O₂ 기준식: 상태식 Schmidt-Wagner, 점도와 열전도도 Lemmon-Jacobsen ----------
@@ -1215,7 +1220,7 @@ function o2At(P, T) { // O₂는 0°C 이상에서 항상 임계온도보다 뜨
 // ---------- Peng-Robinson + HF 회합(단량체, 2개, 8개 뭉침) ----------
 // z: [{ f: HP의 항목, x: 몰분율 }]. 식의 부피 v로 계산하고 실제 부피는 마지막에 c를 더한다
 function hpModel(z) {
-  const b = z.reduce((s, q) => s + q.x * q.f.b, 0), c = z.reduce((s, q) => s + q.x * (q.f.c ?? 0), 0), M = z.reduce((s, q) => s + q.x * q.f.M, 0), hf = z.find(q => q.f.as);
+  const b = z.reduce((s, q) => s + q.x * q.f.b, 0), c0 = z.reduce((s, q) => s + q.x * (q.f.c ?? 0), 0), ct = z.reduce((s, q) => s + q.x * q.f.ct, 0), c = T => c0 + ct * (T - 293.15), M = z.reduce((s, q) => s + q.x * q.f.M, 0), hf = z.find(q => q.f.as);
   const kij = (p, q) => HP_KIJ[p.id + '-' + q.id] ?? HP_KIJ[q.id + '-' + p.id] ?? 0;
   const aRow = T => { const s = z.map(q => Math.sqrt(hpA(q.f, T))); return z.map((p, i) => z.reduce((t, q, j) => t + q.x * s[i] * s[j] * (1 - kij(p.f, q.f)), 0)); };
   const aMix = T => { const r = aRow(T); return z.reduce((s, q, i) => s + q.x * r[i], 0); };
@@ -1253,7 +1258,7 @@ function hpModel(z) {
   // 몰 물성: v, h, s, cp와 부피의 미분
   function at(P, T) {
     const v = vol(P, T), hT = T * 1e-3, hv = (v - b) * 1e-4, A = helm(T, v), Ap = helm(T + hT, v), Am = helm(T - hT, v), s = -(Ap - Am) / (2 * hT), cv = -T * (Ap - 2 * A + Am) / hT ** 2, PT = (press(T + hT, v) - press(T - hT, v)) / (2 * hT), Pv = (press(T, v + hv) - press(T, v - hv)) / (2 * hv);
-    return { v: v + c, h: A + T * s + P * (v + c), s, cp: cv - T * PT * PT / Pv, vT: -PT / Pv, vP: 1 / Pv };
+    return { v: v + c(T), h: A + T * s + P * (v + c(T) - T * ct), s: s - P * ct, cp: cv - T * PT * PT / Pv, vT: ct - PT / Pv, vP: 1 / Pv };
   }
   return { M, at, vol, lnf, press, bond, c };
 }
@@ -1418,7 +1423,7 @@ function solveScp(inp) {
   if (main && P > .85 * main.Pc && P < 1.15 * main.Pc && Tw > .94 * main.Tc && Tw < 1.06 * main.Tc) chk('warn', 'Near Critical Point', '임계점에 가까워 작은 온도와 압력 변화에도 밀도가 크게 바뀝니다. 결과가 입력값에 민감합니다.');
   if (dPall > 0.01 * P) chk('warn', 'Large Pressure Drop', `Inlet부터 Outlet까지 압력 손실이 ${f(dPall / 1e6)} MPa입니다. 물성을 공정 압력에서만 구하므로 오차가 커집니다.`);
   if (Math.max(bu.Ri, bl.Ri) > 1) chk('warn', 'Buoyancy', `Ri = ${f(Math.max(bu.Ri, bl.Ri))}. 1보다 커서 온도차로 생기는 흐름이 공급 흐름만큼 강합니다. 실제 속도와 온도 분포는 CFD로 확인하세요.`);
-  if (fl.est.length) chk('warn', 'Estimated Properties', `${fl.est.join(', ')}의 고압 물성은 측정값이 거의 없어 추정한 값입니다. 오차는 Reference의 Gas > Supercritical > Property Sources에 있습니다.`);
+  if (fl.est.length) chk('warn', 'Estimated Properties', `${fl.est.join(', ')}의 고압 물성은 측정값이 거의 없어 추정한 값입니다.${fl.z.some(q => q.f.id === 'TEOS') ? ' TEOS의 오차는 밀도 약 5~10%, 점도 약 30%, 열전도도 약 40%로 봅니다.' : ''}${fl.z.some(q => q.f.id === 'HF') ? ' HF의 오차는 밀도 약 15~20%, 액체 점도 약 2배로 보며, 열전도도는 비극성 물질용 식이라 오차를 알 수 없습니다.' : ''} 근거는 Reference의 Gas > Supercritical > Property Sources에 있습니다.`);
   const has = id => fl.z.some(q => q.f.id === id); if (has('TEOS') && (has('O2') || has('HF'))) chk('warn', 'Reactive Mixture', `TEOS와 ${[has('O2') && 'O₂', has('HF') && 'HF'].filter(Boolean).join(', ')}는 서로 반응할 수 있습니다. 이 계산에는 반응, 연소, 분해가 없고 안전한 조건인지도 판단하지 않습니다.`);
   if (N < 4) chk('info', 'Few Outlet Holes', `Outlet 홀이 ${N}개라 실제 흐름은 홀 쪽으로 쏠립니다. 이 계산은 둘레 방향으로 고르게 흐른다고 보므로 Wafer 위의 쏠림은 CFD로 확인하세요.`);
   const tur = st.filter(s => s.flow !== 'Laminar'); if (tur.length) chk('info', 'Turbulent Flow', `층류가 아닌 구간: ${tur.map(s => s.name).join(', ')}. Gap은 가장 빠른 반경에서의 판정입니다.`);
@@ -1991,7 +1996,7 @@ const REFS = [
   ['Cantera 입력 데이터: gri30, nasa_gas, SiF4_NH3_mec', '', 'Cp 계수, σ, ε/k, 쌍극자모멘트', '파일의 값을 사용'],
   ['Edwards, Denny, Mills. Transfer Processes, 2nd ed. Hemisphere (1979)', '', 'Exhaust 통로의 열전달 Nu', '식의 출처는 검색으로 확인하지 못함. 열전달 방정식의 수치해와 2.5% 이내로 일치(Gz 1~1000)'],
   ['Chung, Ajlan, Lee, Starling. Generalized Multiparameter Correlation for Nonpolar and Polar Fluid Transport Properties. Ind. Eng. Chem. Res. 27, 671–679 (1988)', '10.1021/ie00076a024', 'TEOS, TMDSO, DIPAS의 σ와 ε/k', '원문은 보지 못함. 측정값이 있는 물질과 비교하면 탄화수소 6종 8%, 1-Hexene 10%, HMDSO와 4MS 6% 이내로 일치'],
-  ['Huber. Models for Viscosity, Thermal Conductivity, and Surface Tension of Selected Pure Fluids as Implemented in REFPROP v10.0. NISTIR 8209 (2018)', '10.6028/NIST.IR.8209', 'OMCTS의 σ와 ε/k, HCl·C₂H₂·Cl₂의 오차', '원문 확인. OMCTS 기체의 오차를 점도 10%, 열전도도 25%로 추정'],
+  ['Huber. Models for Viscosity, Thermal Conductivity, and Surface Tension of Selected Pure Fluids as Implemented in REFPROP v10.0. NISTIR 8209 (2018)', '10.6028/NIST.IR.8209', 'OMCTS의 σ와 ε/k, HCl·C₂H₂·Cl₂의 오차, 4MS 열전도도 확인', '원문 확인. OMCTS 기체의 오차를 점도 10%, 열전도도 25%로 추정'],
   ['NIST Database of the Thermophysical Properties of Gases Used in the Semiconductor Industry', '', 'NF₃ 물성, Cl₂의 점도와 Cp', 'NF₃ 측정 점도(200~370 K)와 1% 이내로 일치. NF₃ 열전도도는 NIST도 추정값. Cl₂ 열전도도 표는 물리적으로 맞지 않아 쓰지 않음'],
   ['Joback, Reid. Estimation of Pure-Component Properties from Group-Contributions. Chem. Eng. Commun. 57, 233–243 (1987)', '10.1080/00986448708960487', 'TEOS, TMDSO, DIPAS의 Cp, TMDSO와 DIPAS의 임계값', '계수는 인용 자료. Si 값은 4MS와 SiH₄에서 구함. 같은 방법의 Cp가 HMDSO 1.3%, OMCTS 6% 이내로 일치'],
   ['Thol et al. Thermodynamic Properties of Octamethylcyclotetrasiloxane. J. Chem. Eng. Data 61, 2580–2595 (2016)', '10.1021/acs.jced.6b00261', 'OMCTS의 Cp', 'CoolProp에 실린 계수를 사용'],
@@ -2026,6 +2031,10 @@ const REFS = [
   ['Mathews. The Critical Constants of Inorganic Substances. Chem. Rev. 72, 71–100 (1972)', '10.1021/cr60275a004', 'HF의 임계점', '값은 Cheméo에서 확인. 원문은 보지 못함'],
   ['Use of Hydrogen Fluoride and Its Complexes with Bases. Fluorine Notes 6(19) (2001)', '', 'HF 액체의 점도', '본문에 인용된 값(6°C 0.24 mPa·s, −69°C 0.914 mPa·s)을 확인'],
   ['Honeywell. Hydrofluoric Acid Properties, Volume 1.1 (2002)', '', 'HF 액체의 점도 대조', '상용 무수 HF의 그래프를 읽음(−62~49°C). 5°C 부근에서 위 Fluorine Notes의 값보다 약 1.8배 큼'],
+  ['Estrada-Alexanders, Hurly. Kinematic Viscosity and Speed of Sound in Gaseous CO, CO₂, SiF₄, SF₆, C₄F₈, and NH₃ from 220 K to 375 K and Pressures up to 3.4 MPa. J. Chem. Thermodyn. 40 (2008)', '10.1016/j.jct.2007.07.002', 'SiF₄ 점도의 대조', 'NIST ThermoML에 공개된 측정값을 점도로 바꿔 비교. 같은 장치의 CO₂는 기준식보다 1~3% 높고 NH₃는 1.5% 이내인데, SiF₄는 이 계산기보다 약 10% 높고 흩어짐이 큼'],
+  ['Pressure–Volume–Temperature Relationships of Tetraethyl, Tetrapropyl, and Tetrabutyl Orthosilicates. J. Chem. Eng. Data (2021)', '10.1021/acs.jced.1c00499', 'TEOS의 25°C 액체 밀도 대조', '초록과 검색 결과에 인용된 25°C 값 928.5 kg/m³만 확인. 고압 밀도 표(30~90°C, 160 MPa까지)는 받지 못함'],
+  ['PubChem, Hydrogen Fluoride (CID 14917)', '', 'HF 액체의 점도 대조', '0°C 0.256 mPa·s 확인. 측정 문헌은 확인하지 못함'],
+  ['Ho, Powell, Liley. Thermal Conductivity of the Elements. J. Phys. Chem. Ref. Data 1, 279 (1972)', '10.1063/1.3253100', 'Si의 열전도도', '원문의 권장값 표를 사용(고순도, 300 K 이상 ±5%)'],
 ];
 const N_CO2 = REFS.findIndex(q => q[0].startsWith('Span')) + 1, N_HP = REFS.findIndex(q => q[0].startsWith('Peng,')) + 1;
 const THEORY = [
@@ -2045,7 +2054,7 @@ const THEORY = [
   ['확산과 흐름의 균형', 'BSD에서 HTR Exhaust와 Wafer 앞면의 공정 가스 농도', '정상상태, 통로 폭 방향으로 농도가 고른 경우(통로 폭보다 먼 거리)', []],
   ['Span-Wagner 상태식', '초임계 CO₂의 밀도와 열물성', '순수 CO₂. 임계점 바로 옆에서는 값이 매우 민감함', [N_CO2]],
   ['Fenghour 점도, Huber 열전도도', '초임계 CO₂의 점도와 열전도도', '순수 CO₂. 혼합에서는 저압 값과 증가분을 나누어 씀', [N_CO2 + 1, N_CO2 + 2]],
-  ['Peng-Robinson 상태식', 'TEOS, HF와 혼합 유체의 밀도와 열물성', '0~400°C, 20 MPa 이하. CO₂와 O₂는 기준식과의 차이를 더해 고침. 임계점 부근은 오차가 큼', [N_HP]],
+  ['Peng-Robinson 상태식', 'TEOS, HF와 혼합 유체의 밀도와 열물성', '0~400°C, 20 MPa 이하. CO₂와 O₂는 기준식과의 차이를 더해 고침. TEOS의 부피 보정은 20°C 밀도에 맞추고 온도에 비례해 바꿈. 임계점 부근은 오차가 큼', [N_HP]],
   ['회합 모델', 'HF 분자가 2개, 8개로 뭉치는 양을 구해 상태식에 넣음', '실제로는 여러 크기로 뭉치므로 대표값임. 다른 가스와 섞이면 덜 뭉치는 것까지 계산함', [N_HP + 1, N_HP + 4]],
   ['대응상태 점도, 열전도도', 'TEOS, HF와 혼합 유체의 고압 증가분을 밀도로 구함', '원래 임계 밀도의 3배 이하에서 쓰는 식. 차가운 액체는 이를 조금 넘음. 혼합은 몰분율로 평균한 임계점을 씀', [N_HP + 2, N_HP + 3]],
   ['접평면 검사', '혼합 유체가 한 상으로 섞이는지 확인', '상태식이 맞는 만큼만 정확함. TEOS와 HF가 든 혼합은 측정값과 비교하지 못함', [N_HP + 5]],
@@ -2072,11 +2081,16 @@ function refSlots() {
   if (!ref.slots) { ref.slots = [null, null, null, null]; [...new Set([...state.gases.filter(g => g.sccm > 0).map(g => g.id), 'N2', 'Ar', 'He', 'H2'])].filter(id => GASES[id]).slice(0, 4).forEach((id, i) => { ref.slots[i] = id; }); }
   ref.slots = ref.slots.map(id => id && GASES[id] ? id : null); return ref.slots;
 }
+// 표의 Check 칸: 추정한 물성과, 고른 온도가 자료 범위를 넘는 물성
+function propNote(id, c) {
+  const e = ['점도', '열전도도', 'Cp'].filter((_, i) => PROP_SRC[id][i][0] === '추정'), o = beyond(GASES[id], c);
+  return [e.length === 3 ? '<b class="q3">모두 추정</b>' : e.length ? `<b class="q3">${e.join(', ')}<br>추정</b>` : '', ...o.map(q => `<b class="q2">${q}까지</b>`)].filter(Boolean).join('<br>') || '대조함';
+}
 function renderGasTable() {
   const T = ref.T + 273.15, P = ref.P * TORR / 1000, slots = refSlots(), full = slots.every(Boolean);
   $('#ref-gas').innerHTML = grid(['Gas', 'M<br>g/mol', 'σ<br>Å', 'ε/k<br>K', 'Molar Cp<br>J/mol·K', 'Viscosity<br>μPa·s', 'Conductivity<br>mW/m·K', 'γ<br>–', 'Pr<br>–', 'Density<br>kg/m³', 'Mean Free Path<br>mm', 'Check'], Object.entries(GASES).map(([id, g]) => {
     const cp = cpMolar(g, T), mu = viscosity(g, T), k = conductivity(g, T), i = slots.indexOf(id);
-    return [`<label class="pick"><input type="checkbox" data-gas="${id}"${i >= 0 ? ' checked' : full ? ' disabled' : ''}><i style="background:${i >= 0 ? SERIES[i] : 'transparent'}"></i>${g.name}</label>`, fmt(g.M), fmt(g.sigma), fmt(g.eps), fmt(cp), fmt(mu * 1e6), fmt(k * 1e3), fmt(cp / (cp - R)), fmt(mu * cp / (g.M * 1e-3) / k), fmt(rhoOf({ M: g.M * 1e-3 }, P, T)), fmt(mfp({ M: g.M * 1e-3, mu }, P, T) * 1e3), !g.est ? '대조함' : g.est === 'k' ? '열전도도 추정' : '<b class="q3">추정</b>'];
+    return [`<label class="pick"><input type="checkbox" data-gas="${id}"${i >= 0 ? ' checked' : full ? ' disabled' : ''}><i style="background:${i >= 0 ? SERIES[i] : 'transparent'}"></i>${g.name}</label>`, fmt(g.M), fmt(g.sigma), fmt(g.eps), fmt(cp), fmt(mu * 1e6), fmt(k * 1e3), fmt(cp / (cp - R)), fmt(mu * cp / (g.M * 1e-3) / k), fmt(rhoOf({ M: g.M * 1e-3 }, P, T)), fmt(mfp({ M: g.M * 1e-3, mu }, P, T) * 1e3), propNote(id, ref.T)];
   }));
   const [n, u, f] = PROPS[ref.prop], xs = [...Array(41)].map((_, i) => i * 20), on = slots.map((id, i) => ({ id, i })).filter(q => q.id);
   if (!on.length) { $('#ref-chart').innerHTML = '<p class="note">표에서 가스를 고르세요.</p>'; return; }
@@ -2103,7 +2117,7 @@ function renderReference() {
   $('#ref-nist').innerHTML = grid(['Gas', 'Temp.', 'Molar Cp (J/mol·K)', 'Viscosity (μPa·s)', 'Conductivity (mW/m·K)', 'Source'], Object.entries(REF).flatMap(([id, a]) => a.map(([T, cp, mu, k, s]) => [GASES[id].name, `${fmt(T - 273.15)}°C`, d(cpMolar(GASES[id], T), cp), d(viscosity(GASES[id], T) * 1e6, mu), d(conductivity(GASES[id], T) * 1e3, k), `${REF_SRC[s][0]} ${cite(REF_SRC[s][1])}`])), 'nist');
   const pts = a => a.map(([v, c]) => `${v} <small>${c}</small>`).join('<br>');
   $('#ref-solid').innerHTML = grid(['Material', 'Density<br>g/cm³', 'Conductivity<br>W/m·K', 'Specific Heat<br>J/kg·K', 'Thermal Expansion<br>10⁻⁶/K', 'Note', 'Source'], SOLIDS.map(([n, d1, k, c, e, note, src]) => [`<b>${n}</b>`, pts(d1), pts(k), pts(c), pts(e), note, src]), 'words solid');
-  $('#ref-liquid').innerHTML = grid(['Liquid', 'Density<br>kg/m³', 'Kinematic Viscosity<br>cSt', 'Dynamic Viscosity<br>mPa·s', 'Specific Heat<br>J/kg·K', 'Conductivity<br>W/m·K', 'Pr<br>–', 'Thermal Expansion<br>10⁻³/K', 'Boiling Point<br>°C', 'Pour Point<br>°C', 'Note', 'Source'], LIQUIDS.map(([n, d, v, c, k, e, bp, pp, note, src]) => [`<b>${n}</b>`, d, v, (d * v * 1e-3).toFixed(2), c, k, (d * v * 1e-6 * c / k).toFixed(0), e ?? '–', bp, pp, note, src]), 'words liquid');
+  $('#ref-liquid').innerHTML = grid(['Liquid', 'Ref. Temp.', 'Density<br>kg/m³', 'Kinematic Viscosity<br>cSt', 'Dynamic Viscosity<br>mPa·s', 'Specific Heat<br>J/kg·K', 'Conductivity<br>W/m·K', 'Pr<br>–', 'Thermal Expansion<br>10⁻³/K', 'Boiling Point<br>°C', 'Pour Point<br>°C', 'Note', 'Source'], LIQUIDS.map(([n, at, d, v, c, k, e, bp, pp, note, src]) => [`<b>${n}</b>`, at, d, v, (d * v * 1e-3).toFixed(2), c, k, (d * v * 1e-6 * c / k).toFixed(0), e ?? '–', bp, pp, note, src]), 'words liquid');
   $('#ref-theory').innerHTML = grid(['Theory', 'Use', 'Valid Range', 'Ref.'], THEORY.map(([a, b, c, n]) => [`<b>${a}</b>`, b, c, n.length ? cite(...n) : '–']), 'words');
   $('#ref-limits').innerHTML = grid(['Number', 'Limit', 'Meaning'], LIMITS, 'words'); $('#ref-consts').innerHTML = grid(['Name', 'Value'], CONSTS, 'words');
   $('#ref-list').innerHTML = REFS.map(([t, doi, use, ok], i) => `<li id="ref-${i + 1}" tabindex="-1"><span>${t}${doi ? `. ${WEB ? `<a href="https://doi.org/${doi}" target="_blank" rel="noopener noreferrer">doi:${doi}</a>` : `doi:${doi}`}` : ''}</span><small><b>Use</b> ${use}</small><small><b>Checked</b> ${ok}</small></li>`).join('');
@@ -2177,8 +2191,8 @@ function processScp(r) {
 const hpSrc = () => ({
   CO2: [['기준식', 'Span-Wagner 상태식', 'NIST WebBook, 0~400°C, 5~20 MPa', '0.01%', [N_CO2, 9]], ['기준식', 'Fenghour 식', 'NIST WebBook, 같은 범위', '2.1%', [N_CO2 + 1, 9]], ['기준식', 'Huber 식', 'NIST WebBook, 같은 범위', '0.6%', [N_CO2 + 2, 9]]],
   O2: [['기준식', 'Schmidt-Wagner 상태식', 'NIST WebBook, 0~400°C, 5~20 MPa', '0.1%', [N_HP + 6, 9]], ['기준식', 'Lemmon-Jacobsen 식', 'NIST WebBook, 같은 범위', '0.01%', [N_HP + 7, 9]], ['기준식', 'Lemmon-Jacobsen 식', 'NIST WebBook, 같은 범위', '1.2%', [N_HP + 7, 9]]],
-  TEOS: [['추정', 'Peng-Robinson 식. 임계점과 이심인자를 쓰고, 부피를 20°C 액체 밀도(933 kg/m³)에 맞춤', '끓는점의 증기압이 실측보다 9% 높음. 고압 밀도의 측정값은 있으나 유료 자료라 비교하지 못함', '액체 약 5%, 250°C 이상 약 15%(판단값)', [N_HP, N_HP + 8, N_HP + 9, N_HP + 10]], ['추정', 'Jossi-Stiel-Thodos 식. 20°C 액체 점도(0.75 mPa·s)에 맞춤', '20°C 한 점', '약 30%(판단값)', [N_HP + 2, N_HP + 10]], ['추정', 'Stiel-Thodos 식. 20°C 액체 추정값(0.11 W/m·K)에 맞춤', '측정값과 비교하지 못함', '약 30%(판단값)', [N_HP + 3, 15]]],
-  HF: [['추정', 'Peng-Robinson 식 + 분자 뭉침(2개, 8개). 증기압, 증기 밀도, 액체 밀도, 액체 음속, 임계점에 맞춤', '증기압과 증기 밀도 4%(20~105°C), 액체 밀도 1%(−18~18°C), 임계압력 1%. 초임계 밀도의 측정값은 유료 자료라 비교하지 못함', '약 15%, 200~250°C 약 20%(식의 모양을 바꿨을 때의 차이)', [N_HP, N_HP + 1, N_HP + 4, N_HP + 11, N_HP + 12, N_HP + 13]], ['추정', 'Jossi-Stiel-Thodos 식. 6°C 액체 점도(0.24 mPa·s)에 맞춤', 'Honeywell 자료(−62~49°C)보다 37~55% 낮음. 두 자료가 서로 약 2배 다름', '액체 약 2배, 기체에 가까우면 약 30%(판단값)', [N_HP + 2, N_HP + 14, N_HP + 15]], ['추정', 'Stiel-Thodos 식', '비교할 측정값을 찾지 못함', '알 수 없음', [N_HP + 3]]],
+  TEOS: [['추정', 'Peng-Robinson 식. 임계점과 이심인자를 쓰고, 부피를 20°C 액체 밀도(933 kg/m³)에 맞춤. 온도에 따른 부피 보정은 기준식이 있는 비슷한 유체(D4, MDM, Dodecane)에서 구함', '25°C 밀도 실측 928.5 kg/m³와 0.1%. 증기압은 47~169°C에서 −18~+10%. 고압 밀도의 측정값(30~90°C, 160 MPa까지)은 표를 받지 못해 비교하지 못함', '약 5%, 10 MPa 이하이면서 300°C 위는 약 10%(같은 방법을 비슷한 유체 5종에 쓴 결과)', [N_HP, N_HP + 8, N_HP + 9, N_HP + 10, 52, 9, 27]], ['추정', 'Jossi-Stiel-Thodos 식. 20°C 액체 점도(0.75 mPa·s)에 맞춤', '20°C 한 점. 같은 방법을 Dodecane, Decane, Octane에 쓰면 −23~+24%', '약 30%(판단값)', [N_HP + 2, N_HP + 10, 27]], ['추정', 'Stiel-Thodos 식. 20°C 액체 추정값(0.11 W/m·K)에 맞춤', '측정값과 비교하지 못함. 같은 방법을 Dodecane, Decane, Octane에 쓰면 −6~+40%로 대체로 높게 나옴', '약 40%(판단값)', [N_HP + 3, 15, 27]]],
+  HF: [['추정', 'Peng-Robinson 식 + 분자 뭉침(2개, 8개). 증기압, 증기 밀도, 액체 밀도, 액체 음속, 임계점에 맞춤', '증기압과 증기 밀도 4%(20~105°C), 액체 밀도 1%(−18~18°C), 임계압력 1%. 초임계 밀도의 측정값은 유료 자료라 비교하지 못함', '약 15%, 200~250°C 약 20%(식의 모양을 바꿨을 때의 차이)', [N_HP, N_HP + 1, N_HP + 4, N_HP + 11, N_HP + 12, N_HP + 13]], ['추정', 'Jossi-Stiel-Thodos 식(비극성 물질용). 6°C 액체 점도(0.24 mPa·s)에 맞춤', 'PubChem의 0°C 0.256 mPa·s와 이어짐. Honeywell 자료(−62~49°C)보다는 37~55% 낮아 문헌끼리 약 2배 다름', '액체 약 2배, 기체에 가까우면 약 30%(판단값)', [N_HP + 2, N_HP + 14, N_HP + 15, 53]], ['추정', 'Stiel-Thodos 식(비극성 물질용). 수소결합을 반영하지 못함', '비교할 측정값을 찾지 못함', '알 수 없음', [N_HP + 3]]],
 });
 const hpPure = {}; // 순수 유체의 물성 함수
 function renderHpTable() {
@@ -2194,7 +2208,7 @@ function renderHpTable() {
   lineChart($('#ref-hpg'), { title: `Density at ${fmt(ref.xP)} MPa (kg/m³)`, unit: 'kg/m³', xunit: '°C', xlabel: 'Temperature (°C)', zero: true, H: 300, series: SCP_GAS.map(id => ({ name: GASES[id].name, xs, ys: xs.map(c => hpPure[id].at(P, c + K0).rho) })) });
 }
 
-const VERSION = 'v0.38 Draft', UPDATED = '2026-12-31';
+const VERSION = 'v0.39 Draft', UPDATED = '2026-12-31';
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 // 가상 예시값. Fill Example과, 입력이 끝나기 전 그림의 비율에만 쓴다
 const EXAMPLE = {
