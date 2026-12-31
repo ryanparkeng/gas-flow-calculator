@@ -63,7 +63,7 @@ table.words td, table.words th { white-space:normal; text-align:left; } table.wo
 .step { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:8px 32px; } .step h2 { margin-bottom:4px; } .step p { margin:0 0 10px; } .step h3 { margin-top:2px; } .step dl { margin:0; font-size:13px; } .step dl div { display:flex; justify-content:space-between; gap:12px; padding:5px 0; border-bottom:1px solid var(--line); } .step dt { color:var(--sub); } .step dd { margin:0; text-align:right; font-variant-numeric:tabular-nums; }
 .eq { font:16px/1.5 Cambria,"Times New Roman",serif; margin:6px 0; overflow-x:auto; padding:2px 0; } .eq sub, .eq sup { font-size:.7em; line-height:0; } .fr { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; line-height:1.35; margin:0 3px; } .fr > span:first-child { border-bottom:1px solid currentColor; padding:0 4px 2px; } .fr > span:last-child { padding:2px 4px 0; } .ov { border-top:1px solid currentColor; }
 .cite { border:0; background:none; padding:0 1px; font-size:12px; font-weight:400; color:var(--accent); } .ctl { display:flex; flex-wrap:wrap; gap:8px 24px; margin-bottom:12px; } .ctl label { display:flex; gap:8px; align-items:center; font-size:13px; } .ctl input { width:84px; } .ctl select { width:auto; }
-.pick { display:flex; gap:7px; align-items:center; } .pick input { width:auto; margin:0; } .pick i { width:14px; height:3px; border-radius:2px; } #ref-gas td { padding:4px 9px; }
+.pick { display:flex; gap:7px; align-items:center; } .pick input { width:auto; margin:0; } .pick i { width:14px; height:3px; border-radius:2px; } #ref-gas td { padding:4px; } #ref-gas th { padding:7px 4px; }
 #ref-list li { margin:0 0 10px; padding:2px 6px; } #ref-list li:focus { outline:2px solid var(--accent); } #ref-list small { display:block; color:var(--sub); font-size:12px; } a { color:var(--accent); }
 svg text { fill:var(--text); font-family:inherit; } svg .s { fill:var(--sub); }
 #errors h2 { color:var(--bad); } ul { margin:0; padding-left:20px; } li { margin:3px 0; }
@@ -89,6 +89,7 @@ b.q1::before, b.q2::before, b.q3::before { content:''; display:inline-block; wid
 #stack.scp .irow:nth-child(5), #stack.scp .irow:nth-child(6), #stack.scp .irow:nth-child(5) .gap { background:var(--metal); } #stack.bsd .irow:nth-last-child(2) { border-bottom:5px solid var(--metal); } #stack.bsd .irow:last-child { border-bottom:0; } #stack.scp .irow:nth-child(2) { border-top:5px solid var(--metal); }
 @media (max-width:620px) { #types { grid-template-columns:minmax(0,1fr); } .scpf label { grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr); } }
 @container (max-width:420px) { #stack.bsd .wf { flex-wrap:wrap; height:auto; padding:3px 0; gap:2px 8px; } }
+#refsel { display:grid; gap:10px; } #refsel > div { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; } #refsel > div[hidden] { display:none; } #refsel b { width:104px; font-size:13px; } #refsel span { display:flex; flex-wrap:wrap; gap:6px; } #refsel button { padding:6px 16px; } #refsel small { font-size:11px; opacity:.75; } #refsel [aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:var(--surface); font-weight:600; }
 </style>
 </head>
 <body>
@@ -184,7 +185,7 @@ b.q1::before, b.q2::before, b.q3::before { content:''; display:inline-block; wid
         <li>Mach는 최고속도와 평균속도로 각각 계산합니다. 평균속도가 음속에 도달하면 계산상 Mach 1에서 멈춥니다.</li>
         <li>화학 반응, 가스 분해, 플라즈마, 복사, 자연대류, 비대칭 배기는 포함하지 않습니다.</li>
         <li>sccm은 0°C, 1기압 기준입니다. 사용하는 MFC의 기준 온도가 다르면 환산이 필요합니다.</li>
-        <li>물성: Cp는 NASA 다항식, 점도는 Chapman-Enskog 식, 열전도도는 수정 Eucken 식에 보정계수를 곱한 값, 혼합은 Wilke 식입니다. 0~600°C의 기준값과 점도 4%, 열전도도 3% 이내로 일치합니다. 가스별 근거는 Reference의 Property Sources에 있습니다.</li>
+        <li>물성: Cp는 NASA 다항식, 점도는 Chapman-Enskog 식, 열전도도는 수정 Eucken 식에 보정계수를 곱한 값, 혼합은 Wilke 식입니다. 0~600°C의 기준값과 점도 4%, 열전도도 3% 이내로 일치합니다. 가스별 근거는 Reference의 Gas > Vacuum > Property Sources에 있습니다.</li>
         <li>점도와 열전도도는 압력과 무관한 저압 값입니다. HF는 분자가 뭉치지 않은 상태의 값이므로 진공에서는 맞지만 1기압 부근의 낮은 온도에서는 쓰지 마세요.</li>
         <li>TEOS, OMCTS, TMDSO, DIPAS의 점도와 열전도도, 4MS와 NF₃의 열전도도는 추정값입니다.</li>
         <li>측정 범위보다 뜨거운 구간은 이론식으로 늘린 값이고, 고온에서 분해되는 가스(SiH₄, TEOS 등)도 분해되지 않은 분자로 계산합니다.</li>
@@ -209,20 +210,34 @@ b.q1::before, b.q2::before, b.q3::before { content:''; display:inline-block; wid
 </ul></section>
   </div>
   <div id="pg-ref" class="page" hidden>
-    <section><h2>Gas Properties <small>Front Side Process, Back Side Deposition(진공)</small></h2><div class="ctl"><label>Temperature <input type="number" id="ref-T" min="0" max="1000" step="10"> °C</label><label>Pressure <input type="number" id="ref-P" min="0.1" max="800000" step="any"> mTorr</label><label>Graph <select id="ref-prop"><option value="mu">Viscosity</option><option value="k">Thermal Conductivity</option><option value="cp">Molar Cp</option></select></label></div>
+    <section id="refsel"><div><b>Properties</b><span role="group" aria-label="Properties"><button type="button" data-rt="gas">Gas</button><button type="button" data-rt="liquid">Liquid</button><button type="button" data-rt="solid">Solid</button></span></div>
+      <div id="refgas"><b>Gas Condition</b><span role="group" aria-label="Gas Condition"><button type="button" data-rg="vac">Vacuum <small>FSP, BSD</small></button><button type="button" data-rg="sc">Supercritical <small>SCP</small></button></span></div>
+      <div><b>Background</b><span role="group" aria-label="Background"><button type="button" data-rt="theory">Theory</button><button type="button" data-rt="verify">Verification</button><button type="button" data-rt="lit">Literature</button></span></div></section>
+    <div class="page" data-rp="gas-vac">
+    <section><h2>Gas Properties, Vacuum <small>Front Side Process, Back Side Deposition</small></h2><div class="ctl"><label>Temperature <input type="number" id="ref-T" min="0" max="1000" step="10"> °C</label><label>Pressure <input type="number" id="ref-P" min="0.1" max="800000" step="any"> mTorr</label><label>Graph <select id="ref-prop"><option value="mu">Viscosity</option><option value="k">Thermal Conductivity</option><option value="cp">Molar Cp</option></select></label></div>
       <div class="gp"><div id="ref-gas"></div><div id="ref-chart" class="chart"></div></div>
       <p class="note">표에서 고른 가스를 4개까지 그래프로 그립니다. σ와 ε/k는 점도를 기준값에 맞춘 상수라 문헌의 분자 상수와 다를 수 있습니다. 압력은 Density와 Mean Free Path에만 영향을 줍니다. 진공에서 점도와 열전도도는 압력과 무관하지만, Mean Free Path가 틈의 1%를 넘으면 벽면 미끄럼과 온도 점프 때문에 실제로 전달되는 양은 줄어듭니다.</p>
-      <details open><summary>Property Sources</summary><div id="ref-src"></div><p class="note"><b class="q1">기준식</b> 여러 측정값으로 만든 표준 식, <b class="q1">실측</b> 측정값에 직접 맞춤, <b class="q2">평가값</b> 측정과 이론을 함께 검토한 표, <b class="q2">계산값</b> 이론 계산, <b class="q3">추정</b> 측정값이 없어 비슷한 물질의 규칙으로 구함. Data Error는 자료가 밝힌 오차(추정은 이 계산기에서 본 오차), Max. Deviation은 아래 기준값과 이 계산기의 최대 차이입니다.</p></details>
+      <details><summary>Property Sources</summary><div id="ref-src"></div><p class="note"><b class="q1">기준식</b> 여러 측정값으로 만든 표준 식, <b class="q1">실측</b> 측정값에 직접 맞춤, <b class="q2">평가값</b> 측정과 이론을 함께 검토한 표, <b class="q2">계산값</b> 이론 계산, <b class="q3">추정</b> 측정값이 없어 비슷한 물질의 규칙으로 구함. Data Error는 자료가 밝힌 오차(추정은 이 계산기에서 본 오차), Max. Deviation은 아래 기준값과 이 계산기의 최대 차이입니다.</p></details>
       <details><summary>Reference Data Comparison</summary><div id="ref-nist"></div><p class="note">계산값 / 기준값. 저압 값이며 자료마다 있는 물성만 비교합니다.</p></details></section>
-    <section><h2>Solid Properties</h2><div id="ref-solid"></div><p class="note">참고용 대표값이며 이 계산기의 계산에는 쓰지 않습니다. 등급, 순도, 열처리에 따라 다르므로 설계에는 공급사 자료를 쓰세요.</p></section>
-    <section><h2>Liquid Properties</h2><div id="ref-liquid"></div><p class="note">25°C 대표값이며 이 계산기의 계산에는 쓰지 않습니다. Dynamic Viscosity와 Pr은 표의 값으로 계산했습니다. 점도는 온도에 따라 크게 달라지므로 설계에는 공급사 자료를 쓰세요.</p></section>
-    <section><h2>High-Pressure Gas Properties <small>Supercritical Process, 0~400°C, 0.1~20 MPa</small></h2><div class="ctl"><label>Temperature <input type="number" id="ref-xT" min="0" max="400" step="any"> °C</label><label>Pressure <input type="number" id="ref-xP" min="0.1" max="20" step="any"> MPa</label></div>
+    </div>
+    <div class="page" data-rp="gas-sc">
+    <section><h2>Gas Properties, Supercritical <small>Supercritical Process, 0~400°C, 0.1~20 MPa</small></h2><div class="ctl"><label>Temperature <input type="number" id="ref-xT" min="0" max="400" step="any"> °C</label><label>Pressure <input type="number" id="ref-xP" min="0.1" max="20" step="any"> MPa</label></div>
       <div class="gp"><div><div id="ref-hp"></div><h3 style="margin-top:18px">Critical Constants</h3><div id="ref-hpc"></div></div><div id="ref-hpg" class="chart"></div></div>
-      <p class="note">고압에서는 밀도, 점도, 열전도도, Cp가 모두 압력에 따라 달라지므로 위의 Gas Properties(진공용)와 다른 식을 씁니다. TEOS와 HF는 추정값입니다. TEOS는 고온에서 분해되지 않은 분자로 계산합니다.</p>
+      <p class="note">고압에서는 밀도, 점도, 열전도도, Cp가 모두 압력에 따라 달라지므로 Vacuum과 다른 식을 씁니다. TEOS와 HF는 추정값입니다. TEOS는 고온에서 분해되지 않은 분자로 계산합니다.</p>
       <details open><summary>Properties by Temperature</summary><div class="ctl"><label>Gas <select id="ref-xG"></select></label></div><div id="ref-hpt"></div></details>
-      <details open><summary>Property Sources</summary><div id="ref-hps"></div><p class="note">Error는 비교한 자료와의 최대 차이입니다. 판단값은 비교할 자료가 부족해 이 계산기에서 어림한 크기입니다.</p></details></section>
+      <details><summary>Property Sources</summary><div id="ref-hps"></div><p class="note">Error는 비교한 자료와의 최대 차이입니다. 판단값은 비교할 자료가 부족해 이 계산기에서 어림한 크기입니다.</p></details></section>
+    </div>
+    <div class="page" data-rp="liquid">
+    <section><h2>Liquid Properties</h2><div id="ref-liquid"></div><p class="note">25°C 대표값이며 이 계산기의 계산에는 쓰지 않습니다. Dynamic Viscosity와 Pr은 표의 값으로 계산했습니다. 점도는 온도에 따라 크게 달라지므로 설계에는 공급사 자료를 쓰세요.</p></section>
+    </div>
+    <div class="page" data-rp="solid">
+    <section><h2>Solid Properties</h2><div id="ref-solid"></div><p class="note">참고용 대표값이며 이 계산기의 계산에는 쓰지 않습니다. 등급, 순도, 열처리에 따라 다르므로 설계에는 공급사 자료를 쓰세요.</p></section>
+    </div>
+    <div class="page" data-rp="theory">
     <section><h2>Theory</h2><div id="ref-theory"></div></section>
     <div class="g2"><section><h2>Criteria</h2><div id="ref-limits"></div></section><section><h2>Constants and Units</h2><div id="ref-consts"></div></section></div>
+    </div>
+    <div class="page" data-rp="verify">
     <section><h2>Verification</h2><ul>
         <li>이론해와 비교: Hagen-Poiseuille 유동 1%, 지름이 바뀌는 홀 0.1%, 평행 틈 열전달 2.5%, 자유분자 관 유동 2%, 평행 틈 유동 1%, 윤활 이론 1%, 비점성 정체 유동 8%, 홀과 좁은 틈을 함께 푼 유량 분포 0.2%, 압력 손실이 Chamber Pressure보다 큰 좁은 틈 1% 이내입니다.</li>
         <li>희박기체 관 유량은 볼츠만 방정식 해와 2.5% 이내로 일치합니다 <button type="button" class="cite" data-ref="3">[3]</button>.</li>
@@ -231,7 +246,10 @@ b.q1::before, b.q2::before, b.q3::before { content:''; display:inline-block; wid
         <li>확산계수: N₂–Ar, O₂–N₂, H₂–N₂, He–Ar의 문헌값과 8% 이내로 일치합니다.</li>
         <li>보존 법칙: 모든 판에서 질량, Spacing에서 에너지와 운동량이 보존되는지 확인했습니다.</li>
         <li>CFD와 실측 비교는 아직 하지 않았습니다.</li></ul></section>
+    </div>
+    <div class="page" data-rp="lit">
     <section><h2>Literature</h2><ol id="ref-list"></ol></section>
+    </div>
   </div>
   <section id="pg-bad" hidden><h2>Check Inputs</h2><p>아직 비어 있거나 맞지 않는 입력값이 있어 계산하지 못했습니다. <button type="button" data-page="calc">Calculator</button>에서 입력하세요.</p></section>
 </main>
@@ -1078,7 +1096,7 @@ function solve(inp, db) {
   }
   const used = [...inp.gases.filter((g, i) => rows[i].x).map(g => g.id), ...(front?.m ? [inp.pgId] : []), ...(front?.mp ? [inp.puId] : [])];
   const est = f => [...new Set(used.filter(id => f(db[id].est)).map(id => db[id].name))].join(', '), eAll = est(e => e && e !== 'k'), eK = est(e => e === 'k');
-  if (eAll || eK) chk('info', 'Estimated Gas Properties', [eAll && `${eAll}의 점도와 열전도도는 측정값이 아니라 추정값입니다. 오차는 점도 약 10~15%, 열전도도 약 25%로 봅니다.`, eK && `${eK}의 열전도도는 추정값입니다. 오차는 약 15%로 봅니다.`, '근거는 Reference의 Property Sources에 있습니다.'].filter(Boolean).join(' '));
+  if (eAll || eK) chk('info', 'Estimated Gas Properties', [eAll && `${eAll}의 점도와 열전도도는 측정값이 아니라 추정값입니다. 오차는 점도 약 10~15%, 열전도도 약 25%로 봅니다.`, eK && `${eK}의 열전도도는 추정값입니다. 오차는 약 15%로 봅니다.`, '근거는 Reference의 Gas > Vacuum > Property Sources에 있습니다.'].filter(Boolean).join(' '));
   for (const q of paths) {
     if (q.kpi.Ra > 1708) chk('warn', 'Natural Convection' + on(q), `${q.gapName} Ra = ${f(q.kpi.Ra)}. 1708을 넘어 자연대류가 생길 수 있으며 이 계산에는 반영되지 않습니다.`);
     if (Rw > q.trace.Rs) chk('warn', `${sideName(q.inp)}Showerhead smaller than Wafer`, 'Wafer 바깥쪽에는 마주 보는 홀이 없어 가장자리 분포가 달라질 수 있습니다.');
@@ -1400,7 +1418,7 @@ function solveScp(inp) {
   if (main && P > .85 * main.Pc && P < 1.15 * main.Pc && Tw > .94 * main.Tc && Tw < 1.06 * main.Tc) chk('warn', 'Near Critical Point', '임계점에 가까워 작은 온도와 압력 변화에도 밀도가 크게 바뀝니다. 결과가 입력값에 민감합니다.');
   if (dPall > 0.01 * P) chk('warn', 'Large Pressure Drop', `Inlet부터 Outlet까지 압력 손실이 ${f(dPall / 1e6)} MPa입니다. 물성을 공정 압력에서만 구하므로 오차가 커집니다.`);
   if (Math.max(bu.Ri, bl.Ri) > 1) chk('warn', 'Buoyancy', `Ri = ${f(Math.max(bu.Ri, bl.Ri))}. 1보다 커서 온도차로 생기는 흐름이 공급 흐름만큼 강합니다. 실제 속도와 온도 분포는 CFD로 확인하세요.`);
-  if (fl.est.length) chk('warn', 'Estimated Properties', `${fl.est.join(', ')}의 고압 물성은 측정값이 거의 없어 추정한 값입니다. 오차는 Reference의 High-Pressure Gas Properties에 있습니다.`);
+  if (fl.est.length) chk('warn', 'Estimated Properties', `${fl.est.join(', ')}의 고압 물성은 측정값이 거의 없어 추정한 값입니다. 오차는 Reference의 Gas > Supercritical > Property Sources에 있습니다.`);
   const has = id => fl.z.some(q => q.f.id === id); if (has('TEOS') && (has('O2') || has('HF'))) chk('warn', 'Reactive Mixture', `TEOS와 ${[has('O2') && 'O₂', has('HF') && 'HF'].filter(Boolean).join(', ')}는 서로 반응할 수 있습니다. 이 계산에는 반응, 연소, 분해가 없고 안전한 조건인지도 판단하지 않습니다.`);
   if (N < 4) chk('info', 'Few Outlet Holes', `Outlet 홀이 ${N}개라 실제 흐름은 홀 쪽으로 쏠립니다. 이 계산은 둘레 방향으로 고르게 흐른다고 보므로 Wafer 위의 쏠림은 CFD로 확인하세요.`);
   const tur = st.filter(s => s.flow !== 'Laminar'); if (tur.length) chk('info', 'Turbulent Flow', `층류가 아닌 구간: ${tur.map(s => s.name).join(', ')}. Gap은 가장 빠른 반경에서의 판정입니다.`);
@@ -2047,7 +2065,7 @@ const CONSTS = [
   ['Gas Constant R', '8.314462618 J/mol·K'], ['Boltzmann Constant k<sub>B</sub>', '1.380649×10⁻²³ J/K'], ['1 Torr', '133.322 Pa = 1000 mTorr'], ['1 atm', '101,325 Pa = 760 Torr'], ['1 sccm', '7.436×10⁻⁷ mol/s (0°C, 1 atm)'], ['0°C', '273.15 K'], ['Wafer', `Ø ${WAFER_D} mm, 두께 ${WAFER_T} mm`], ['1 mil', '0.0254 mm (1/1000 inch)'],
 ];
 const PROPS = { mu: ['Viscosity', 'μPa·s', (g, T) => viscosity(g, T) * 1e6], k: ['Thermal Conductivity', 'mW/m·K', (g, T) => conductivity(g, T) * 1e3], cp: ['Molar Cp', 'J/mol·K', cpMolar] };
-const ref = { T: 180, P: null, prop: 'mu', slots: null }; // P: mTorr, 처음에는 고른 Case의 Chamber Pressure
+const ref = { T: 180, P: null, prop: 'mu', slots: null, tab: 'gas', gas: null }; // P: mTorr, 처음에는 고른 Case의 Chamber Pressure
 const GRADE = { 기준식: 'q1', 실측: 'q1', 평가값: 'q2', 계산값: 'q2', 추정: 'q3' };
 // // slots: 그래프 색 자리마다 가스 id
 function refSlots() {
@@ -2065,10 +2083,17 @@ function renderGasTable() {
   lineChart($('#ref-chart'), { title: `${n} (${u})`, unit: u, xunit: '°C', xlabel: 'Temperature (°C)', zero: true, H: 300, series: on.map(q => ({ name: GASES[q.id].name, color: SERIES[q.i], xs, ys: xs.map(c => f(GASES[q.id], c + 273.15)) })) });
   $('#ref-chart').querySelectorAll('.legend i').forEach((e, i) => { e.style.background = SERIES[on[i].i]; });
 }
+function drawRef() { // 고른 항목만 보여 준다. ref.gas를 고르기 전에는 챔버 유형을 따른다
+  const gas = ref.gas ?? (chamberOf(state) === 'scp' ? 'sc' : 'vac'), on = ref.tab === 'gas' ? 'gas-' + gas : ref.tab;
+  document.querySelectorAll('[data-rp]').forEach(e => { e.hidden = e.dataset.rp !== on; });
+  document.querySelectorAll('[data-rt]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rt === ref.tab));
+  document.querySelectorAll('[data-rg]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rg === gas));
+  $('#refgas').hidden = ref.tab !== 'gas';
+  if (on === 'gas-vac') renderGasTable(); else if (on === 'gas-sc') renderHpTable();
+}
 function renderReference() {
   ref.P ??= state.Pch > 0 ? +(state.Pch * 1000).toPrecision(6) : 1000;
-  renderHpTable();
-  $('#ref-T').value = ref.T; $('#ref-P').value = ref.P; $('#ref-prop').value = ref.prop; renderGasTable();
+  $('#ref-T').value = ref.T; $('#ref-P').value = ref.P; $('#ref-prop').value = ref.prop; drawRef();
   const F = [(g, T) => viscosity(g, T) * 1e6, (g, T) => conductivity(g, T) * 1e3, cpMolar], col = [2, 3, 1]; // PROP_SRC 순서: 점도, 열전도도, Cp
   const dev = v => Math.abs(v) < 0.05 ? '0.0%' : `${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%`, d = (a, b) => b === null ? '–' : `${fmt(a)} / ${fmt(b)} <small>${dev((a / b - 1) * 100)}</small>`;
   $('#ref-src').innerHTML = grid(['Gas', 'Property', 'Basis', 'Method', 'Data Range', 'Data Error', 'Max. Deviation', 'Ref.'], Object.entries(PROP_SRC).flatMap(([id, a]) => a.map(([g, how, range, err, n], i) => {
@@ -2157,7 +2182,7 @@ const hpSrc = () => ({
 });
 const hpPure = {}; // 순수 유체의 물성 함수
 function renderHpTable() {
-  ref.xP ??= state.xP >= .1 && state.xP <= 20 ? state.xP : 15; ref.xT ??= state.xTw >= 0 && state.xTw <= 400 ? state.xTw : 100; ref.xG ??= 'CO2';
+  ref.xP ??= state.xP >= .1 && state.xP <= 20 ? state.xP : 15; ref.xT ??= state.xTw !== null && state.xTw >= 0 && state.xTw <= 400 ? state.xTw : 100; ref.xG ??= 'CO2';
   for (const id of SCP_GAS) hpPure[id] ??= hpFluid([{ id, x: 1 }]);
   $('#ref-xP').value = ref.xP; $('#ref-xT').value = ref.xT; $('#ref-xG').innerHTML = SCP_GAS.map(id => `<option value="${id}"${id === ref.xG ? ' selected' : ''}>${GASES[id].name}</option>`).join('');
   const P = ref.xP * 1e6, K0 = 273.15, cols = ['State', 'Density<br>kg/m³', 'Viscosity<br>μPa·s', 'Conductivity<br>mW/m·K', 'Cp<br>kJ/kg·K', 'Pr<br>–'], row = (id, c) => { const q = hpPure[id].at(P, c + K0); return [hpPure[id].state(P, c + K0), fmt(q.rho), fmt(q.mu * 1e6), fmt(q.k * 1e3), fmt(q.cp / 1e3), fmt(q.cp * q.mu / q.k)]; }, est = id => HP[id].est ? ' <small class="q3">추정</small>' : '';
@@ -2169,7 +2194,7 @@ function renderHpTable() {
   lineChart($('#ref-hpg'), { title: `Density at ${fmt(ref.xP)} MPa (kg/m³)`, unit: 'kg/m³', xunit: '°C', xlabel: 'Temperature (°C)', zero: true, H: 300, series: SCP_GAS.map(id => ({ name: GASES[id].name, xs, ys: xs.map(c => hpPure[id].at(P, c + K0).rho) })) });
 }
 
-const VERSION = 'v0.37 Draft', UPDATED = '2026-12-31';
+const VERSION = 'v0.38 Draft', UPDATED = '2026-12-31';
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 // 가상 예시값. Fill Example과, 입력이 끝나기 전 그림의 비율에만 쓴다
 const EXAMPLE = {
@@ -2424,7 +2449,7 @@ function drawPage() { // 보이는 페이지만 그린다
   if (page === 'ref') renderReference(); else if (!bad && page === 'analysis') renderAnalysis(result); else if (!bad && page === 'process') renderProcess(result);
 }
 function go(p, id) {
-  page = p; keep(); drawPage();
+  if (id) ref.tab = 'lit'; page = p; keep(); drawPage();
   if (id) { const e = document.getElementById(id); e.scrollIntoView({ block: 'center' }); e.focus({ preventScroll: true }); } else scrollTo(0, 0);
 }
 function drawCases() {
@@ -2486,6 +2511,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-page
 $('#newCase').onclick = () => addCase({ ...copy(BLANK), chamber: chamberOf(state), title: freeName('Case') });
 $('#copyCase').onclick = () => addCase({ ...copy(state), title: freeName(caseName(state, cur).replace(/ \d+$/, '')).slice(0, 60) });
 $('#delCase').onclick = () => { const old = state, at = cur; cases.splice(cur, 1); show(cur); toast(`${caseName(old, at)}을(를) 삭제했습니다.`, () => { cases.splice(at, 0, old); show(at); }); };
+$('#refsel').onclick = e => { const { rt, rg } = e.target.closest('button')?.dataset ?? {}; if (rt) ref.tab = rt; else if (rg) ref.gas = rg; else return; drawRef(); };
 $('#ref-T').oninput = e => { const v = e.target.valueAsNumber; e.target.classList.toggle('err', !(v >= 0 && v <= 1000)); if (v >= 0 && v <= 1000) { ref.T = v; renderGasTable(); } };
 $('#ref-P').oninput = e => { const v = e.target.valueAsNumber, ok = v >= 0.1 && v <= 8e5; e.target.classList.toggle('err', !ok); if (ok) { ref.P = v; renderGasTable(); } };
 for (const [k, lo, hi] of [['xP', .1, 20], ['xT', 0, 400]]) $('#ref-' + k).oninput = e => { const v = e.target.valueAsNumber, ok = v >= lo && v <= hi; e.target.classList.toggle('err', !ok); if (ok) { ref[k] = v; renderHpTable(); } };
@@ -2533,7 +2559,7 @@ hot?.snapshot?.(() => ({ cases, cur, page, blank: true, base: 4 }));
 const start = d => { if (d?.gases || d?.cases) try { restore(d); } catch { /* 형식이 다르면 저장값 사용 */ } drawForm(); run(); if (filled) toast(FILLED); else if (lidAsk) toast(LID_ASK); else if (coneAsk) toast(CONE_ASK); filled = lidAsk = coneAsk = false; };
 if (hot?.ready) hot.ready(start); else start(hot?.data);
 new ResizeObserver(() => { if (result && page === 'calc') $('#diagram').innerHTML = drawing().svg; }).observe($('#diagram'));
-let seenW = innerWidth, wait; addEventListener('resize', () => { if (innerWidth === seenW) return; seenW = innerWidth; clearTimeout(wait); wait = setTimeout(() => { if (result && page === 'analysis') drawPage(); else if (page === 'ref') { renderGasTable(); renderHpTable(); } }, 150); });
+let seenW = innerWidth, wait; addEventListener('resize', () => { if (innerWidth === seenW) return; seenW = innerWidth; clearTimeout(wait); wait = setTimeout(() => { if (result && page === 'analysis') drawPage(); else if (page === 'ref') drawRef(); }, 150); });
 
 }</script>
 </body>
