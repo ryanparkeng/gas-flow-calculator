@@ -76,7 +76,7 @@ svg text { fill:var(--text); font-family:inherit; } svg .s { fill:var(--sub); }
 table.solid td small { display:inline; min-width:0; white-space:nowrap; } table.solid td { vertical-align:top; } table.solid td:nth-child(-n+5) { white-space:nowrap; } table.solid td:nth-child(6) { min-width:200px; } table.solid td:nth-child(7) { min-width:150px; } table.mech td, table.mech th { padding:7px 6px; } table.mech td:nth-child(-n+7) { white-space:nowrap; min-width:0; } table.mech td:nth-child(8) { min-width:220px; } table.mech td:nth-child(9) { min-width:130px; }
 table.liquid td { vertical-align:top; } table.liquid td:nth-child(-n+11) { white-space:nowrap; } table.liquid td:nth-child(12) { min-width:190px; } table.liquid td:nth-child(13) { min-width:140px; }
 table.src td { vertical-align:top; } table.src td:nth-child(2), table.src td:nth-child(3), table.src td:nth-child(7) { white-space:nowrap; } table.src td:nth-child(4) { min-width:260px; } table.src td:nth-child(5) { min-width:150px; }
-b.q1::before, b.q2::before, b.q3::before { content:''; display:inline-block; width:8px; height:8px; margin-right:5px; border-radius:50%; background:var(--good); } b.q2::before { background:var(--accent); } b.q3::before { background:var(--warn); }
+b.q1::before, b.q2::before, b.q3::before { content:''; display:inline-block; width:8px; height:8px; margin-right:5px; border-radius:50%; background:var(--good); } b.q2::before { background:var(--accent); } b.q3::before { background:var(--warn); } b.q4::before { content:''; display:inline-block; width:8px; height:8px; margin-right:5px; border-radius:50%; background:var(--bad); }
 #mtorr, #mm { white-space:nowrap; }
 /* 입력칸은 노란색. 비어 있으면 더 진하다 */
 #gases input, #gases select, #stack input, #stack select { background-color:var(--in); } #gases .todo, #stack .todo { background-color:var(--need); border-color:var(--need-line); } #gases .err, #stack .err { border-color:var(--bad); }
@@ -148,6 +148,8 @@ b.q1::before, b.q2::before, b.q3::before { content:''; display:inline-block; wid
     <section data-ch="bsd"><h2>Front Side Protection</h2><div class="g2"><div id="an-front" class="chart"></div><div id="an-ftable"></div></div>
       <p class="note">공정 가스가 WHH 아래에서 HTR Gas와 Purge Gas를 거슬러 확산해 올라가는 정도입니다(Susceptor Exhaust = 100%). 그래프의 오른쪽 끝이 표의 Exhaust Top이고, 여기서 Front Gap을 지나 Wafer 끝에 닿습니다. Wafer와 WHH 사이로 새는 가스는 들어 있지 않습니다.</p></section>
     <section><h2>Flow Regime</h2><div id="an-reg" class="chart"></div></section>
+    <section><h2>Shock Check</h2><div id="an-shock"></div>
+      <p class="note">Pressure Ratio는 출구의 전압력을 바로 아래 공간의 압력으로 나눈 값입니다. 이 값이 Sonic Limit을 넘으면 출구에서 음속에 도달하고, 남은 압력 때문에 밖에서 초음속으로 팽창해 충격파가 생깁니다. Re<sub>L</sub>이 30보다 작으면 충격파가 번지고 5보다 작으면 만들어지지 않습니다. Mach Disk는 제트를 가로지르는 강한 충격파이고, 출구부터의 거리는 확인된 범위(압력비 15 이상)에서만 보여 줍니다. 이 거리가 Distance to Wall보다 길면 제트가 먼저 벽에 부딪혀 벽 앞에 충격파가 생길 수 있습니다. 기준은 원형 홀 하나의 실험과 계산에서 나온 것이라, 틈(*)과 이웃한 홀끼리 부딪히는 제트는 참고로만 보세요.</p></section>
     </div>
     <div class="page" data-ch="scp">
     <section><h2>Pressure, Velocity, Residence Time</h2><div class="g2"><div><div id="sc-dp"></div><div id="sc-tau"></div></div><div id="sc-vel" class="chart"></div></div></section>
@@ -183,6 +185,7 @@ b.q1::before, b.q2::before, b.q3::before { content:''; display:inline-block; wid
         <li>Spacing<span data-ch="bsd">과 Front Gap</span>의 압력은 홀 유량 분포와 함께 풉니다. 높이 방향의 속도와 온도 분포는 가스가 전체 면적에서 고르게 나온다고 보고 풉니다. 홀별 제트는 나타나지 않습니다.</li>
         <li>Max Velocity는 완전 발달한 속도 분포를 가정한 값입니다(층류 원형 홀은 평균의 2배, 좁은 틈은 1.5배, 난류는 약 1.2배, 저압 미끄럼 반영). 홀이 짧거나 음속에 가까우면 실제 최고속도는 이보다 낮습니다. 판에서는 유량이 가장 많은 홀, 내부 공간과 Spacing에서는 가장 빠른 반경을 기준으로 하고, Re도 그 위치의 단면 평균속도로 계산합니다. Spacing의 분포는 직접 푼 값입니다.</li>
         <li>Mach는 최고속도와 평균속도로 각각 계산합니다. 평균속도가 음속에 도달하면 계산상 Mach 1에서 멈춥니다.</li>
+        <li>Shock Check는 충격파가 생길 조건인지만 판정합니다. 충격파의 세기, 그 뒤의 속도, 온도, 압력은 계산하지 않고 다른 결과에도 반영하지 않습니다. 출구의 속도는 단면에서 고르다고 보고, 홀 입구 모서리나 홀이 벌어지는 곳(Chamfer)에서 부분적으로 빨라지는 것은 넣지 않습니다.</li>
         <li>화학 반응, 가스 분해, 플라즈마, 복사, 자연대류, 비대칭 배기는 포함하지 않습니다.</li>
         <li>sccm은 0°C, 1기압 기준입니다. 사용하는 MFC의 기준 온도가 다르면 환산이 필요합니다.</li>
         <li>물성: Cp는 NASA 다항식, 점도는 Chapman-Enskog 식, 열전도도는 수정 Eucken 식에 보정계수를 곱한 값, 혼합은 Wilke 식입니다. 0~600°C의 기준값과 점도 4%, 열전도도 3% 이내로 일치합니다. 가스별 근거는 Reference의 Gas > Vacuum > Property Sources에 있습니다.</li>
@@ -627,19 +630,19 @@ function slitUp(e, G, Pd) {
 // 좁아지는 곳은 가속 손실을 넣고(지름이 같으면 0), 넓어지는 곳의 압력 회복은 무시한다
 function seriesFlux(a, b, Pu, Pd, dq) {
   const s = (a.Dh / b.Dh) ** 2; // 단면적 비 a/b
-  if (dq < 0) { const r = seriesFlux(b, a, Pd, Pu, -dq); return { ...r, G: -r.G * s, P1: r.P1 }; }
+  if (dq < 0) { const r = seriesFlux(b, a, Pd, Pu, -dq); return { ...r, G: -r.G * s }; }
   const ea = { ...a, next: null, K: K_HOLE }, eb = { ...b, next: null, K: K_HOLE * Math.max(0, 1 - 1 / (s * s)) };
   const Ra = a.L / a.Dh ** 4, Rb = b.L / b.Dh ** 4;
-  let lo = 0, hi = dq, x = dq * Rb / (Ra + Rb), fa, fb, px, pf; // x = Pm²-Pd²
+  let lo = 0, hi = dq, x = dq * Rb / (Ra + Rb), fa, fb, px, pf, Pm; // x = Pm²-Pd²
   for (let i = 0; i < 80; i++) {
-    const Pm = Math.sqrt(Pd * Pd + x); fa = elementFlux(ea, Pu, Pm, dq - x); fb = elementFlux(eb, Pm, Pd, x);
+    Pm = Math.sqrt(Pd * Pd + x); fa = elementFlux(ea, Pu, Pm, dq - x); fb = elementFlux(eb, Pm, Pd, x);
     const ma = fa.G * s, F = ma - fb.G; if (Math.abs(F) <= 1e-10 * ma) break;
     if (F > 0) lo = x; else hi = x;
     const ca = ma / (dq - x), cb = fb.G / x, pic = dq * ca / (ca + cb), sec = px === undefined || pf === F ? pic : x - F * (x - px) / (F - pf);
     px = x; pf = F; x = sec > lo && sec < hi ? sec : pic > lo && pic < hi ? pic : (lo + hi) / 2;
     if (hi - lo < 1e-14 * dq) break;
   }
-  return { G: fb.G, P2: fb.P2, P1: fa.P2, choked: fa.choked || fb.choked }; // P1: 상류 구간 출구 압력
+  return { G: fb.G, P2: fb.P2, P1: fa.P2, Pm, choked: fa.choked || fb.choked }; // P1: 상류 구간 출구 압력, Pm: 하류 구간 입구 압력(상류가 음속이면 P1보다 낮다)
 }
 
 // ---------- 인렛~샤워헤드 내부: 반경 방향 고리(ring)로 나눈 압력 네트워크 ----------
@@ -914,6 +917,18 @@ function station(gas, id, name, P, T, u, len, desc, tau, { slit = false, uTop = 
   const p = gas(T), rho = rhoOf(p, P, T), Re = rho * uTop * len / p.mu, l = mfp(p, P, T), um = umax ?? uTop * peakFactor(Re, l / (slit ? len / 2 : len), slit);
   return { id, name, P, T, u, umax: um, rho, mu: p.mu, k: p.k, cp: p.cp, Re, flow: Re < 2300 ? 'Laminar' : Re <= 4000 ? 'Transitional' : 'Turbulent', Ma: u / sound(p, T), MaMax: um / sound(p, T), Kn: l / len, mfp: l, tau, desc };
 }
+// 충격파 판정. 출구를 나온 제트가 아래쪽 압력 Pb보다 높은 압력으로 음속에 도달하면 밖에서 초음속으로 팽창하고 충격파로 압력을 맞춘다
+// 압력비 N = 출구 전압력 / Pb. 출구 전온도는 가스 온도 T로 보므로 음속 출구의 압력은 단열 유동의 값이 된다. Re_L = Re* / √N
+const SHOCK = { near: 0.8, disk: 3.12, diskRe: 15, far: 15, gone: 5, clear: 30 }, SHOCK_RANK = ['none', 'gone', 'near', 'smear', 'shock'];
+const SHOCK_NAME = { none: 'No Shock', gone: 'No Shock (Rarefied)', near: 'Near Sonic', smear: 'Weak, Smeared Shock', shock: 'Shock Likely' };
+function jetState(props, G, T, d, Pb) { // G: 질량유속, d: 홀 지름 또는 틈 폭
+  const p = props(T), g = p.gamma, y = G * Math.sqrt(R * T / (g * p.M)) / Pb, yc = Math.sqrt((g + 1) / 2), crit = ((g + 1) / 2) ** (g / (g - 1)), sonic = y >= yc;
+  const M = sonic ? 1 : Math.sqrt((Math.sqrt(1 + 2 * (g - 1) * y * y) - 1) / (g - 1)), N = sonic ? y / yc * crit : (1 + (g - 1) / 2 * M * M) ** (g / (g - 1));
+  const Re = G * d / props(T * 2 / (g + 1)).mu, ReL = Re / Math.sqrt(N);
+  const kind = M < SHOCK.near ? 'none' : ReL < SHOCK.gone ? 'gone' : !sonic ? 'near' : ReL < SHOCK.clear ? 'smear' : 'shock';
+  return { M, N, crit, Re, ReL, sonic, kind, d, Pb, disk: sonic && N >= SHOCK.disk && ReL > SHOCK.diskRe, xM: sonic && N >= SHOCK.far && ReL > SHOCK.diskRe ? 0.67 * d * Math.sqrt(N) : null };
+}
+const worstJet = a => a.reduce((x, y) => { const d = SHOCK_RANK.indexOf(y.kind) - SHOCK_RANK.indexOf(x.kind); return d > 0 || d === 0 && y.N > x.N ? y : x; });
 // 한쪽 유로: Inlet → 판 → Wafer와의 틈. FSP의 전체, BSD의 Susceptor 쪽과 HTR 쪽에 똑같이 쓴다
 // Tlid: 벽과 판의 온도, Tw: Wafer 온도, H: 틈의 높이, exit(gap): 틈 바깥 끝의 압력, waferUp: Wafer가 유로보다 위에 있는지
 function solvePath(inp, { props, mdot, Tlid, Tw, H, exit, gapName = 'Spacing', waferUp = false, Pch }) {
@@ -971,6 +986,22 @@ function solvePath(inp, { props, mdot, Tlid, Tw, H, exit, gapName = 'Spacing', w
   const sh = plates[plates.length - 1];
   const pi0 = props(Tin), Ai = PI * di * di / 4, pipe = upstreamPressure(pi0, mdot / Ai, Tin, di, Li, spaces[0].Pc, 0);
 
+  // 충격파를 볼 곳. 판은 압력비가 가장 큰 홀(지름이 바뀌는 홀은 두 구간 중 큰 쪽), 내부 공간은 옆으로 가장 빠른 반경. slit: 원형이 아닌 틈, wall: 다음 벽까지의 거리
+  const jets = [], shot = (name, G, T, dj, Pd, wall, slit = false) => jets.push({ name, wall, slit, ...jetState(props, G, T, dj, Pd) });
+  shot(pre + 'Inlet', mdot / Ai, Tin, di, spaces[0].Pc, spaces[0].h);
+  spaces.forEach((sp, k) => {
+    let b = null; net.radial[k].forEach((m, j) => { const rf = net.edge[j + 1]; if (rf < di / 2 * (1 - 1e-9)) return; const g = Math.abs(m) / (2 * PI * rf * sp.h), P = net.P[k][j]; if (!b || g / P > b.g / b.P) b = { g, P }; });
+    if (b) shot(sp.name, b.g, sp.T, sp.h, b.P, null, true);
+    const q = plates[k], n = plateName(inp, q.key), wall = k < plates.length - 1 ? spaces[k + 1].h : H; let w = null;
+    net.perHole[k].forEach((m, j) => {
+      if (!(m > 0)) return; const Pu = net.P[k][j], Pd = net.P[k + 1][j], at = [[q.secs.at(-1), Pd]]; if (q.el.next) at.push([q.secs[0], elementFlux(q.el, Pu, Pd).Pm]);
+      for (const [s, P] of at) { const g = m / area1(s); if (!w || g / P > w.g / w.P) w = { g, P, d: s.d }; }
+    });
+    if (w) shot(n + ' Holes', w.g, q.To, w.d, w.P, wall);
+    if (q.by && q.mBy > 0) shot(n + ' Edge Gap', q.mBy / q.Aby, q.T, q.by.slit, spaces[k + 1].Pe, wall, true);
+  });
+  shot(gapName + ' (end)', mdot / (2 * PI * Rs * H), gap.Tbulk, H, PgS, null, true);
+
   // 샤워헤드 홀 유량 분포 (홀 1개당, 평균 대비 %)
   const dist = net.r.map((r, j) => ({ r, g: net.perHole[plates.length - 1][j] })).filter(q => q.g !== null && q.r <= Rs).map(q => ({ r: q.r, dev: (q.g / (mdot / N) - 1) * 100 }));
   const onW = dist.filter(q => q.r <= Rw).map(q => q.dev), nu = (Math.max(...onW) - Math.min(...onW)) / 2 / (1 + sum(onW) / onW.length / 100);
@@ -1013,7 +1044,7 @@ function solvePath(inp, { props, mdot, Tlid, Tw, H, exit, gapName = 'Spacing', w
   const pm = props(gap.Tmean), rm = rhoOf(pm, Pg, gap.Tmean), dT = Math.max(0, waferUp ? Tlid - Tw : Tw - Tlid); // 아래쪽이 뜨거울 때만 자연대류가 생긴다
   const Ra = 9.81 * dT / gap.Tmean * H ** 3 / ((pm.mu / rm) * (pm.k / (rm * pm.cp)));
   const uIn = uAt(mdot, spaces[0].Pc, Tin, PI * di * spaces[0].h), jet = 0.5 * O.inOut.rho * Math.max(u2, uIn) ** 2 / sh.dP * 100;
-  return { inp, stations: st, O, gap, net, plates, spaces, dist, end, keys, endName: plateName(inp, end), gapName, rEdge: rE, mdot, edge, Pwafer, settled, PgS, MaEnd: uAt(mdot, PgS, gap.Tbulk, 2 * PI * Rs * H) / Math.sqrt(pt.gamma * R * gap.Tbulk / pt.M), dPgap: Pc - PgS, dPwafer: Pc - edge, flowAt, choked: pipe.choked, trace: { props, Pb, Tin, Tlid, T1o, Tw, Tpl, Tho, m0, Pg, PgS, Pc, Pch, Rs, Rw, Rc, H, Ah, N, d, choked: pipe.choked }, kpi: { dPhole: sh.dP, nu, jet, Ra, qWafer: gap.qWafer, tauGap: O.wafer.tau } };
+  return { inp, jets, stations: st, O, gap, net, plates, spaces, dist, end, keys, endName: plateName(inp, end), gapName, rEdge: rE, mdot, edge, Pwafer, settled, PgS, MaEnd: uAt(mdot, PgS, gap.Tbulk, 2 * PI * Rs * H) / Math.sqrt(pt.gamma * R * gap.Tbulk / pt.M), dPgap: Pc - PgS, dPwafer: Pc - edge, flowAt, choked: pipe.choked, trace: { props, Pb, Tin, Tlid, T1o, Tw, Tpl, Tho, m0, Pg, PgS, Pc, Pch, Rs, Rw, Rc, H, Ah, N, d, choked: pipe.choked }, kpi: { dPhole: sh.dP, nu, jet, Ra, qWafer: gap.qWafer, tauGap: O.wafer.tau } };
 }
 function solve(inp, db) {
   const errors = validate(inp, db);
@@ -1049,7 +1080,7 @@ function solve(inp, db) {
     };
     if (m) up = solvePath(v, { props: pH, mdot: m, Tlid: Thtr, Tw, H: Hf, Pch, exit, gapName: 'Front Gap' }); else if (mp) exit(null);
     const edge = up ? up.edge : out ? out.Pup : Pch, Pout = out ? out.Pup : Pch, purge = mp ? side(Pout) : null;
-    front = { name: pg.name, purgeName: pu.name, m, mp, xH, path: up, H: Hf, Thtr, back: low.Pwafer, backEdge: low.edge, P: up ? up.Pwafer : edge, edge, gap: up?.gap, ex: out, Pout, R2, purge, gases: [] };
+    front = { name: pg.name, purgeName: pu.name, m, mp, xH, path: up, H: Hf, Thtr, back: low.Pwafer, backEdge: low.edge, P: up ? up.Pwafer : edge, edge, gap: up?.gap, ex: out, Pout, R2, purge, mixOf: pX, gases: [] };
     if (up) st.push(...up.stations.map(s => ({ ...s, id: s.id === 'gap' ? 'front' : 'h.' + s.id, desc: s.desc })));
     if (purge) channel('purge', 'Purge Passage', 'HTR과 Chamber 벽 사이 하강류. HTR 아랫면 높이 기준', purge, mp, pP, Pout);
     if (out) {
@@ -1071,6 +1102,13 @@ function solve(inp, db) {
     front.lift = (front.back - front.P) / WAFER_W;
   }
 
+  // 충격파 판정: 두 유로와 배기 통로
+  const jets = [...low.jets, ...(front?.path?.jets ?? [])], pass = (name, q, m, gas, P) => jets.push({ name, wall: null, slit: true, ...jetState(gas, m / q.A, q.T, q.D / 2, P) });
+  pass(bsd ? 'Susc. Exhaust' : 'Exhaust', ex, mdot, props, Pch);
+  if (front?.purge) pass('Purge Passage', front.purge, front.mp, T => mixture([{ g: db[inp.puId], x: 1 }], T), front.Pout);
+  if (front?.ex) pass('HTR Exhaust', front.ex, front.m + front.mp, front.mixOf, Pch);
+  const shock = { jets, top: worstJet(jets) };
+
   // 판정
   const O = Object.fromEntries(st.map(s => [s.id, s])), paths = front?.path ? [low, front.path] : [low];
   const checks = [], chk = (level, title, text) => checks.push({ level, title, text });
@@ -1084,6 +1122,15 @@ function solve(inp, db) {
   const fast = shown.filter(s => s.MaMax > 0.3 && s.MaMax < 1), sonic = shown.filter(s => s.MaMax >= 1 && s.Ma < 0.999);
   if (sonic.length) chk('warn', 'Mach 1 Exceeded (Max Velocity)', `최고속도가 음속을 넘는 구간: ${list(sonic)}. 최고속도는 완전 발달 분포를 가정한 값이라 음속 부근에서는 실제보다 높게 나옵니다. CFD로 확인하세요.`);
   if (fast.length) chk('warn', 'Compressibility', `최고속도 Mach 0.3 초과 구간: ${list(fast)}. 등온으로 계산하므로 실제 온도와 속도는 다를 수 있습니다.`);
+  { // 충격파 판정은 문제가 없을 때도 결과를 한 줄로 알린다
+    const t = shock.top, at = k => jets.filter(q => q.kind === k).map(q => `${q.name}(압력비 ${f(q.N)}, Re_L ${f(q.ReL)})`).join(', ');
+    const more = 'Analysis의 Shock Check에서 구간별 값을 볼 수 있습니다.', ti = 'Shock Check: ' + SHOCK_NAME[t.kind];
+    if (t.kind === 'shock') chk('warn', ti, `충격파가 생길 수 있는 구간: ${at('shock')}. 출구에서 음속에 도달하고도 압력이 남아 밖에서 초음속으로 팽창합니다. 이 계산은 충격파 뒤의 속도와 압력을 구하지 않으므로 압축성 CFD로 확인하세요. ${more}`);
+    else if (t.kind === 'smear') chk('info', ti, `음속에 도달하지만 흐름이 희박해 충격파가 두껍고 약하게 번지는 구간: ${at('smear')}. ${more}`);
+    else if (t.kind === 'near') chk('info', ti, `충격파 조건은 아니지만 음속에 가까운 구간: ${at('near')}. 유량을 늘리거나 압력을 낮추면 충격파가 생길 수 있습니다. ${more}`);
+    else if (t.kind === 'gone') chk('info', ti, `빠른 구간이 있지만 너무 희박해 충격파가 만들어지지 않습니다: ${at('gone')}. ${more}`);
+    else chk('info', ti, `음속에 도달하는 구간이 없습니다. 가장 빠른 곳은 ${t.name}이고 출구 Mach ${f(t.M, 2)}, 압력비 ${f(t.N)}(음속 조건 ${f(t.crit)})입니다.`);
+  }
   for (const q of paths) {
     const { nu, jet } = q.kpi, last = q.endName, pre = sideName(q.inp);
     if (q.O.inOut.Re > 2300) chk('warn', `Turbulent ${pre}Inlet`, `${pre}Inlet Re = ${f(q.O.inOut.Re)}. 2300을 넘어 층류가 아닐 수 있습니다.`);
@@ -1119,9 +1166,9 @@ function solve(inp, db) {
     if (q.kpi.Ra > 1708) chk('warn', 'Natural Convection' + on(q), `${q.gapName} Ra = ${f(q.kpi.Ra)}. 1708을 넘어 자연대류가 생길 수 있으며 이 계산에는 반영되지 않습니다.`);
     if (Rw > q.trace.Rs) chk('warn', `${sideName(q.inp)}Showerhead smaller than Wafer`, 'Wafer 바깥쪽에는 마주 보는 홀이 없어 가장자리 분포가 달라질 수 있습니다.');
   }
-  return { ...low, errors: [], chamber: chamberOf(inp), front, stations: st, checks, sccm, recipe: rows, trace: { ...trace, ex, Tch }, kpi };
+  return { ...low, errors: [], chamber: chamberOf(inp), shock, front, stations: st, checks, sccm, recipe: rows, trace: { ...trace, ex, Tch }, kpi };
 }
-if (typeof module !== 'undefined') module.exports = { SCP_GAS, recipeKg, hasIn2, turned, CHAMBERS, chamberOf, WAFER_T, WAFER_W, usesField, friction, slitNu, diffusivity, R, TORR, MIL, SCCM, FIELDS, recipe, viscosity, conductivity, beyond, cpMolar, mixture, rhoOf, mfp, tubeFlow, rarefaction, upstreamPressure, slitUp, peakFactor, elementFlux, holeShape, HOLES, solveNetwork, solveGap, solve, validate, blanks, isOn, plateName, sideName, fieldName, upper, PLATES, WAFER_D };
+if (typeof module !== 'undefined') module.exports = { SHOCK, SHOCK_NAME, jetState, SCP_GAS, recipeKg, hasIn2, turned, CHAMBERS, chamberOf, WAFER_T, WAFER_W, usesField, friction, slitNu, diffusivity, R, TORR, MIL, SCCM, FIELDS, recipe, viscosity, conductivity, beyond, cpMolar, mixture, rhoOf, mfp, tubeFlow, rarefaction, upstreamPressure, slitUp, peakFactor, elementFlux, holeShape, HOLES, solveNetwork, solveGap, solve, validate, blanks, isOn, plateName, sideName, fieldName, upper, PLATES, WAFER_D };
 
 // CO₂ 물성: 상태식 Span & Wagner (1996), 점도 Fenghour 등 (1998), 열전도도 Huber 등 (2016). 단위 SI, 유효 범위 0~400°C, 40 MPa 이하
 const CO2 = { M: 0.0440098, R: 8.31451, Tc: 304.1282, Pc: 7.3773e6, rc: 467.6 };
@@ -1472,7 +1519,7 @@ function solveScp(inp) {
 if (typeof module !== 'undefined') module.exports = { solveScp, hpExpand, co2Expand, co2Tsat };
 
 // 계산 결과(solve의 반환값)에서 유동 특성을 뽑는다. 화면과 무관한 순수 함수
-if (typeof require !== 'undefined' && typeof solve === 'undefined') Object.assign(globalThis, (({ TORR, rhoOf, plateName, sideName }) => ({ TORR, rhoOf, plateName, sideName }))(require('./physics.js')));
+if (typeof require !== 'undefined' && typeof solve === 'undefined') Object.assign(globalThis, (({ TORR, rhoOf, plateName, sideName, SHOCK_NAME }) => ({ TORR, rhoOf, plateName, sideName, SHOCK_NAME }))(require('./physics.js')));
 const sumOf = a => a.reduce((x, y) => x + y, 0);
 function analyze(r, inp) { // r: solve의 결과 또는 HTR 쪽 유로(r.front.path, 이때 inp는 upper(inp))
   const t = r.trace, g = r.gap, st = Object.fromEntries(r.stations.map(s => [s.id, s])), seen = r.stations.filter(s => s.id !== 'wafer');
@@ -1515,6 +1562,8 @@ function findings(r, a, f, b) {
   const out = [], add = (title, value, text) => out.push({ title, value, text }), mt = P => f(P / TORR * 1e3), s = [...a.dp].sort((x, y) => y.v - x.v);
   add('Main Pressure Drop', `${s[0].name} ${f(s[0].share)}%`, `${sideName(r.inp)}Inlet 입구에서 Chamber까지 압력이 ${mt(a.dpAll)} mTorr 떨어지고, 그중 ${f(s[0].share)}%가 ${s[0].name}, ${f(s[1].share)}%가 ${s[1].name}에서 생깁니다.`);
   const u = a.umax; add('Highest Velocity', `${f(u.umax)} m/s`, `${u.name}에서 가장 빠르고 최고 Mach는 ${f(u.MaMax)}입니다. ${u.MaMax >= 1 ? '완전 발달 분포를 가정한 값이라 실제보다 높게 나옵니다. CFD로 확인할 구간입니다.' : u.MaMax > 0.3 ? 'Mach 0.3을 넘어 밀도 변화의 영향이 있습니다.' : '모든 구간이 Mach 0.3 이하라 밀도 변화의 영향이 작습니다.'}`);
+  const j = r.shock.top, jn = `가장 큰 곳은 ${j.name}, 압력비 ${f(j.N)}(음속 조건 ${f(j.crit)})입니다.`;
+  add('Shock Check', SHOCK_NAME[j.kind], { none: `모든 출구가 음속보다 느려 충격파가 생기지 않습니다. ${jn}`, near: `충격파 조건은 아니지만 음속에 가깝습니다. ${jn}`, gone: `빠른 출구가 있지만 너무 희박해(Re_L ${f(j.ReL)}) 충격파가 만들어지지 않습니다. ${jn}`, smear: `출구 밖에서 초음속으로 팽창하지만 희박해(Re_L ${f(j.ReL)}) 충격파가 두껍고 약하게 번집니다. ${jn}`, shock: `출구 밖에서 초음속으로 팽창하며 충격파가 생길 수 있습니다. ${jn}` }[j.kind]);
   const nl = a.seen.filter(q => q.flow !== 'Laminar'), k = a.knmax;
   add('Flow State', nl.length ? nl.map(q => q.flow).includes('Turbulent') ? 'Turbulent 구간 있음' : 'Transitional 구간 있음' : 'Laminar', nl.length ? `${nl.map(q => `${q.name}(Re ${f(q.Re)}, ${q.flow})`).join(', ')}을 뺀 나머지는 Laminar입니다.` : `모든 구간이 Laminar입니다. Re가 가장 큰 곳은 ${a.remax.name}, Re ${f(a.remax.Re)}입니다.`);
   add('Rarefaction', `${knRegime(k.Kn)}, Kn ${f(k.Kn)}`, `Kn이 가장 큰 곳은 ${k.name}입니다. ${k.Kn < 0.01 ? '모든 구간을 연속체로 볼 수 있습니다.' : k.Kn < 0.1 ? '벽면 미끄럼이 생기는 범위입니다. CFD에서는 이 구간에 Slip 경계 조건을 검토하세요.' : '연속체 가정이 맞지 않는 구간입니다. 일반 CFD 결과도 이 구간에서는 믿기 어렵습니다.'}`);
@@ -1890,6 +1939,8 @@ function renderAnalysis(r) {
   barChart(el('tau'), 'Residence Time by Zone', a.tau.map(q => ({ ...q, text: `${fmt(q.v * 1e3)} ms <small>${fmt(q.v / a.tauAll * 100)}%</small>` })));
   velocityChart(el('vel'), 'Velocity by Zone', a.seen);
   regimeChart(el('reg'), 'Flow Regime Map', a.seen);
+  const tone = { none: 'q1', gone: 'q1', near: 'q2', smear: 'q3', shock: 'q4' };
+  el('shock').innerHTML = grid(['Outlet', 'Exit Mach', 'Pressure Ratio', 'Sonic Limit', 'Re<sub>L</sub>', 'Mach Disk', 'Distance to Wall<br>mm', 'Result'], r.shock.jets.map(q => [q.name + (q.slit ? ' *' : ''), q.sonic ? '1' : fmt(q.M), fmt(q.N), fmt(q.crit), fmt(q.ReL), q.xM ? `${fmt(q.xM * 1e3)} mm` : q.disk ? '가능' : '–', q.wall === null ? '–' : fmt(q.wall * 1e3), `<b class="${tone[q.kind]}">${SHOCK_NAME[q.kind]}</b>`]), 'shk');
   const xlabel = 'Radius from Center (mm)', color = key => SERIES[PLATES.indexOf(key)]; // 색은 부품마다 고정
   const lines = s => s.map(q => ({ ...q, color: color(q.key) }));
   const multi = (id, o) => { lineChart(el(id), o); const lg = el(id).querySelectorAll('.legend i'); o.series.forEach((s, i) => { if (lg[i]) lg[i].style.background = s.color; }); };
@@ -1934,7 +1985,7 @@ function renderCompare() { // 같은 챔버 유형의 Case끼리만 비교한다
   const ch = chamberOf(state), same = cases.map((c, i) => ({ c, i })).filter(q => chamberOf(q.c) === ch), scp = ch === 'scp';
   $('#an-cmp').hidden = same.length < 2; if (same.length < 2) return;
   const list = same.map(({ c }) => { const r = calc(c); return r.errors.length ? null : { r, a: scp ? null : analyze(r, c) }; }), by = (q, k) => { const x = q.r.plates.find(v => v.key === k); return x ? fmt(Math.max(0, x.mBy / q.r.mdot * 100)) : '–'; };
-  const rows = scp ? compareScp : [['Total Flow (sccm)', q => fmt(q.r.sccm)], ['Mass Flow (kg/s)', q => fmt(q.r.mdot)], ['Inlet Pressure (mTorr)', q => fmt(mT(q.a.seen[0].P))], ['Showerhead Hole ΔP (mTorr)', q => fmt(mT(q.r.kpi.dPhole))], ['Hole Flow Non-uniformity (%)', q => fmt(q.r.kpi.nu)], ['Baffle Edge Bypass (%)', q => by(q, 'ba')], ['Blocker Edge Bypass (%)', q => by(q, 'bk')], ['Highest Velocity (m/s)', q => `${fmt(q.a.umax.umax)}<small>${q.a.umax.name}</small>`], ['Highest Mach', q => { const m = Math.max(...q.a.seen.map(s => s.MaMax)); return m >= SONIC ? `<b class="overtext">${fmt(m)}</b>` : fmt(m); }], ['Highest Re', q => `${fmt(q.a.remax.Re)}<small>${q.a.remax.flow}</small>`], ['Highest Kn', q => `${fmt(q.a.knmax.Kn)}<small>${knRegime(q.a.knmax.Kn)}</small>`], ['Residence Time, Total (ms)', q => fmt(q.a.tauAll * 1e3)], ['Residence Time, Spacing (ms)', q => fmt(q.r.kpi.tauGap * 1e3)], ['Spacing Gas Temp. (°C)', q => fT(q.r.gap.Tbulk)], ['Wafer ΔP (mTorr)', q => fmt(mT(q.a.gap.dPwafer))], ['Wall Shear at Wafer Edge (mPa)', q => fmt(q.a.gap.shear * 1e3)], ['Heat Flux (W/m²)', q => fmt(q.r.kpi.qWafer)], ...(ch === 'bsd' ? [['HTR Showerhead Hole ΔP (mTorr)', q => q.r.front.path ? fmt(mT(q.r.front.path.kpi.dPhole)) : '–'], ['HTR Hole Flow Non-uniformity (%)', q => q.r.front.path ? fmt(q.r.front.path.kpi.nu) : '–'], ['Process Gas at Front Edge (%)', q => frontEdge(q.r)[0]], ['Edge Pressure, Front − Back (mTorr)', q => fmt(mT(q.r.front.edge - q.r.front.backEdge))], ['Wafer Lift (%)', q => fmt(q.r.front.lift * 100)]] : [])];
+  const rows = scp ? compareScp : [['Total Flow (sccm)', q => fmt(q.r.sccm)], ['Mass Flow (kg/s)', q => fmt(q.r.mdot)], ['Inlet Pressure (mTorr)', q => fmt(mT(q.a.seen[0].P))], ['Showerhead Hole ΔP (mTorr)', q => fmt(mT(q.r.kpi.dPhole))], ['Hole Flow Non-uniformity (%)', q => fmt(q.r.kpi.nu)], ['Baffle Edge Bypass (%)', q => by(q, 'ba')], ['Blocker Edge Bypass (%)', q => by(q, 'bk')], ['Highest Velocity (m/s)', q => `${fmt(q.a.umax.umax)}<small>${q.a.umax.name}</small>`], ['Highest Mach', q => { const m = Math.max(...q.a.seen.map(s => s.MaMax)); return m >= SONIC ? `<b class="overtext">${fmt(m)}</b>` : fmt(m); }], ['Shock Check', q => `${SHOCK_NAME[q.r.shock.top.kind]}<small>${q.r.shock.top.name}</small>`], ['Highest Re', q => `${fmt(q.a.remax.Re)}<small>${q.a.remax.flow}</small>`], ['Highest Kn', q => `${fmt(q.a.knmax.Kn)}<small>${knRegime(q.a.knmax.Kn)}</small>`], ['Residence Time, Total (ms)', q => fmt(q.a.tauAll * 1e3)], ['Residence Time, Spacing (ms)', q => fmt(q.r.kpi.tauGap * 1e3)], ['Spacing Gas Temp. (°C)', q => fT(q.r.gap.Tbulk)], ['Wafer ΔP (mTorr)', q => fmt(mT(q.a.gap.dPwafer))], ['Wall Shear at Wafer Edge (mPa)', q => fmt(q.a.gap.shear * 1e3)], ['Heat Flux (W/m²)', q => fmt(q.r.kpi.qWafer)], ...(ch === 'bsd' ? [['HTR Showerhead Hole ΔP (mTorr)', q => q.r.front.path ? fmt(mT(q.r.front.path.kpi.dPhole)) : '–'], ['HTR Hole Flow Non-uniformity (%)', q => q.r.front.path ? fmt(q.r.front.path.kpi.nu) : '–'], ['Process Gas at Front Edge (%)', q => frontEdge(q.r)[0]], ['Edge Pressure, Front − Back (mTorr)', q => fmt(mT(q.r.front.edge - q.r.front.backEdge))], ['Wafer Lift (%)', q => fmt(q.r.front.lift * 100)]] : [])];
   $('#an-cmp > div').innerHTML = grid(['', ...same.map(({ c, i }) => esc(caseName(c, i)))], rows.map(([n, f]) => [n, ...list.map(q => q ? f(q) : 'Check Inputs')]), 'cmp');
 }
 
@@ -1985,6 +2036,10 @@ function processSteps(r) {
     ['Velocity, Mach, Re, Kn', `구간마다 평균속도를 구하고 속도 분포 배율을 곱해 최고속도를 구합니다. 오른쪽 값은 ${end} (out)의 예입니다.`, [
       `u_{avg} = ${F('ṁ', 'ρ A')}`, `ρ = ${F('P M', 'R T')}`, 'u_{max} = u_{avg} × 배율', `Mach = ${F('u', '√(γ R T / M)')}`, `Re = ${F('ρ u D_{h}', 'μ')}`, `λ = ${F('μ', 'P')} √(π R T / 2M)`, `Kn = ${F('λ', 'D_{h}')}`],
       [['ρ', `${fmt(e.rho)} kg/m³`], ['Avg Velocity', `${fmt(e.u)} m/s`], ['배율', fmt(e.umax / e.u)], ['Max Velocity', `${fmt(e.umax)} m/s`], ['Mach (Max)', fmt(e.MaMax)], ['Re', fmt(e.Re)], ['Kn', fmt(e.Kn)]], [4]],
+    ['Shock Check', `모든 출구에서 압력비를 구해 음속 조건과 비교합니다. 출구의 전온도는 가스 온도와 같다고 봅니다. 판은 압력비가 가장 큰 홀을 봅니다. 오른쪽 값은 판정이 가장 나쁜 ${r.shock.top.name}입니다.`, [
+      `m = ${F('ṁ', 'A P_{b}')} √(R T_{0} / γ M),&ensp;P_{b}: 출구 아래 공간의 압력`, `음속보다 느릴 때: m^{2} = Ma^{2} (1 + ${F('γ − 1', '2')} Ma^{2}),&ensp;N = ${F('P_{0}', 'P_{b}')} = (1 + ${F('γ − 1', '2')} Ma^{2})^{γ/(γ−1)}`,
+      `음속에 도달할 때: N = m ${F('N_{c}', '√(γ/2 + 1/2)')},&ensp;N_{c} = (${F('γ + 1', '2')})^{γ/(γ−1)}`, `Re_{L} = ${F('Re*', '√(N)')},&ensp;Re* = ${F('ṁ Ød', 'A μ*')} (틈은 Ød 대신 폭)`, `Mach Disk 거리: x_{M} = 0.67 Ød √(N)&ensp;(N ≥ 15)`],
+      [['γ에서 구한 N<sub>c</sub>', fmt(r.shock.top.crit)], ['N', fmt(r.shock.top.N)], ['Exit Mach', r.shock.top.sonic ? '1' : fmt(r.shock.top.M)], ['Re*', fmt(r.shock.top.Re)], ['Re<sub>L</sub>', fmt(r.shock.top.ReL)], ['Result', SHOCK_NAME[r.shock.top.kind]]], [N_JET, N_JET + 1, N_JET + 2]],
     ['Final Indicators', '위 값으로 비교용 지표를 만듭니다.', [
       `Hole Flow Non-uniformity = ${F('max − min', '2 × mean')} (Wafer 위 홀)`, `Residence Time = ${F('부피 × ρ', 'ṁ')}`, `Heat Flux = k ${F('dT', 'dz')} (Wafer 표면)`, `관성의 몫 = ${F('3 ∫ ρV^{2} dz', 'Λ H')}`],
       [['Non-uniformity', `${fmt(r.kpi.nu)}%`], ['Residence Time (Spacing)', `${fmt(r.kpi.tauGap * 1e3)} ms`], ['Heat Flux', `${fmt(r.kpi.qWafer)} W/m²`], ['관성의 몫', `${fmt(a.gap.inertia)}%`]], []],
@@ -2076,8 +2131,11 @@ const REFS = [
   ['Ho, Powell, Liley. Thermal Conductivity of the Elements. J. Phys. Chem. Ref. Data 1, 279 (1972)', '10.1063/1.3253100', 'Si의 열전도도', '원문의 권장값 표를 사용(고순도, 300 K 이상 ±5%)'],
   ['Span, Lemmon, Jacobsen, Wagner, Yokozeki. A Reference Equation of State for the Thermodynamic Properties of Nitrogen for Temperatures from 63.151 to 1000 K and Pressures to 2200 MPa. J. Phys. Chem. Ref. Data 29, 1361 (2000)', '10.1063/1.1349047', '고압 N₂의 밀도와 Cp', 'CoolProp에 실린 계수를 사용. NIST WebBook과 비교. 원문은 보지 못함'],
   ['Tegeler, Span, Wagner. A New Equation of State for Argon Covering the Fluid Region for Temperatures from the Melting Line to 700 K at Pressures up to 1000 MPa. J. Phys. Chem. Ref. Data 28, 779 (1999)', '10.1063/1.556037', '고압 Ar의 밀도와 Cp', 'CoolProp에 실린 계수를 사용. NIST WebBook과 비교. 원문은 보지 못함'],
+  ['Ashkenas, Sherman. Structure and Utilization of Supersonic Free Jets in Low Density Wind Tunnels. NASA NTRS 19660017917 (1965)', '', 'Mach disk 거리 x = 0.67 d √N, 저압에서 충격파가 사라지는 것', '원문 확인. 압력비 15~17,000의 측정값. 다른 기준(Mach disk 지름 기준 Kn 0.1~0.25에서 사라짐)도 함께 제시'],
+  ['Bykov, Gorbachev, Fyodorov. Highly Underexpanded Rarefied Jet Flows. Front. Mech. Eng. 9, 1216927 (2023)', '10.3389/fmech.2023.1216927', 'Re<sub>L</sub>의 정의와 5, 30의 기준', '원문 확인. 아르곤, 압력비가 매우 큰 노즐의 계산. Re<sub>L</sub> 5에서 충격파 구조가 사라짐. 질소 실험(다른 논문)에서도 15를 넘어야 Mach disk가 생김'],
+  ['Muraoka, Hiejima. Onset Conditions for Mach Disk Formation in Underexpanded Jet Flows. Phys. Fluids 34, 116125 (2022)', '10.1063/5.0122861', 'Mach disk가 생기기 시작하는 압력비 3.03~3.12', '초록만 확인. 이전 연구보다 낮은 값이라고 밝힘'],
 ];
-const N_CO2 = REFS.findIndex(q => q[0].startsWith('Span')) + 1, N_HP = REFS.findIndex(q => q[0].startsWith('Peng,')) + 1;
+const N_CO2 = REFS.findIndex(q => q[0].startsWith('Span')) + 1, N_JET = REFS.findIndex(q => q[0].startsWith('Ashkenas')) + 1, N_HP = REFS.findIndex(q => q[0].startsWith('Peng,')) + 1;
 const THEORY = [
   ['Chapman-Enskog 점도', '가스 분자의 충돌로 점도를 구함', '희박~상압 기체. 압력에 따라 점도가 변하지 않는 범위', [1, 11]],
   ['수정 Eucken 열전도도', '점도와 Cv로 열전도도를 구함', '식만 쓰면 비극성 가스는 약 10%, 극성 가스는 최대 35% 높게 나오므로 기준값이 있는 가스는 온도별 계수로 보정함', [11]],
@@ -2100,12 +2158,15 @@ const THEORY = [
   ['대응상태 점도, 열전도도', 'TEOS, HF와 혼합 유체의 고압 증가분을 밀도로 구함', '원래 임계 밀도의 3배 이하에서 쓰는 식. 차가운 액체는 이를 조금 넘음. 혼합은 몰분율로 평균한 임계점을 씀', [N_HP + 2, N_HP + 3]],
   ['접평면 검사', '혼합 유체가 한 상으로 섞이는지 확인', '상태식이 맞는 만큼만 정확함. TEOS와 HF가 든 혼합은 측정값과 비교하지 못함', [N_HP + 5]],
   ['Gnielinski 식', '초임계 Gap의 난류 열전달', 'Re 3000 이상, 물성 변화가 작은 경우', [N_CO2 + 3]],
+  ['부족팽창 제트', '출구 압력비와 Re<sub>L</sub>로 충격파가 생길 조건을 판정', '원형 홀 하나에서 나온 제트. 이웃한 홀의 제트, 틈, 가까운 벽의 영향은 넣지 않음', [N_JET, N_JET + 1, N_JET + 2]],
   ['속도 분포 배율', '평균속도에서 최고속도를 구함', '완전 발달 흐름. 층류 원형 2배, 틈 1.5배, 난류 약 1.2배', [4]],
 ];
 const LIMITS = [
   ['Re', '2300 / 4000', 'Laminar / Transitional / Turbulent. D<sub>h</sub>는 홀은 지름, 틈과 간격은 폭의 2배'],
   ['Kn', '0.01 / 0.1 / 10', 'Continuum / Slip / Transition / Free Molecular. 기준 길이는 Re와 같은 D<sub>h</sub>'],
   ['Mach', '0.3 / 1', '0.3을 넘으면 밀도 변화가 커지고, 1 이상은 빨간색으로 표시'],
+  ['압력비 N', '약 1.9 / 3.1 / 15', '음속 도달(가스마다 다름) / Mach disk가 생길 수 있음 / Mach disk 거리 식의 최소 범위'],
+  ['Re<sub>L</sub>', '5 / 30', '5보다 작으면 충격파가 만들어지지 않고, 30까지는 두껍게 번짐'],
   ['Ra', '1708', 'Spacing 아래쪽이 뜨거울 때 자연대류가 시작되는 값'],
   ['Ri', '1', '초임계. 1보다 크면 온도차로 생기는 흐름이 공급 흐름보다 강함'],
   ['CO₂ 임계점', '30.98°C, 7.377 MPa', '둘 다 넘으면 초임계'],
@@ -2252,7 +2313,7 @@ function renderHpTable() {
   lineChart($('#ref-hpg'), { title: `Density at ${fmt(ref.xP)} MPa (kg/m³)`, unit: 'kg/m³', xunit: '°C', xlabel: 'Temperature (°C)', zero: true, H: 300, series: SCP_GAS.map(id => ({ name: GASES[id].name, xs, ys: xs.map(c => hpPure[id].at(P, c + K0).rho) })) });
 }
 
-const VERSION = 'v0.42 Draft', UPDATED = '2026-12-31';
+const VERSION = 'v0.43 Draft', UPDATED = '2026-12-31';
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 // 가상 예시값. Fill Example과, 입력이 끝나기 전 그림의 비율에만 쓴다
 const EXAMPLE = {
